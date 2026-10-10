@@ -26,16 +26,16 @@ export default function EventsPage() {
       <Section>
         <article className="grid overflow-hidden bg-card-light text-card-light-foreground shadow-fight lg:grid-cols-2">
           <BoutPhotoArea bout={bouts[0]!} tall />
-          <div className="flex flex-col justify-center px-6 py-10 md:px-14">
-            <p className="text-[11px] font-black uppercase tracking-[0.3em] text-primary">{event.name}</p>
-            <h2 className="mt-3 text-5xl leading-[.9] md:text-6xl">{event.title}</h2>
-            <p className="mt-6 flex items-center gap-3 text-sm font-bold uppercase">
+          <div className="flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-10 md:px-14">
+            <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.25em] sm:tracking-[0.3em] text-primary">{event.name}</p>
+            <h2 className="mt-2.5 sm:mt-3 text-3xl sm:text-5xl md:text-6xl leading-[.9] break-words">{event.title}</h2>
+            <p className="mt-5 sm:mt-6 flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-bold uppercase">
               <CalendarDays className="h-4 w-4 text-primary" /> {event.date}
             </p>
-            <p className="mt-2 flex items-center gap-3 text-sm font-bold uppercase">
+            <p className="mt-2 flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-bold uppercase">
               <MapPin className="h-4 w-4 text-primary" /> {event.venue}
             </p>
-            <Link href="/events/bfc-2026" className={`${darkBtnCls} mt-8 self-start`}>
+            <Link href="/events/bfc-2026" className={`${darkBtnCls} mt-6 sm:mt-8 self-start`}>
               View event <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

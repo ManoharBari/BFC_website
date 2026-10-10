@@ -196,18 +196,34 @@
 }
 
 .partner-cut-left {
-  clip-path: polygon(0 0, calc(100% - 72px) 0, 100% 72px, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
 }
 .partner-cut-right {
-  clip-path: polygon(72px 0, 100% 0, 100% 100%, 0 100%, 0 72px);
+  clip-path: polygon(36px 0, 100% 0, 100% 100%, 0 100%, 0 36px);
 }
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .partner-cut-left {
-    clip-path: polygon(0 0, calc(100% - 110px) 0, 100% 110px, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, calc(100% - 64px) 0, 100% 64px, 100% 100%, 0 100%);
   }
   .partner-cut-right {
-    clip-path: polygon(110px 0, 100% 0, 100% 100%, 0 100%, 0 110px);
+    clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%, 0 64px);
   }
+}
+@media (min-width: 1024px) {
+  .partner-cut-left {
+    clip-path: polygon(0 0, calc(100% - 100px) 0, 100% 100px, 100% 100%, 0 100%);
+  }
+  .partner-cut-right {
+    clip-path: polygon(100px 0, 100% 0, 100% 100%, 0 100%, 0 100px);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes scan-in {

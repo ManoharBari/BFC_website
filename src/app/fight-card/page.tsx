@@ -35,7 +35,7 @@ export default function FightCardPage() {
               <span aria-hidden className="inline-block h-2.5 w-2.5 rotate-45 bg-primary" />
               {event.name}
             </p>
-            <h2 className="mb-10 mt-3 text-5xl md:text-7xl">{seg}</h2>
+            <h2 className="mb-6 sm:mb-10 mt-3 text-3xl sm:text-5xl md:text-7xl break-words leading-[.9]">{seg}</h2>
             <div className={`grid gap-6 ${list.length > 1 ? "md:grid-cols-2" : ""}`}>
               {list.map((b) => (
                 <BoutCard key={b.left} bout={b} detailed tall={list.length === 1} />

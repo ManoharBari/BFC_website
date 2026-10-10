@@ -29,25 +29,25 @@ export function ContactClient() {
         sub="Interested in competing, partnering with BFC, sponsoring an event, or joining our community?"
       />
       <Section>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4">
           {paths.map(({ icon: I, title, action }) => (
             <button
               key={title}
               type="button"
               onClick={() => setTopic(title)}
-              className={`border p-6 text-left transition-colors ${
+              className={`border p-4 sm:p-6 text-left transition-colors cursor-pointer rounded-xs ${
                 topic === title
                   ? "border-primary bg-primary/10"
                   : "border-border bg-surface-raised hover:border-primary/60"
               }`}
             >
-              <I className="h-8 w-8 text-primary" />
-              <h2 className="mt-5 text-3xl">{title}</h2>
-              <p className="mt-1 text-xs font-black uppercase tracking-wider text-muted-foreground">{action}</p>
+              <I className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+              <h2 className="mt-3 sm:mt-5 text-xl sm:text-3xl break-words">{title}</h2>
+              <p className="mt-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-muted-foreground">{action}</p>
             </button>
           ))}
         </div>
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_.7fr]">
+        <div className="mt-8 sm:mt-12 grid gap-8 lg:grid-cols-[1.3fr_.7fr]">
           {sent ? (
             <p className="border border-primary/50 bg-primary/10 p-8 font-display text-2xl font-black uppercase text-primary">
               Thanks — the BFC team will be in touch.

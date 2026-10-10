@@ -24,26 +24,26 @@ export default function RankingsPage() {
       <Section>
         <div className="grid gap-6 md:grid-cols-2">
           {rankings.map((r) => (
-            <div key={r.title} className="border border-border bg-surface-raised">
-              <h2 className="bg-primary px-6 py-4 text-3xl text-primary-foreground">{r.title}</h2>
+            <div key={r.title} className="border border-border bg-surface-raised shadow-sm">
+              <h2 className="bg-primary px-4 py-3.5 sm:px-6 sm:py-4 text-2xl sm:text-3xl text-primary-foreground">{r.title}</h2>
               <ol>
                 {r.list.map((n, i) => (
                   <li
                     key={n}
-                    className={`flex items-center gap-5 border-t border-border px-6 py-4 first:border-t-0 ${
+                    className={`flex items-center gap-3 sm:gap-5 border-t border-border px-4 py-3.5 sm:px-6 sm:py-4 first:border-t-0 ${
                       i === 0 ? "bg-championship/5" : ""
                     }`}
                   >
                     <span
-                      className={`font-display text-3xl font-black ${
+                      className={`font-display text-2xl sm:text-3xl font-black shrink-0 ${
                         i === 0 ? "text-championship" : "text-muted-foreground"
                       }`}
                     >
                       {i === 0 ? "C" : i}
                     </span>
-                    <span className="font-display text-2xl font-black uppercase">{n}</span>
+                    <span className="font-display text-xl sm:text-2xl font-black uppercase truncate">{n}</span>
                     {i === 0 ? (
-                      <span className="ml-auto text-[10px] font-black uppercase tracking-widest text-championship">
+                      <span className="ml-auto shrink-0 rounded bg-championship/15 px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-championship">
                         Champion
                       </span>
                     ) : null}

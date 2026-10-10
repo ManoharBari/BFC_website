@@ -2,11 +2,103 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, Play, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { event, partners, type Athlete, type Bout, type news as NewsList } from "@/lib/bfc-data";
+
+export function ScrollReveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out will-change-transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function TypingHeadline({
+  phrases = [
+    "Where champions rise.",
+    "The premier fight arena.",
+    "Mauritius' biggest combat stage.",
+    "Championship glory awaits.",
+  ],
+  className = "",
+}: {
+  phrases?: string[];
+  className?: string;
+}) {
+  const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
+  const [currentText, setCurrentText] = useState(phrases[0] ?? "");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const phrase = phrases[currentPhraseIndex] ?? phrases[0] ?? "";
+    let timeout: NodeJS.Timeout;
+
+    if (!isDeleting && currentText === phrase) {
+      timeout = setTimeout(() => setIsDeleting(true), 2400);
+    } else if (isDeleting && currentText === "") {
+      setIsDeleting(false);
+      setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
+    } else {
+      const speed = isDeleting ? 30 : 70;
+      timeout = setTimeout(() => {
+        setCurrentText((prev) =>
+          isDeleting ? phrase.substring(0, prev.length - 1) : phrase.substring(0, prev.length + 1)
+        );
+      }, speed);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [currentText, isDeleting, currentPhraseIndex, phrases]);
+
+  return (
+    <span className={`inline-flex items-center min-h-[1.5em] ${className}`}>
+      <span>{currentText}</span>
+      <span className="ml-1.5 inline-block h-[0.85em] w-[3px] bg-championship animate-pulse shadow-[0_0_8px_rgba(217,163,35,0.8)]" />
+    </span>
+  );
+}
 
 export const mainNav = [
   { label: "Home", to: "/" },
@@ -29,50 +121,74 @@ export const moreNav = [
 
 export const allNav = [...mainNav, ...moreNav];
 
-export function Brand() {
+export function Brand({ showText = true, className = "" }: { showText?: boolean; className?: string }) {
   return (
-    <Link href="/" aria-label="Battle For Champions home" className="font-display text-3xl font-black italic text-foreground">
-      B<span className="text-primary">F</span>C
+    <Link
+      href="/"
+      aria-label="Battle For Champions home"
+      className={`group flex items-center gap-2.5 transition-transform duration-300 hover:scale-105 ${className}`}
+    >
+
+      {showText ? (
+        <span className="font-display text-2xl sm:text-3xl font-black italic tracking-tight text-foreground">
+          B<span className="text-primary transition-colors duration-300 group-hover:text-primary-strong">F</span>C
+        </span>
+      ) : null}
     </Link>
   );
 }
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const linkCls = "text-[11px] font-bold uppercase transition-colors hover:text-primary";
 
   return (
-    <header className="absolute inset-x-0 top-0 z-30 border-b border-foreground/10 bg-surface-deep/70 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-foreground/10 bg-surface-deep/85 backdrop-blur-md transition-all duration-300">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Brand />
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 xl:flex">
           {mainNav.map((i) => {
             const isActive = i.to === "/" ? pathname === "/" : pathname.startsWith(i.to);
             return (
               <Link
                 key={i.to}
                 href={i.to}
-                className={`${linkCls} ${isActive ? "text-primary font-black" : "text-foreground/65"}`}
+                className={`group relative py-2 text-[11px] font-bold uppercase tracking-wider transition-all duration-300 ${isActive ? "text-primary font-black" : "text-foreground/75 hover:text-foreground hover:-translate-y-0.5"
+                  }`}
               >
-                {i.label}
+                <span className="transition-colors duration-200">{i.label}</span>
+                <span
+                  className={`absolute bottom-0 left-0 h-[2px] transition-all duration-300 ease-out ${isActive
+                      ? "w-full bg-primary shadow-[0_0_12px_rgba(239,68,68,0.85)]"
+                      : "w-0 bg-primary/80 group-hover:w-full group-hover:shadow-[0_0_8px_rgba(239,68,68,0.6)]"
+                    }`}
+                />
               </Link>
             );
           })}
           <div className="group relative">
-            <button type="button" className={`${linkCls} text-foreground/65 flex items-center gap-1`}>
-              More <ChevronDown className="h-3 w-3" />
+            <button
+              type="button"
+              className="group relative flex items-center gap-1.5 py-2 text-[11px] font-bold uppercase tracking-wider text-foreground/75 transition-all duration-300 hover:text-foreground hover:-translate-y-0.5 cursor-pointer"
+            >
+              <span>More</span>
+              <ChevronDown className="h-3 w-3 text-primary transition-transform duration-300 group-hover:rotate-180" />
+              <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-primary/80 transition-all duration-300 ease-out group-hover:w-full group-hover:shadow-[0_0_8px_rgba(239,68,68,0.6)]" />
             </button>
-            <div className="invisible absolute right-0 top-full w-52 pt-4 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <div className="border border-border bg-surface-deep p-2">
+            <div className="invisible absolute right-0 top-full w-56 pt-2 opacity-0 -translate-y-2 transition-all duration-200 ease-out group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0">
+              <div className="border border-border/80 bg-surface-deep/95 p-2 shadow-2xl backdrop-blur-md rounded-xs">
                 {moreNav.map((i) => {
                   const isActive = pathname.startsWith(i.to);
                   return (
                     <Link
                       key={i.to}
                       href={i.to}
-                      className={`${linkCls} block px-3 py-2.5 ${isActive ? "text-primary font-black" : "text-foreground/65"}`}
+                      className={`group flex items-center justify-between px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-all duration-200 rounded-xs hover:translate-x-1.5 ${isActive
+                          ? "text-primary font-black bg-surface-raised"
+                          : "text-foreground/75 hover:bg-surface-raised hover:text-primary"
+                        }`}
                     >
-                      {i.label}
+                      <span>{i.label}</span>
+                      <ArrowRight className="h-3 w-3 opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5 text-primary" />
                     </Link>
                   );
                 })}
@@ -81,31 +197,100 @@ export function SiteHeader() {
           </div>
         </nav>
         <div className="hidden xl:block">
-          <Button asChild variant="fight" size="fight">
+          <Button asChild variant="fight" size="fight" className="group">
             <Link href="/events/bfc-2026">
-              View event <ArrowRight />
+              <span>View event</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </Button>
         </div>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button size="icon" variant="ghost" className="xl:hidden" aria-label="Open menu">
-              <Menu />
-            </Button>
-          </SheetTrigger>
-          <SheetContent className="overflow-y-auto border-border bg-surface-deep">
-            <SheetTitle className="font-display text-2xl uppercase">BFC Menu</SheetTitle>
-            <nav className="mt-8 flex flex-col gap-4">
-              {allNav.map((i) => (
-                <SheetClose asChild key={i.to}>
-                  <Link href={i.to} className="font-display text-2xl font-black uppercase">
-                    {i.label}
-                  </Link>
+        <div className="flex items-center gap-2 xl:hidden">
+          <Button asChild variant="fight" size="sm" className="h-9 px-3 text-[10px] sm:h-10 sm:px-4 sm:text-xs">
+            <Link href="/events/bfc-2026">BFC 2026</Link>
+          </Button>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button size="icon" variant="ghost" className="h-10 w-10 text-foreground" aria-label="Open menu">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent className="flex flex-col justify-between overflow-y-auto border-border bg-surface-deep px-6 py-8">
+              <div>
+                <div className="flex items-center justify-between border-b border-border pb-5">
+                  <Brand />
+                  <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-primary">
+                    27 June 2026
+                  </span>
+                </div>
+                <SheetTitle className="sr-only">Battle For Champions Navigation</SheetTitle>
+                <div className="mt-6">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-primary">Main Menu</p>
+                  <nav className="mt-3 flex flex-col space-y-1">
+                    {mainNav.map((i) => {
+                      const isActive = i.to === "/" ? pathname === "/" : pathname.startsWith(i.to);
+                      return (
+                        <SheetClose asChild key={i.to}>
+                          <Link
+                            href={i.to}
+                            className={`flex items-center justify-between rounded px-3 py-2 font-display text-2xl font-black uppercase transition-colors ${isActive
+                                ? "bg-primary text-primary-foreground"
+                                : "text-foreground hover:bg-surface-raised hover:text-primary"
+                              }`}
+                          >
+                            <span>{i.label}</span>
+                            <ArrowRight className="h-4 w-4 opacity-50" />
+                          </Link>
+                        </SheetClose>
+                      );
+                    })}
+                  </nav>
+                </div>
+                <div className="mt-6 border-t border-border pt-4">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">More</p>
+                  <nav className="mt-2 grid grid-cols-2 gap-2">
+                    {moreNav.map((i) => {
+                      const isActive = pathname.startsWith(i.to);
+                      return (
+                        <SheetClose asChild key={i.to}>
+                          <Link
+                            href={i.to}
+                            className={`rounded px-2.5 py-2 font-display text-lg font-bold uppercase transition-colors ${isActive
+                                ? "text-primary font-black bg-surface-raised"
+                                : "text-foreground/75 hover:bg-surface-raised hover:text-primary"
+                              }`}
+                          >
+                            {i.label}
+                          </Link>
+                        </SheetClose>
+                      );
+                    })}
+                  </nav>
+                </div>
+              </div>
+              <div className="mt-8 border-t border-border pt-6">
+                <SheetClose asChild>
+                  <Button asChild variant="fight" className="w-full">
+                    <Link href="/fight-card">
+                      Explore Fight Card <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
                 </SheetClose>
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
+                <div className="mt-5 flex justify-center gap-3">
+                  {socialLinks.map(({ label, icon }) => (
+                    <a
+                      key={label}
+                      href="#"
+                      aria-label={label}
+                      className="flex h-9 w-9 items-center justify-center rounded bg-foreground/10 text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                    >
+                      {icon}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );
@@ -116,29 +301,44 @@ export function PageHero({
   title,
   sub,
   image,
+  mobileImage,
 }: {
   label: string;
   title: React.ReactNode;
   sub?: string;
   image?: string;
+  mobileImage?: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border pb-16 pt-40 md:pb-24 md:pt-48">
+    <section className="relative overflow-hidden border-b border-border pb-12 pt-28 sm:pb-16 sm:pt-36 md:pb-24 md:pt-44">
       {image ? (
         <>
-          <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" />
-          <div className="absolute inset-0 bg-gradient-to-b from-surface-deep/60 to-background" />
+          <picture className="absolute inset-0 h-full w-full">
+            {mobileImage ? <source media="(max-width: 767px)" srcSet={mobileImage} /> : null}
+            <img
+              src={image}
+              alt=""
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-top sm:object-center opacity-35"
+            />
+          </picture>
+          <div className="absolute inset-0 bg-gradient-to-b from-surface-deep/80 via-surface-deep/45 to-background md:from-surface-deep/75 md:via-surface-deep/40 md:to-background" />
         </>
       ) : (
         <div aria-hidden className="footer-dots absolute inset-0" />
       )}
-      <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="flex items-center gap-2.5 text-xs font-black uppercase tracking-widest text-primary">
-          <span aria-hidden className="inline-block h-2.5 w-2.5 rotate-45 bg-championship" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-primary">
+          <span
+            aria-hidden="true"
+            className="inline-block h-0 w-0 border-b-[8px] border-b-primary border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent"
+          />
           {label}
         </p>
-        <h1 className="mt-4 max-w-5xl text-6xl leading-[.86] md:text-8xl">{title}</h1>
-        {sub ? <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{sub}</p> : null}
+        <h1 className="mt-4 max-w-5xl text-4xl sm:text-6xl md:text-8xl lg:text-9xl leading-[.88] break-words">{title}</h1>
+        {sub ? <p className="mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-muted-foreground">{sub}</p> : null}
       </div>
     </section>
   );
@@ -156,15 +356,18 @@ export function SectionHeading({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <div className="mb-8 sm:mb-12 flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
       <div>
-        <p className="flex items-center gap-2.5 text-xs font-black uppercase tracking-widest text-primary">
-          <span aria-hidden className="inline-block h-2.5 w-2.5 rotate-45 bg-championship" />
+        <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-primary">
+          <span
+            aria-hidden="true"
+            className="inline-block h-0 w-0 border-b-[8px] border-b-primary border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent"
+          />
           {label}
         </p>
-        <h2 className="mt-3 text-5xl leading-[.9] md:text-7xl">{title}</h2>
+        <h2 className="mt-3 text-3xl sm:text-5xl md:text-7xl leading-[.9] break-words">{title}</h2>
       </div>
-      {sub ? <p className="max-w-sm text-muted-foreground">{sub}</p> : null}
+      {sub ? <p className="max-w-sm text-sm sm:text-base text-muted-foreground">{sub}</p> : null}
       {action}
     </div>
   );
@@ -172,8 +375,8 @@ export function SectionHeading({
 
 export function BoutPhotoArea({ bout, tall = false }: { bout: Bout; tall?: boolean }) {
   return (
-    <div className={`card-photo relative flex items-end justify-center border-b border-foreground/10 ${tall ? "h-80 md:h-96" : "h-72"}`}>
-      <span className="absolute left-1/2 top-4 z-10 -translate-x-1/2 text-xs font-black uppercase tracking-[0.3em] text-card-light-foreground/60">
+    <div className={`card-photo relative flex items-end justify-center border-b border-foreground/10 ${tall ? "h-64 sm:h-80 md:h-96" : "h-56 sm:h-64 md:h-72"}`}>
+      <span className="absolute left-1/2 top-3 sm:top-4 z-10 -translate-x-1/2 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-card-light-foreground/60 whitespace-nowrap">
         {event.dateChip}
       </span>
       <img
@@ -182,11 +385,11 @@ export function BoutPhotoArea({ bout, tall = false }: { bout: Bout; tall?: boole
         loading="lazy"
         width={768}
         height={1152}
-        className="h-[86%] w-auto object-contain object-bottom"
+        className="h-[88%] max-w-[45%] w-auto object-contain object-bottom pointer-events-none transition-transform duration-500 ease-out group-hover:scale-105"
       />
       <span
         aria-hidden
-        className="z-10 -mx-5 mb-8 font-display text-7xl font-black italic leading-none text-primary md:-mx-7 md:text-8xl"
+        className="z-10 -mx-3 sm:-mx-5 md:-mx-7 mb-4 sm:mb-8 font-display text-4xl sm:text-6xl md:text-8xl font-black italic leading-none text-primary select-none transition-transform duration-300 group-hover:scale-110"
       >
         VS
       </span>
@@ -196,14 +399,14 @@ export function BoutPhotoArea({ bout, tall = false }: { bout: Bout; tall?: boole
         loading="lazy"
         width={768}
         height={1152}
-        className="h-[86%] w-auto -scale-x-100 object-contain object-bottom"
+        className="h-[88%] max-w-[45%] w-auto -scale-x-100 object-contain object-bottom pointer-events-none transition-transform duration-500 ease-out group-hover:-scale-x-105 group-hover:scale-y-105"
       />
     </div>
   );
 }
 
 export const darkBtnCls =
-  "subscribe-cut inline-flex h-12 items-center gap-2 bg-card-light-foreground px-7 text-xs font-bold uppercase tracking-wider text-card-light transition-colors hover:bg-primary hover:text-primary-foreground";
+  "subscribe-cut inline-flex h-11 sm:h-12 items-center gap-2 bg-card-light-foreground px-5 sm:px-7 text-xs font-bold uppercase tracking-wider text-card-light transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_25px_rgba(239,68,68,0.5)] hover:-translate-y-0.5 active:scale-[0.98]";
 
 export function BoutCard({
   bout,
@@ -217,18 +420,21 @@ export function BoutCard({
   className?: string;
 }) {
   return (
-    <article className={`flex flex-col overflow-hidden bg-card-light text-card-light-foreground ${className}`}>
+    <article className={`group flex flex-col overflow-hidden bg-card-light text-card-light-foreground shadow-fight transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.35)] ${className}`}>
       <BoutPhotoArea bout={bout} tall={tall} />
-      <div className="flex flex-1 flex-col items-center px-6 py-8 text-center">
-        <p className="text-[11px] font-black uppercase tracking-[0.3em] text-primary">{bout.segment}</p>
-        <h3 className="mt-3 text-3xl md:text-4xl">
+      <div className="flex flex-1 flex-col items-center px-4 py-6 sm:px-6 sm:py-8 text-center">
+        <p className="flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-[0.25em] text-primary">
+         
+          {bout.segment}
+        </p>
+        <h3 className="mt-2 sm:mt-3 text-2xl sm:text-3xl md:text-4xl break-words leading-tight transition-colors duration-200 group-hover:text-primary">
           {bout.left} <span className="text-primary">vs</span> {bout.right}
         </h3>
-        <p className="mt-2 text-xs font-bold uppercase tracking-widest text-card-light-foreground/60">
+        <p className="mt-1.5 sm:mt-2 text-xs font-bold uppercase tracking-widest text-card-light-foreground/60">
           {bout.discipline} · {bout.weight}
         </p>
         {detailed ? (
-          <dl className="mt-6 grid w-full max-w-md grid-cols-2 gap-px border border-card-light-foreground/10 bg-card-light-foreground/10 text-left text-xs">
+          <dl className="mt-5 sm:mt-6 grid w-full max-w-md grid-cols-1 sm:grid-cols-2 gap-px border border-card-light-foreground/10 bg-card-light-foreground/10 text-left text-xs">
             {[
               ["Division", bout.division],
               ["Weight", bout.weight],
@@ -237,13 +443,13 @@ export function BoutCard({
             ].map(([k, v]) => (
               <div key={k} className="bg-card-light p-3">
                 <dt className="font-black uppercase tracking-wider text-card-light-foreground/50">{k}</dt>
-                <dd className="mt-1 font-bold">{v}</dd>
+                <dd className="mt-1 font-bold break-words">{v}</dd>
               </div>
             ))}
           </dl>
         ) : (
-          <Link href="/fight-card" className={`${darkBtnCls} mt-6`}>
-            View details <ArrowRight className="h-4 w-4" />
+          <Link href="/fight-card" className={`${darkBtnCls} mt-5 sm:mt-6`}>
+            View details <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         )}
       </div>
@@ -255,17 +461,17 @@ export function AthleteCard({ athlete }: { athlete: Athlete }) {
   return (
     <Link
       href={`/athletes/${athlete.slug}`}
-      className="group block overflow-hidden border border-border bg-surface-raised transition-colors hover:border-championship/50 focus-visible:outline-championship"
+      className="group block overflow-hidden border border-border bg-surface-raised transition-all duration-300 hover:border-championship/60 hover:-translate-y-1.5 hover:shadow-[0_16px_32px_rgba(217,163,35,0.18)] focus-visible:outline-championship"
     >
-      <div className="relative h-80 overflow-hidden bg-card md:h-[22rem]">
+      <div className="relative h-72 sm:h-80 md:h-[22rem] overflow-hidden bg-card">
         <span
           aria-hidden
-          className="absolute inset-x-0 top-0 overflow-hidden whitespace-nowrap text-center font-display text-[7.4rem] font-black uppercase leading-[.78] text-foreground/[0.07]"
+          className="pointer-events-none select-none absolute inset-x-0 top-0 overflow-hidden whitespace-nowrap text-center font-display text-[5.5rem] sm:text-[6.5rem] md:text-[7.4rem] font-black uppercase leading-[.78] text-foreground/[0.07] transition-all duration-500 group-hover:text-foreground/[0.12]"
         >
           {athlete.name}
         </span>
         <span
-          className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-foreground/15 bg-surface-deep text-[10px] font-black"
+          className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-foreground/15 bg-surface-deep text-[10px] font-black transition-colors duration-300 group-hover:border-championship group-hover:text-championship"
           aria-label="Mauritius"
         >
           MU
@@ -276,20 +482,20 @@ export function AthleteCard({ athlete }: { athlete: Athlete }) {
           loading="lazy"
           width={768}
           height={1152}
-          className="absolute inset-x-0 bottom-0 mx-auto h-[95%] w-auto max-w-none object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.035]"
+          className="absolute inset-x-0 bottom-0 mx-auto h-[92%] sm:h-[95%] w-auto max-w-none object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
       </div>
-      <div className="athlete-name-cut relative z-10 -mt-7 bg-background px-4 pb-6 pt-12 text-center">
-        <h3 className="text-3xl leading-none">{athlete.name}</h3>
-        <p className="mt-2 text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">
+      <div className="athlete-name-cut relative z-10 -mt-7 bg-background px-4 pb-6 pt-11 sm:pt-12 text-center transition-colors duration-300 group-hover:bg-surface-deep">
+        <h3 className="text-2xl sm:text-3xl leading-none break-words transition-colors duration-300 group-hover:text-championship">{athlete.name}</h3>
+        <p className="mt-1.5 sm:mt-2 text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">
           &ldquo;{athlete.nickname}&rdquo;
         </p>
       </div>
-      <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-5 text-[10px] font-black uppercase tracking-wider text-foreground/65">
-        <span>
+      <div className="flex items-center justify-between gap-2 border-t border-border px-4 sm:px-5 py-4 sm:py-5 text-[10px] font-black uppercase tracking-wider text-foreground/65">
+        <span className="truncate">
           {athlete.discipline} · {athlete.weight}
         </span>
-        <span className="text-championship">
+        <span className="shrink-0 text-championship font-black">
           {athlete.record.w}–{athlete.record.l}–{athlete.record.d}
         </span>
       </div>
@@ -299,25 +505,28 @@ export function AthleteCard({ athlete }: { athlete: Athlete }) {
 
 export function NewsCard({ item }: { item: (typeof NewsList)[number] }) {
   return (
-    <article className="group flex overflow-hidden bg-card-light text-card-light-foreground shadow-fight">
-      <div className="relative w-1/2 shrink-0 overflow-hidden">
+    <article className="group flex flex-col sm:flex-row overflow-hidden bg-card-light text-card-light-foreground shadow-fight transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(239,68,68,0.25)]">
+      <div className="relative w-full sm:w-1/2 shrink-0 overflow-hidden min-h-48 sm:min-h-56">
         <img
           src={item.image}
           alt={item.title}
           loading="lazy"
-          className="h-full min-h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-48 sm:h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
         />
         <span
           aria-hidden
-          className="subscribe-cut absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-primary text-primary-foreground"
+          className="subscribe-cut absolute left-1/2 top-1/2 flex h-12 w-12 sm:h-14 sm:w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-primary text-primary-foreground transition-all duration-300 group-hover:scale-115 group-hover:bg-primary-strong group-hover:shadow-[0_0_20px_rgba(239,68,68,0.6)]"
         >
-          <Play className="h-6 w-6" fill="currentColor" />
+          <Play className="h-5 w-5 sm:h-6 sm:w-6" fill="currentColor" />
         </span>
       </div>
-      <div className="flex flex-1 flex-col justify-center px-6 py-8 md:px-8">
-        <p className="text-[10px] font-black uppercase tracking-[0.28em] text-primary">{item.category}</p>
-        <h3 className="mt-3 text-2xl leading-[.95] md:text-3xl">{item.title}</h3>
-        <p className="mt-4 text-xs font-bold text-card-light-foreground/55">{item.date}</p>
+      <div className="flex flex-1 flex-col justify-center px-5 py-6 sm:px-6 sm:py-8 md:px-8">
+        <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.25em] text-primary">
+          
+          {item.category}
+        </p>
+        <h3 className="mt-2.5 sm:mt-3 text-xl sm:text-2xl md:text-3xl leading-snug break-words transition-colors duration-200 group-hover:text-primary">{item.title}</h3>
+        <p className="mt-3 sm:mt-4 text-xs font-bold text-card-light-foreground/55">{item.date}</p>
       </div>
     </article>
   );
@@ -325,8 +534,8 @@ export function NewsCard({ item }: { item: (typeof NewsList)[number] }) {
 
 export function PartnerLogo({ name, icon }: { name: string; icon: React.ReactNode }) {
   return (
-    <div className="flex h-16 w-16 flex-col items-center justify-center gap-1 rounded-full border-2 border-current px-1.5 text-center opacity-75 transition-opacity hover:opacity-100">
-      <span aria-hidden className="[&>svg]:h-5 [&>svg]:w-5">
+    <div className="flex h-14 w-14 sm:h-16 sm:w-16 flex-col items-center justify-center gap-1 rounded-full border-2 border-current px-1 text-center opacity-75 transition-all duration-300 hover:opacity-100 hover:scale-115 hover:border-primary hover:text-primary hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] cursor-pointer">
+      <span aria-hidden className="[&>svg]:h-4 [&>svg]:w-4 sm:[&>svg]:h-5 sm:[&>svg]:w-5 transition-transform duration-300 hover:rotate-6">
         {icon}
       </span>
       <span className="text-[7px] font-black uppercase leading-tight tracking-wider">{name}</span>
@@ -338,13 +547,13 @@ export function PartnersBlock() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <article className="partner-cut-left flex flex-col bg-primary">
-        <div className="flex flex-1 items-center px-8 py-14 md:px-14">
-          <h3 className="max-w-md text-5xl leading-[.92] text-primary-foreground md:text-6xl">
+        <div className="flex flex-1 items-center px-6 py-10 sm:px-8 sm:py-14 md:px-14">
+          <h3 className="max-w-md text-3xl sm:text-5xl md:text-6xl leading-[.92] text-primary-foreground break-words">
             Trusted by champions of the fight game
           </h3>
         </div>
-        <div className="bg-card-light px-8 py-8 text-card-light-foreground md:px-14">
-          <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-6 sm:justify-between">
+        <div className="bg-card-light px-6 py-6 sm:px-8 sm:py-8 text-card-light-foreground md:px-14">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-7">
             {partners.slice(0, 5).map((p) => (
               <PartnerLogo key={p.name} {...p} />
             ))}
@@ -352,16 +561,16 @@ export function PartnersBlock() {
         </div>
       </article>
       <article className="partner-cut-right flex flex-col bg-surface-deep">
-        <div className="bg-foreground/[0.12] py-8 pl-28 pr-8 text-foreground/85 md:pl-40 md:pr-14">
-          <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-6 sm:justify-between">
+        <div className="bg-foreground/[0.12] py-6 pl-12 pr-6 sm:py-8 sm:pl-24 sm:pr-8 md:pl-36 md:pr-12 lg:pl-40 lg:pr-14 text-foreground/85">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-7">
             {partners.slice(4, 8).map((p) => (
               <PartnerLogo key={p.name} {...p} />
             ))}
           </div>
         </div>
-        <div className="flex flex-1 flex-col justify-center px-8 py-14 md:px-14">
-          <h3 className="max-w-md text-5xl leading-[.92] md:text-6xl">Our partners</h3>
-          <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">
+        <div className="flex flex-1 flex-col justify-center px-6 py-10 sm:px-8 sm:py-14 md:px-14">
+          <h3 className="max-w-md text-3xl sm:text-5xl md:text-6xl leading-[.92] break-words">Our partners</h3>
+          <p className="mt-4 sm:mt-6 max-w-md leading-relaxed text-sm sm:text-base text-muted-foreground">
             BFC is proud to collaborate with organisations and partners who share our commitment to developing combat sports and supporting athletes.
           </p>
         </div>
@@ -515,33 +724,19 @@ export function SiteFooter() {
   );
 }
 
-export function Section({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function Section({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   return (
-    <section className={`py-20 md:py-28 ${className}`}>
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">{children}</div>
-    </section>
-  );
-}
-
-export function FollowBFC() {
-  return (
-    <section className="border-t border-border bg-surface-raised py-20 text-center">
-      <Trophy className="mx-auto h-10 w-10 text-championship" />
-      <h2 className="mx-auto mt-5 max-w-4xl text-5xl leading-[.9] md:text-7xl">Follow BFC</h2>
-      <p className="mx-auto mt-6 max-w-xl text-muted-foreground">
-        Event announcements, fight cards, athlete updates and highlights — first.
-      </p>
-      <div className="mt-8 flex justify-center gap-3">
-        {socialLinks.map(({ label, icon }) => (
-          <a
-            key={label}
-            href="#"
-            aria-label={label}
-            className="flex h-14 w-14 items-center justify-center bg-primary text-primary-foreground transition-colors hover:bg-primary-strong [&>svg]:h-5 [&>svg]:w-5"
-          >
-            {icon}
-          </a>
-        ))}
+    <section className={`py-12 sm:py-16 md:py-24 ${className}`}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <ScrollReveal delay={delay}>{children}</ScrollReveal>
       </div>
     </section>
   );

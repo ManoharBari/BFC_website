@@ -78,10 +78,10 @@ export default function AboutPage() {
           ].map(([Icon, t, d]) => {
             const I = Icon as typeof Target;
             return (
-              <div key={t as string} className="border border-border bg-surface-raised p-8 md:p-12">
-                <I className="h-9 w-9 text-primary" />
-                <h2 className="mt-6 text-5xl">{t as string}</h2>
-                <p className="mt-4 text-muted-foreground">{d as string}</p>
+              <div key={t as string} className="border border-border bg-surface-raised p-6 sm:p-8 md:p-12 shadow-sm">
+                <I className="h-8 w-8 sm:h-9 sm:w-9 text-primary" />
+                <h2 className="mt-4 sm:mt-6 text-3xl sm:text-5xl break-words">{t as string}</h2>
+                <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-muted-foreground">{d as string}</p>
               </div>
             );
           })}
@@ -89,12 +89,12 @@ export default function AboutPage() {
       </Section>
       <Section>
         <SectionHeading label="Our values" title="What we fight for." />
-        <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid border-l border-t border-border grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
           {values.map(([n, t, d]) => (
-            <div key={t} className="min-h-56 border-b border-r border-border p-6">
-              <span className="font-display text-3xl font-black text-primary">{n}</span>
-              <h3 className="mt-10 text-2xl">{t}</h3>
-              <p className="mt-3 text-sm text-muted-foreground">{d}</p>
+            <div key={t} className="min-h-48 sm:min-h-56 border-b border-r border-border p-5 sm:p-6">
+              <span className="font-display text-2xl sm:text-3xl font-black text-primary">{n}</span>
+              <h3 className="mt-6 sm:mt-10 text-xl sm:text-2xl break-words">{t}</h3>
+              <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-muted-foreground">{d}</p>
             </div>
           ))}
         </div>

@@ -52,31 +52,31 @@ export default async function AthleteDetailPage({ params }: Props) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border pt-28">
+      <section className="relative overflow-hidden border-b border-border pt-20 sm:pt-28">
         <div aria-hidden className="footer-dots absolute inset-0" />
-        <div className="relative mx-auto grid max-w-7xl items-end gap-10 px-5 lg:grid-cols-2 lg:px-8">
-          <div className="pb-16">
+        <div className="relative mx-auto grid max-w-7xl items-end gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div className="pb-8 sm:pb-16">
             <Link
               href="/athletes"
               className="flex items-center gap-2 text-xs font-black uppercase text-muted-foreground hover:text-primary"
             >
               <ArrowLeft className="h-4 w-4" /> All athletes
             </Link>
-            <p className="mt-8 text-xs font-black uppercase tracking-widest text-primary">Athlete profile</p>
-            <h1 className="mt-3 text-7xl leading-[.85] md:text-9xl">{a.name}</h1>
-            <p className="mt-3 text-sm font-black uppercase tracking-[0.25em] text-muted-foreground">
+            <p className="mt-6 sm:mt-8 text-xs font-black uppercase tracking-widest text-primary">Athlete profile</p>
+            <h1 className="mt-2 sm:mt-3 text-5xl sm:text-7xl md:text-9xl leading-[.85] break-words">{a.name}</h1>
+            <p className="mt-2 sm:mt-3 text-xs sm:text-sm font-black uppercase tracking-[0.25em] text-muted-foreground">
               &ldquo;{a.nickname}&rdquo;
             </p>
-            <dl className="mt-10 grid grid-cols-2 gap-px border border-border bg-border text-sm">
+            <dl className="mt-8 sm:mt-10 grid grid-cols-2 gap-px border border-border bg-border text-sm">
               {[
                 ["Country", "Mauritius 🇲🇺"],
                 ["Team", a.team],
                 ["Discipline", a.discipline],
                 ["Weight class", a.weight],
               ].map(([k, v]) => (
-                <div key={k} className="bg-background p-4">
+                <div key={k} className="bg-background p-3.5 sm:p-4">
                   <dt className="text-[10px] font-black uppercase tracking-wider text-muted-foreground">{k}</dt>
-                  <dd className="mt-1 font-display text-xl font-black uppercase">{v}</dd>
+                  <dd className="mt-1 font-display text-lg sm:text-xl font-black uppercase break-words">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -86,7 +86,7 @@ export default async function AthleteDetailPage({ params }: Props) {
             alt={a.name}
             width={768}
             height={1152}
-            className="mx-auto h-[560px] w-auto object-contain object-bottom"
+            className="mx-auto h-72 sm:h-96 md:h-[460px] lg:h-[560px] w-auto max-w-full object-contain object-bottom pointer-events-none"
           />
         </div>
       </section>

@@ -2,6 +2,7 @@ import React from "react";
 import type { StaticImageData } from "next/image";
 import { Dumbbell, Flame, Medal, Shield, Swords, Trophy, Tv, Handshake } from "lucide-react";
 import heroImageImport from "@/assets/bfc-hero.jpg";
+import heroMobileImageImport from "@/assets/bfc-hero-mobile.jpg";
 import actionImageImport from "@/assets/bfc-action.jpg";
 import trainingImageImport from "@/assets/bfc-training.jpg";
 import newsImage1Import from "@/assets/bfc-news-1.jpg";
@@ -15,6 +16,7 @@ const getSrc = (img: string | StaticImageData): string =>
   typeof img === "object" && img !== null && "src" in img ? img.src : String(img);
 
 export const heroImage = getSrc(heroImageImport);
+export const heroMobileImage = getSrc(heroMobileImageImport);
 export const actionImage = getSrc(actionImageImport);
 export const trainingImage = getSrc(trainingImageImport);
 export const newsImage1 = getSrc(newsImage1Import);
@@ -26,6 +28,7 @@ export const fighter4 = getSrc(fighter4Import);
 
 export const images = {
   heroImage,
+  heroMobileImage,
   actionImage,
   trainingImage,
   newsImage1,
