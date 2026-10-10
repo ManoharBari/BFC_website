@@ -1,0 +1,121 @@
+import React from "react";
+import type { StaticImageData } from "next/image";
+import { Dumbbell, Flame, Medal, Shield, Swords, Trophy, Tv, Handshake } from "lucide-react";
+import heroImageImport from "@/assets/bfc-hero.jpg";
+import actionImageImport from "@/assets/bfc-action.jpg";
+import trainingImageImport from "@/assets/bfc-training.jpg";
+import newsImage1Import from "@/assets/bfc-news-1.jpg";
+import newsImage2Import from "@/assets/bfc-news-2.jpg";
+import fighter1Import from "@/assets/bfc-fighter-1.png";
+import fighter2Import from "@/assets/bfc-fighter-2.png";
+import fighter3Import from "@/assets/bfc-fighter-3.png";
+import fighter4Import from "@/assets/bfc-fighter-4.png";
+
+const getSrc = (img: string | StaticImageData): string =>
+  typeof img === "object" && img !== null && "src" in img ? img.src : String(img);
+
+export const heroImage = getSrc(heroImageImport);
+export const actionImage = getSrc(actionImageImport);
+export const trainingImage = getSrc(trainingImageImport);
+export const newsImage1 = getSrc(newsImage1Import);
+export const newsImage2 = getSrc(newsImage2Import);
+export const fighter1 = getSrc(fighter1Import);
+export const fighter2 = getSrc(fighter2Import);
+export const fighter3 = getSrc(fighter3Import);
+export const fighter4 = getSrc(fighter4Import);
+
+export const images = {
+  heroImage,
+  actionImage,
+  trainingImage,
+  newsImage1,
+  newsImage2,
+  fighter1,
+  fighter2,
+  fighter3,
+  fighter4,
+};
+
+export const event = {
+  name: "BFC 2026",
+  title: "Battle For Champions",
+  date: "27 June 2026",
+  dateChip: "27/06",
+  venue: "Phoenix Gymnasium, Mauritius",
+  doors: "Doors 17:00 · First bout 18:30",
+};
+
+export type Segment = "Main Event" | "Co-Main Event" | "Featured Bouts" | "Preliminary Bouts" | "BJJ Super Fight";
+
+export const bouts = [
+  { segment: "Main Event" as Segment, left: "Athlete A", right: "Athlete B", leftTeam: "Team Alpha", rightTeam: "Team Bravo", weight: "Lightweight (70 kg)", division: "Men's Pro", discipline: "MMA", result: "Athlete A won by Submission (R2)", leftImg: fighter1, rightImg: fighter2 },
+  { segment: "Co-Main Event" as Segment, left: "Athlete C", right: "Athlete D", leftTeam: "Team Charlie", rightTeam: "Team Delta", weight: "Welterweight (77 kg)", division: "Men's Pro", discipline: "MMA", result: "Athlete C won by Decision", leftImg: fighter3, rightImg: fighter4 },
+  { segment: "Featured Bouts" as Segment, left: "Athlete E", right: "Athlete F", leftTeam: "Team Echo", rightTeam: "Team Foxtrot", weight: "Featherweight (66 kg)", division: "Men's Pro", discipline: "MMA", result: "Pending", leftImg: fighter2, rightImg: fighter3 },
+  { segment: "Featured Bouts" as Segment, left: "Athlete G", right: "Athlete H", leftTeam: "Team Golf", rightTeam: "Team Hotel", weight: "Middleweight (84 kg)", division: "Men's Pro", discipline: "Muay Thai", result: "Pending", leftImg: fighter4, rightImg: fighter1 },
+  { segment: "Preliminary Bouts" as Segment, left: "Athlete K", right: "Athlete L", leftTeam: "Team Kilo", rightTeam: "Team Lima", weight: "Bantamweight (61 kg)", division: "Amateur", discipline: "MMA", result: "Pending", leftImg: fighter1, rightImg: fighter3 },
+  { segment: "Preliminary Bouts" as Segment, left: "Athlete M", right: "Athlete N", leftTeam: "Team Mike", rightTeam: "Team November", weight: "Strawweight (52 kg)", division: "Women's Amateur", discipline: "MMA", result: "Pending", leftImg: fighter2, rightImg: fighter4 },
+  { segment: "BJJ Super Fight" as Segment, left: "Athlete I", right: "Athlete J", leftTeam: "Team India", rightTeam: "Team Juliet", weight: "Absolute", division: "Black Belt", discipline: "Brazilian Jiu-Jitsu", result: "Pending", leftImg: fighter3, rightImg: fighter2 },
+];
+export type Bout = (typeof bouts)[number];
+export const segments: Segment[] = ["Main Event", "Co-Main Event", "Featured Bouts", "Preliminary Bouts", "BJJ Super Fight"];
+
+export const athletes = [
+  { slug: "athlete-a", name: "Athlete A", nickname: "The Vanguard", team: "Team Alpha", discipline: "MMA", weight: "Lightweight", record: { w: 8, l: 1, d: 0 }, image: fighter1, bio: "A relentless pressure fighter known for suffocating grappling and a never-quit mindset.", highlights: ["National MMA champion 2025", "5 wins by submission"], appearances: ["BFC 2026 — Main Event"] },
+  { slug: "athlete-b", name: "Athlete B", nickname: "Stone Fist", team: "Team Bravo", discipline: "MMA", weight: "Lightweight", record: { w: 7, l: 2, d: 0 }, image: fighter2, bio: "A heavy-handed striker with knockout power in both hands and a sharp counter game.", highlights: ["4 knockout wins", "Regional striking champion"], appearances: ["BFC 2026 — Main Event"] },
+  { slug: "athlete-c", name: "Athlete C", nickname: "Silent Storm", team: "Team Charlie", discipline: "MMA", weight: "Welterweight", record: { w: 9, l: 1, d: 0 }, image: fighter3, bio: "Calm under pressure and technical everywhere, with a strong wrestling base.", highlights: ["9-fight career", "Wrestling national medallist"], appearances: ["BFC 2026 — Co-Main Event"] },
+  { slug: "athlete-d", name: "Athlete D", nickname: "Iron Will", team: "Team Delta", discipline: "Muay Thai", weight: "Welterweight", record: { w: 6, l: 2, d: 1 }, image: fighter4, bio: "A Muay Thai specialist with brutal clinch work and a lethal kicking game.", highlights: ["Muay Thai national title 2024"], appearances: ["BFC 2026 — Co-Main Event"] },
+];
+export type Athlete = (typeof athletes)[number];
+
+export const news = [
+  { slug: "bfc-2026-all-you-need-to-know", category: "Event", title: "BFC 2026: All You Need to Know", date: "6 June 2026", image: newsImage1 },
+  { slug: "official-fight-card", category: "Fight Card", title: "BFC Announces Official Fight Card", date: "24 May 2026", image: actionImage },
+  { slug: "meet-the-athletes", category: "Athletes", title: "Meet the Athletes: Athlete A", date: "9 May 2026", image: newsImage2 },
+  { slug: "behind-the-scenes", category: "Media", title: "Behind the Scenes at BFC", date: "27 Apr 2026", image: trainingImage },
+  { slug: "event-highlights", category: "Highlights", title: "BFC 2026: Event Highlights", date: "28 June 2026", image: heroImage },
+  { slug: "champions-crowned", category: "Results", title: "Champions Crowned at BFC 2026", date: "28 June 2026", image: actionImage },
+];
+
+export const results = [
+  { segment: "Main Event", winner: "Athlete A", loser: "Athlete B", method: "Submission (Rear-naked choke)", time: "R2 · 3:14", division: "Lightweight · MMA" },
+  { segment: "Co-Main Event", winner: "Athlete C", loser: "Athlete D", method: "Decision (Unanimous)", time: "R3 · 5:00", division: "Welterweight · MMA" },
+  { segment: "Featured Bout", winner: "Athlete E", loser: "Athlete F", method: "TKO (Punches)", time: "R1 · 4:02", division: "Featherweight · MMA" },
+  { segment: "BJJ Super Fight", winner: "Athlete I", loser: "Athlete J", method: "Submission (Armbar)", time: "7:41", division: "Absolute · Black Belt" },
+];
+
+export const rankings = [
+  { title: "Men's MMA", list: ["Athlete A", "Athlete C", "Athlete B", "Athlete E", "Athlete G"] },
+  { title: "Women's MMA", list: ["Athlete M", "Athlete N", "Athlete P", "Athlete Q", "Athlete R"] },
+  { title: "Brazilian Jiu-Jitsu", list: ["Athlete I", "Athlete J", "Athlete S", "Athlete T", "Athlete U"] },
+  { title: "Muay Thai", list: ["Athlete D", "Athlete H", "Athlete V", "Athlete W", "Athlete X"] },
+];
+
+export const rankingsHistory = [
+  { edition: "BFC 2026", date: "27 June 2026", champions: [["Men's MMA · Lightweight", "Athlete A"], ["Men's MMA · Welterweight", "Athlete C"], ["BJJ · Absolute", "Athlete I"]] },
+  { edition: "BFC 2025", date: "Inaugural edition", champions: [["Men's MMA · Lightweight", "Athlete B"], ["Muay Thai · Welterweight", "Athlete D"], ["BJJ · Absolute", "Athlete J"]] },
+];
+
+export const partners = [
+  { name: "MBJJF", type: "Federation", icon: <Shield className="h-6 w-6" /> },
+  { name: "GAMMA", type: "Federation", icon: <Swords className="h-6 w-6" /> },
+  { name: "Iron Fist Gym", type: "Event partner", icon: <Dumbbell className="h-6 w-6" /> },
+  { name: "Titan Academy", type: "Event partner", icon: <Medal className="h-6 w-6" /> },
+  { name: "Champions Club", type: "Sponsor", icon: <Trophy className="h-6 w-6" /> },
+  { name: "Warrior's Den", type: "Sponsor", icon: <Flame className="h-6 w-6" /> },
+  { name: "Fight TV", type: "Media partner", icon: <Tv className="h-6 w-6" /> },
+  { name: "Island Press", type: "Media partner", icon: <Handshake className="h-6 w-6" /> },
+];
+
+export const mediaItems = [
+  { title: "BFC 2026 Official Highlights", kind: "Video", image: actionImage },
+  { title: "Fight Night Gallery", kind: "Photos", image: heroImage },
+  { title: "Athlete Moments", kind: "Photos", image: newsImage2 },
+  { title: "Behind the Scenes", kind: "Video", image: trainingImage },
+];
+
+export const products = [
+  { name: "BFC 2026 Fight Tee", price: "Rs 890", image: newsImage1 },
+  { name: "BFC Rash Guard", price: "Rs 1,650", image: trainingImage },
+  { name: "BFC Hoodie", price: "Rs 1,990", image: actionImage },
+  { name: "BFC Snapback Cap", price: "Rs 690", image: newsImage2 },
+];
