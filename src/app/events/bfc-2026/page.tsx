@@ -74,7 +74,7 @@ export default function EventBFC2026Page() {
           </div>
         </div>
       </section>
-      <section id="fight-card" className="border-t border-border py-12 sm:py-20">
+      <section id="fight-card" className="py-12 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="Fight card"
@@ -94,7 +94,7 @@ export default function EventBFC2026Page() {
           </div>
         </div>
       </section>
-      <section id="results" className="border-t border-border bg-surface-deep py-12 sm:py-20">
+      <section id="results" className="bg-surface-deep py-12 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading label="Results" title="Results" />
           <div className="grid gap-4 md:grid-cols-2">

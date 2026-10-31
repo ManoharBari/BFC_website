@@ -1,33 +1,52 @@
 import type { Metadata } from "next";
-import { NewsCard, PageHero, Section } from "@/components/bfc/site";
-import { news } from "@/lib/bfc-data";
+import { NewsClient, type NewsArticle } from "./news-client";
+import { news as fallbackNews } from "@/lib/bfc-data";
+import { client } from "@/sanity/client";
+import { POSTS_QUERY } from "@/sanity/queries";
+import { urlFor } from "@/sanity/image";
 
 export const metadata: Metadata = {
-  title: "News & Updates",
+  title: "News & Bulletins | Battle For Champions (BFC)",
   description:
-    "Latest BFC news — fight card announcements, athlete features, behind the scenes and event highlights.",
+    "Official BFC news — Fight card releases, athlete camp reports, medical commission updates, and championship results.",
   openGraph: {
-    title: "News & Updates | Battle For Champions",
+    title: "News & Bulletins | Battle For Champions",
     description:
-      "Latest BFC news — fight card announcements, athlete features, behind the scenes and event highlights.",
+      "Official BFC news — Fight card releases, athlete camp reports, medical commission updates, and championship results.",
   },
 };
 
-export default function NewsPage() {
-  return (
-    <>
-      <PageHero
-        label="News & updates"
-        title="Latest news"
-        sub="Official announcements from BFC and our partners, including MBJJF."
-      />
-      <Section>
-        <div className="grid gap-6 md:grid-cols-2">
-          {news.map((n) => (
-            <NewsCard key={n.slug} item={n} />
-          ))}
-        </div>
-      </Section>
-    </>
-  );
+export default async function NewsPage() {
+  let posts: any[] = [];
+  try {
+    posts = await client.fetch(POSTS_QUERY);
+  } catch (e) {
+    posts = [];
+  }
+
+  const newsItems: NewsArticle[] =
+    posts && posts.length > 0
+      ? posts.map((post) => ({
+          slug: post.slug?.current || post._id,
+          title: post.title || "Untitled",
+          category: post.category || "General",
+          date: post.publishedAt
+            ? new Date(post.publishedAt).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })
+            : "Recent",
+          image: post.mainImage ? urlFor(post.mainImage).width(800).height(500).url() : undefined,
+          excerpt: post.excerpt || undefined,
+        }))
+      : fallbackNews.map((n) => ({
+          slug: n.slug,
+          title: n.title,
+          category: n.category,
+          date: n.date,
+          image: n.image,
+        }));
+
+  return <NewsClient initialArticles={newsItems} />;
 }

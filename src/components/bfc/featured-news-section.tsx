@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/bfc/site";
 
 export const featuredNewsData = {
@@ -42,7 +44,7 @@ export function FeaturedNewsSection() {
   const { hero, sidebar } = featuredNewsData;
 
   return (
-    <section className="relative overflow-hidden border-t-2 border-primary bg-card-light py-14 text-card-light-foreground sm:py-16 md:py-24">
+    <section className="relative overflow-hidden bg-card-light py-14 text-card-light-foreground sm:py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           {/* Section Header */}
@@ -62,17 +64,17 @@ export function FeaturedNewsSection() {
               </h2>
             </div>
 
-            {/* Cut-Corner "VIEW ALL NEWS" Button */}
-            <Link
-              href="/news"
-              className="subscribe-cut group relative inline-flex self-start items-center justify-center border border-card-light-foreground/80 bg-transparent px-6 py-3 font-display text-xs font-black uppercase tracking-wider text-card-light-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground sm:self-auto"
+            {/* "VIEW ALL NEWS" Button */}
+            <Button
+              asChild
+              variant="fightOutline"
+              size="fight"
+              className="self-start border-card-light-foreground/70 text-card-light-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground sm:self-auto"
             >
-              <span>VIEW ALL NEWS</span>
-              <span
-                aria-hidden="true"
-                className="absolute bottom-1 right-1 h-0 w-0 border-b-[5px] border-b-card-light-foreground border-l-[5px] border-l-transparent transition-colors group-hover:border-b-primary-foreground"
-              />
-            </Link>
+              <Link href="/news">
+                VIEW ALL NEWS <ArrowRight />
+              </Link>
+            </Button>
           </div>
 
           {/* Asymmetric 2-Column Grid */}
