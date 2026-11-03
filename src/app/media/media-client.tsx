@@ -306,19 +306,6 @@ export function MediaClient() {
             </button>
           </div>
         </div>
-
-        {/* Bottom Torn Paper Edge Transitioning Into Dark Footer */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 overflow-hidden leading-none select-none">
-          <svg
-            viewBox="0 0 1024 26"
-            fill="currentColor"
-            preserveAspectRatio="none"
-            className="h-7 sm:h-11 md:h-14 lg:h-16 w-full text-surface-deep"
-            aria-hidden="true"
-          >
-            <path d={BOT_TORN_PATH} />
-          </svg>
-        </div>
       </section>
     </div>
   );

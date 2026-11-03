@@ -58,33 +58,55 @@ export default function FightCardPage() {
 
             {/* Fighter Cutouts & Tale of the Tape Stats Bars */}
             <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6 sm:gap-8">
-              {/* Left Fighter Cutout */}
-              <div className="lg:col-span-3 flex justify-center lg:justify-end order-1">
-                <div className="relative max-w-xs w-full">
-                  <img
-                    src={mainBout.leftImg}
-                    alt={mainBout.left}
-                    className="mx-auto h-72 sm:h-84 md:h-96 w-auto max-w-full object-contain object-bottom filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)]"
-                  />
-                  <div className="text-center mt-2">
-                    <p className="font-display text-xl sm:text-2xl font-black uppercase text-white">
-                      {mainBout.left}
-                    </p>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-primary">
-                      {mainBout.leftTeam} · 🇲🇺 MU
-                    </p>
+              {/* Grouped Faceoff for Mobile & Tablet (Side-by-Side), flat on Desktop via lg:contents */}
+              <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:contents order-1">
+                {/* Left Fighter Cutout */}
+                <div className="lg:col-span-3 flex justify-center lg:justify-end">
+                  <div className="relative max-w-xs w-full">
+                    <img
+                      src={mainBout.leftImg}
+                      alt={mainBout.left}
+                      className="mx-auto h-52 xs:h-64 sm:h-80 md:h-96 w-auto max-w-full object-contain object-bottom filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)]"
+                    />
+                    <div className="text-center mt-2">
+                      <p className="font-display text-base xs:text-lg sm:text-2xl font-black uppercase text-white truncate">
+                        {mainBout.left}
+                      </p>
+                      <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-primary truncate">
+                        {mainBout.leftTeam} · 🇲🇺 MU
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Fighter Cutout */}
+                <div className="lg:col-span-3 flex justify-center lg:justify-start lg:order-3">
+                  <div className="relative max-w-xs w-full">
+                    <img
+                      src={mainBout.rightImg}
+                      alt={mainBout.right}
+                      className="mx-auto h-52 xs:h-64 sm:h-80 md:h-96 w-auto max-w-full object-contain object-bottom -scale-x-100 filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)]"
+                    />
+                    <div className="text-center mt-2">
+                      <p className="font-display text-base xs:text-lg sm:text-2xl font-black uppercase text-white truncate">
+                        {mainBout.right}
+                      </p>
+                      <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-primary truncate">
+                        {mainBout.rightTeam} · 🇲🇺 MU
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Center Head-to-Head Comparison Bars */}
-              <div className="lg:col-span-6 flex flex-col justify-center space-y-6 sm:space-y-7 order-3 lg:order-2 px-2 sm:px-6">
+              <div className="lg:col-span-6 flex flex-col justify-center space-y-5 sm:space-y-7 order-2 px-1 sm:px-6">
                 {/* Metric 1: Significant Strikes */}
                 <div>
                   <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider mb-2">
-                    <span className="font-display text-base sm:text-lg text-white">65 / 112 (58%)</span>
-                    <span className="text-[10px] text-foreground/60 tracking-widest">SIGNIFICANT STRIKES</span>
-                    <span className="font-display text-base sm:text-lg text-white">42 / 104 (40%)</span>
+                    <span className="font-display text-sm sm:text-lg text-white">65 / 112 (58%)</span>
+                    <span className="text-[9px] sm:text-[10px] text-foreground/60 tracking-wider sm:tracking-widest">SIGNIFICANT STRIKES</span>
+                    <span className="font-display text-sm sm:text-lg text-white">42 / 104 (40%)</span>
                   </div>
                   <div className="flex h-2.5 w-full overflow-hidden bg-foreground/10 rounded-xs">
                     <div className="bg-primary h-full transition-all duration-700" style={{ width: "58%" }} />
@@ -95,9 +117,9 @@ export default function FightCardPage() {
                 {/* Metric 2: Total Strikes */}
                 <div>
                   <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider mb-2">
-                    <span className="font-display text-base sm:text-lg text-white">91 / 138 (66%)</span>
-                    <span className="text-[10px] text-foreground/60 tracking-widest">TOTAL STRIKES</span>
-                    <span className="font-display text-base sm:text-lg text-white">63 / 125 (50%)</span>
+                    <span className="font-display text-sm sm:text-lg text-white">91 / 138 (66%)</span>
+                    <span className="text-[9px] sm:text-[10px] text-foreground/60 tracking-wider sm:tracking-widest">TOTAL STRIKES</span>
+                    <span className="font-display text-sm sm:text-lg text-white">63 / 125 (50%)</span>
                   </div>
                   <div className="flex h-2.5 w-full overflow-hidden bg-foreground/10 rounded-xs">
                     <div className="bg-primary h-full transition-all duration-700" style={{ width: "66%" }} />
@@ -108,32 +130,13 @@ export default function FightCardPage() {
                 {/* Metric 3: Takedowns */}
                 <div>
                   <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider mb-2">
-                    <span className="font-display text-base sm:text-lg text-white">3 / 4 (75%)</span>
-                    <span className="text-[10px] text-foreground/60 tracking-widest">TAKEDOWNS</span>
-                    <span className="font-display text-base sm:text-lg text-white">0 / 2 (0%)</span>
+                    <span className="font-display text-sm sm:text-lg text-white">3 / 4 (75%)</span>
+                    <span className="text-[9px] sm:text-[10px] text-foreground/60 tracking-wider sm:tracking-widest">TAKEDOWNS</span>
+                    <span className="font-display text-sm sm:text-lg text-white">0 / 2 (0%)</span>
                   </div>
                   <div className="flex h-2.5 w-full overflow-hidden bg-foreground/10 rounded-xs">
                     <div className="bg-primary h-full transition-all duration-700" style={{ width: "75%" }} />
                     <div className="bg-white/40 h-full transition-all duration-700" style={{ width: "25%" }} />
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Fighter Cutout */}
-              <div className="lg:col-span-3 flex justify-center lg:justify-start order-2 lg:order-3">
-                <div className="relative max-w-xs w-full">
-                  <img
-                    src={mainBout.rightImg}
-                    alt={mainBout.right}
-                    className="mx-auto h-72 sm:h-84 md:h-96 w-auto max-w-full object-contain object-bottom -scale-x-100 filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)]"
-                  />
-                  <div className="text-center mt-2">
-                    <p className="font-display text-xl sm:text-2xl font-black uppercase text-white">
-                      {mainBout.right}
-                    </p>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-primary">
-                      {mainBout.rightTeam} · 🇲🇺 MU
-                    </p>
                   </div>
                 </div>
               </div>
@@ -327,19 +330,6 @@ export default function FightCardPage() {
               ))}
             </div>
           </ScrollReveal>
-        </div>
-
-        {/* Bottom Torn Paper Edge Transitioning Into Dark Footer */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 overflow-hidden leading-none select-none">
-          <svg
-            viewBox="0 0 1024 26"
-            fill="currentColor"
-            preserveAspectRatio="none"
-            className="h-7 sm:h-11 md:h-14 lg:h-16 w-full text-surface-deep"
-            aria-hidden="true"
-          >
-            <path d={BOT_TORN_PATH} />
-          </svg>
         </div>
       </section>
     </div>

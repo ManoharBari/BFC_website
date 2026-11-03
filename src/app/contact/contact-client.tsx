@@ -26,7 +26,7 @@ export function ContactClient() {
   };
 
   const inputCls =
-    "h-12 w-full border border-card-light-foreground/15 bg-white px-4 text-xs font-semibold text-card-light-foreground placeholder:text-card-light-foreground/40 focus:border-primary focus:outline-none transition-colors shadow-2xs";
+    "h-12 w-full border border-card-light-foreground/15 bg-white px-4 text-base sm:text-xs font-semibold text-card-light-foreground placeholder:text-card-light-foreground/40 focus:border-primary focus:outline-none transition-colors shadow-2xs";
 
   return (
     <div className="relative bg-background text-foreground">
@@ -48,7 +48,7 @@ export function ContactClient() {
         {/* Content */}
         <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
           <ScrollReveal>
-            <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
+            <h1 className="font-display text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
               Contact
             </h1>
           </ScrollReveal>
@@ -192,14 +192,9 @@ export function ContactClient() {
                 )}
               </div>
 
-              {/* Right Column: Solid Dark Contact Details Box with Angled Corner Cut */}
+              {/* Right Column: Solid Dark Contact Details Box with Responsive Angled Corner Cut */}
               <div className="lg:col-span-5">
-                <div
-                  className="bg-black text-white p-8 sm:p-10 md:p-12 shadow-2xl relative"
-                  style={{
-                    clipPath: "polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%)",
-                  }}
-                >
+                <div className="partner-cut-left bg-black text-white p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl relative">
                   <h3 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mb-8 sm:mb-10">
                     Contact Details
                   </h3>
@@ -231,8 +226,7 @@ export function ContactClient() {
                           EMAIL
                         </p>
                         <div className="mt-1 font-display text-sm sm:text-base font-bold text-white space-y-0.5">
-                          <p>support@bfc.mu</p>
-                          <p>inquiry@bfc.mu</p>
+                          <p>Management@BFCsports.mu</p>
                         </div>
                       </div>
                     </div>
@@ -258,19 +252,6 @@ export function ContactClient() {
               </div>
             </div>
           </ScrollReveal>
-        </div>
-
-        {/* Bottom Torn Paper Edge Transitioning Into Dark Footer */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 overflow-hidden leading-none select-none">
-          <svg
-            viewBox="0 0 1024 26"
-            fill="currentColor"
-            preserveAspectRatio="none"
-            className="h-7 sm:h-11 md:h-14 lg:h-16 w-full text-surface-deep"
-            aria-hidden="true"
-          >
-            <path d={BOT_TORN_PATH} />
-          </svg>
         </div>
       </section>
     </div>

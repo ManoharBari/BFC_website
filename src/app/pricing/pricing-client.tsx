@@ -133,7 +133,7 @@ export function PricingClient() {
         {/* Content */}
         <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
           <ScrollReveal>
-            <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
+            <h1 className="font-display text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
               Pricing
             </h1>
           </ScrollReveal>
@@ -195,7 +195,7 @@ export function PricingClient() {
                 return (
                   <article
                     key={plan.id}
-                    className={`flex flex-col justify-between p-7 sm:p-8 md:p-9 transition-all duration-300 hover:-translate-y-2 relative shadow-lg ${
+                    className={`flex flex-col justify-between p-6 sm:p-7 md:p-6 lg:p-8 transition-all duration-300 hover:-translate-y-2 relative shadow-lg ${
                       isPro
                         ? "bg-black text-white"
                         : "bg-white text-card-light-foreground border border-card-light-foreground/15"
@@ -388,19 +388,6 @@ export function PricingClient() {
               })}
             </div>
           </ScrollReveal>
-        </div>
-
-        {/* Bottom Torn Paper Edge Transitioning Into Dark Footer */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 overflow-hidden leading-none select-none">
-          <svg
-            viewBox="0 0 1024 26"
-            fill="currentColor"
-            preserveAspectRatio="none"
-            className="h-7 sm:h-11 md:h-14 lg:h-16 w-full text-surface-deep"
-            aria-hidden="true"
-          >
-            <path d={BOT_TORN_PATH} />
-          </svg>
         </div>
       </section>
     </div>

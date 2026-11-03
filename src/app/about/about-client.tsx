@@ -96,7 +96,7 @@ export function AboutClient() {
 
         <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
           <ScrollReveal>
-            <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
+            <h1 className="font-display text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
               About
             </h1>
           </ScrollReveal>
@@ -141,8 +141,8 @@ export function AboutClient() {
                 <div className="h-1.5 w-full bg-primary" />
               </div>
 
-              {/* Overlapping White Information Card */}
-              <div className="mt-8 md:mt-0 md:absolute md:top-12 md:right-0 md:max-w-md lg:max-w-lg bg-white border border-card-light-foreground/15 p-6 sm:p-10 shadow-2xl z-10">
+              {/* Information Card (Flows naturally on mobile/tablet, overlaps on desktop) */}
+              <div className="mt-8 lg:mt-0 lg:absolute lg:top-12 lg:right-0 lg:max-w-lg bg-white border border-card-light-foreground/15 p-6 sm:p-8 lg:p-10 shadow-2xl z-10">
                 <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-card-light-foreground">
                   Get to Know About Us
                 </h2>
@@ -280,7 +280,7 @@ export function AboutClient() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {testimonials.map((t) => (
                 <article
                   key={t.name}
@@ -341,7 +341,7 @@ export function AboutClient() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {teamMembers.map((member) => (
                 <article
                   key={member.name}
@@ -394,19 +394,6 @@ export function AboutClient() {
               ))}
             </div>
           </ScrollReveal>
-        </div>
-
-        {/* Bottom Torn Edge Transition into Dark Footer */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 overflow-hidden leading-none select-none">
-          <svg
-            viewBox="0 0 1024 26"
-            fill="currentColor"
-            preserveAspectRatio="none"
-            className="h-7 sm:h-11 md:h-14 lg:h-16 w-full text-surface-deep"
-            aria-hidden="true"
-          >
-            <path d={BOT_TORN_PATH} />
-          </svg>
         </div>
       </section>
     </div>

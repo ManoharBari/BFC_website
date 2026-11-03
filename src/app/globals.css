@@ -156,6 +156,8 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
@@ -255,6 +257,15 @@
   }
 }
 
+@keyframes marquee-slide-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
@@ -264,4 +275,9 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+.scrolling-animation-infinite {
+  animation: marquee-slide-left 25s linear infinite;
+}
+
 

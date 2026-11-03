@@ -17,6 +17,8 @@ import {
 import { FAQSection } from "@/components/bfc/faq-section";
 import { ArenaExperienceSection, TornEdgeBottom } from "@/components/bfc/arena-experience-section";
 import { FeaturedNewsSection } from "@/components/bfc/featured-news-section";
+import { TrendingAthletesCarousel } from "@/components/bfc/trending-athletes-carousel";
+import { PartnersMarqueeSection } from "@/components/bfc/partners-marquee-section";
 import { athletes, bouts, event, images, news, results } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
@@ -63,15 +65,15 @@ export default function HomePage() {
             />
             {event.name} · Mauritius · MMA · BJJ · Muay Thai
           </p>
-          <h1 className="reveal reveal-delay mx-auto max-w-5xl text-5xl sm:text-7xl md:text-8xl lg:text-[9.5rem] leading-[0.84] break-words drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+          <h1 className="reveal reveal-delay mx-auto max-w-5xl text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-[9.5rem] leading-[0.84] break-words drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             Battle For
             <br />
             <span className="text-primary">Champions</span>
           </h1>
           <div className="mt-4 sm:mt-6">
-            <TypingHeadline className="font-display text-lg sm:text-xl md:text-3xl font-bold uppercase text-championship drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]" />
+            <TypingHeadline className="font-display text-base xs:text-lg sm:text-xl md:text-3xl font-bold uppercase text-championship drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]" />
           </div>
-          <div className="mx-auto mt-6 sm:mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-2 sm:gap-y-3 border-y border-foreground/20 bg-black/35 py-3 sm:py-4 text-xs font-bold uppercase backdrop-blur-xs">
+          <div className="mx-auto mt-6 sm:mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-4 sm:gap-x-7 gap-y-2 sm:gap-y-3 border-y border-foreground/20 bg-black/35 px-3 py-3 sm:py-4 text-[11px] sm:text-xs font-bold uppercase backdrop-blur-xs">
             <span className="flex items-center gap-2">
               <CalendarDays className="h-4 w-4 text-championship" /> {event.date}
             </span>
@@ -124,7 +126,7 @@ export default function HomePage() {
               <BoutPhotoArea bout={main} tall />
               <div className="flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-10 md:px-14 text-center">
                 <p className="flex items-center justify-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-primary">
-                 
+
                   Main event · {event.date}
                 </p>
                 <h3 className="mt-3 sm:mt-4 text-3xl sm:text-4xl md:text-6xl leading-[.9] break-words">
@@ -142,7 +144,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <Link href="/events/bfc-2026" className={`${darkBtnCls} mt-6 sm:mt-8 self-center`}>
-                  View event <ArrowRight className="h-4 w-4" />
+                  View event
                 </Link>
               </div>
             </article>
@@ -222,50 +224,10 @@ export default function HomePage() {
             .map((b, i) => (
               <BoutCard key={b.left} bout={b} tall={i === 0} className={i === 0 ? "md:col-span-2" : ""} />
             ))}
-          <article className="flex flex-col items-center justify-center gap-6 border border-card-light-foreground/15 bg-white px-6 py-12 text-center shadow-md transition-all duration-300 hover:border-primary/50 hover:shadow-lg">
-            <p className="flex items-center justify-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-primary">
-              <span
-                aria-hidden="true"
-                className="inline-block h-0 w-0 border-b-[8px] border-b-primary border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent"
-              />
-              Preliminary bouts
-            </p>
-            <h3 className="max-w-xs text-3xl leading-[.9] text-card-light-foreground md:text-4xl">
-              See every bout on the card.
-            </h3>
-            <Button asChild variant="fight" size="fight">
-              <Link href="/fight-card">
-                View full fight card <ArrowRight />
-              </Link>
-            </Button>
-          </article>
         </div>
       </Section>
 
-      <Section className="bg-card-light text-card-light-foreground">
-        <SectionHeading
-          light
-          label="Meet the athletes"
-          title="Trending athletes"
-          action={
-            <Button
-              asChild
-              variant="fightOutline"
-              size="fight"
-              className="self-start border-card-light-foreground/70 text-card-light-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground"
-            >
-              <Link href="/athletes">
-                View all athletes <ArrowRight />
-              </Link>
-            </Button>
-          }
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {athletes.map((a) => (
-            <AthleteCard key={a.slug} athlete={a} light />
-          ))}
-        </div>
-      </Section>
+      <TrendingAthletesCarousel athletes={athletes} />
 
       <FeaturedNewsSection />
 
@@ -287,7 +249,7 @@ export default function HomePage() {
                 All results <ArrowRight />
               </Link>
             </Button>
-            
+
           }
         />
         <div className="grid gap-4 md:grid-cols-2">
@@ -314,26 +276,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section className="bg-card-light text-card-light-foreground">
-        <SectionHeading
-          light
-          label="Our partners"
-          title="Partners we're proud of"
-          action={
-            <Button
-              asChild
-              variant="fightOutline"
-              size="fight"
-              className="self-start border-card-light-foreground/70 text-card-light-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground"
-            >
-              <Link href="/partners">
-                All partners <ArrowRight />
-              </Link>
-            </Button>
-          }
-        />
-        <PartnersBlock light />
-      </Section>
+      <PartnersMarqueeSection />
 
       <FAQSection />
     </>

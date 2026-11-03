@@ -258,19 +258,6 @@ export function EventsClient() {
             </div>
           </ScrollReveal>
         </div>
-
-        {/* Bottom Torn Paper Edge Transitioning to Dark Footer */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 overflow-hidden leading-none select-none">
-          <svg
-            viewBox="0 0 1024 26"
-            fill="currentColor"
-            preserveAspectRatio="none"
-            className="h-8 sm:h-12 md:h-16 w-full text-surface-deep"
-            aria-hidden="true"
-          >
-            <path d={BOT_TORN_PATH} />
-          </svg>
-        </div>
       </section>
     </div>
   );

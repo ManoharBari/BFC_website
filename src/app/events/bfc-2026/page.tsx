@@ -122,9 +122,9 @@ export default function EventBFC2026Page() {
           </div>
         </div>
       </section>
-      <Section className="border-t border-border">
+      <Section className="bg-card-light text-card-light-foreground pb-24 sm:pb-36">
         <div id="media" />
-        <SectionHeading label="Photos · Videos · Highlights" title="Event media" />
+        <SectionHeading light label="Photos · Videos · Highlights" title="Event media" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {mediaItems.map((m) => (
             <div key={m.title} className="group relative aspect-[4/5] overflow-hidden">

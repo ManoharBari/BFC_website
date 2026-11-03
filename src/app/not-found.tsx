@@ -56,17 +56,44 @@ export default function NotFound() {
           </ScrollReveal>
         </div>
 
-        {/* Bottom Torn Paper Edge Transitioning Into Dark Footer */}
+        {/* Signature Ripped Paper Tear Transition to Quick Links */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 overflow-hidden leading-none select-none">
           <svg
             viewBox="0 0 1024 26"
             fill="currentColor"
             preserveAspectRatio="none"
-            className="h-7 sm:h-11 md:h-14 lg:h-16 w-full text-surface-deep"
+            className="h-7 sm:h-11 md:h-14 lg:h-16 w-full text-card-light"
             aria-hidden="true"
           >
             <path d={BOT_TORN_PATH} />
           </svg>
+        </div>
+      </section>
+
+      {/* Light Quick Help Section Seamlessly Blending into Footer */}
+      <section className="bg-card-light text-card-light-foreground py-12 sm:py-16">
+        <div className="mx-auto max-w-4xl px-4 text-center">
+          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-primary">
+            Looking for something else?
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            {[
+              { href: "/athletes", label: "Athletes" },
+              { href: "/events", label: "Events" },
+              { href: "/fight-card", label: "Fight Card" },
+              { href: "/results", label: "Results" },
+              { href: "/news", label: "News" },
+              { href: "/contact", label: "Contact" },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="border border-card-light-foreground/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-card-light-foreground transition-all duration-200 hover:border-primary hover:bg-primary hover:text-white"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </div>
