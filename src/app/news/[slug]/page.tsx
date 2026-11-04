@@ -7,18 +7,26 @@ import { Section } from '@/components/bfc/site'
 import { client } from '@/sanity/client'
 import { POST_QUERY } from '@/sanity/queries'
 import { urlFor } from '@/sanity/image'
+import { news as fallbackNews } from '@/lib/bfc-data'
 import { JsonLd } from "@/components/seo/json-ld"
 import { getBreadcrumbSchema, getNewsArticleSchema } from "@/lib/schema"
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const posts = await client
-    .withConfig({ useCdn: false })
-    .fetch<Array<{ slug: string }>>(
-      `*[_type == "post" && defined(slug.current)]{ "slug": slug.current }`
-    )
-  return posts.map((post) => ({ slug: post.slug }))
+  try {
+    const posts = await client
+      .withConfig({ useCdn: false })
+      .fetch<Array<{ slug: string }>>(
+        `*[_type == "post" && defined(slug.current)]{ "slug": slug.current }`
+      )
+    if (posts && posts.length > 0) {
+      return posts.map((post) => ({ slug: post.slug }))
+    }
+  } catch (e) {
+    // Sanity API offline or unresolvable: fall back to static data
+  }
+  return fallbackNews.map((n) => ({ slug: n.slug }))
 }
 
 export async function generateMetadata({
@@ -27,7 +35,23 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const post = await client.fetch(POST_QUERY, { slug })
+  let post: any = null
+  try {
+    post = await client.fetch(POST_QUERY, { slug })
+  } catch (e) {
+    // Sanity offline
+  }
+
+  if (!post) {
+    const fallback = fallbackNews.find((n) => n.slug === slug)
+    if (fallback) {
+      post = {
+        title: fallback.title,
+        excerpt: `Read ${fallback.title} on Battle For Champions, Mauritius.`,
+        category: fallback.category,
+      }
+    }
+  }
 
   if (!post) {
     return {
@@ -78,7 +102,24 @@ export default async function PostDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const post = await client.fetch(POST_QUERY, { slug })
+  let post: any = null
+  try {
+    post = await client.fetch(POST_QUERY, { slug })
+  } catch (e) {
+    // Sanity offline
+  }
+
+  if (!post) {
+    const fallback = fallbackNews.find((n) => n.slug === slug)
+    if (fallback) {
+      post = {
+        title: fallback.title,
+        excerpt: `Read ${fallback.title} on Battle For Champions, Mauritius.`,
+        category: fallback.category,
+        publishedAt: "2026-06-01T10:00:00+04:00",
+      }
+    }
+  }
 
   if (!post) {
     notFound()

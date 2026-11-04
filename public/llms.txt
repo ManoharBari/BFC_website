@@ -1,0 +1,40 @@
+# Battle For Champions (BFC)
+
+> Battle For Champions (BFC) is Mauritius' premier combat sports championship, featuring elite Mixed Martial Arts (MMA), Muay Thai, and Brazilian Jiu-Jitsu (BJJ) events. Sanctioned by GAMMA Mauritius (Global Association of Mixed Martial Arts) and the Mauritius Brazilian Jiu-Jitsu Federation (MBJJF).
+
+## Core Organization Facts
+- **Organization**: Battle For Champions (BFC)
+- **Country / Region**: Mauritius, Indian Ocean
+- **Main Venue**: Phoenix Gymnasium Arena, Independence Avenue, Phoenix, Mauritius
+- **Combat Disciplines**: Mixed Martial Arts (MMA), Muay Thai, Brazilian Jiu-Jitsu (BJJ Gi & No-Gi)
+- **Sanctioning Bodies**: GAMMA Mauritius (Global Association of Mixed Martial Arts) & MBJJF (Mauritius Brazilian Jiu-Jitsu Federation)
+- **Official Website**: https://bfcsports.mu/
+- **Ticketing & Pricing**: https://bfcsports.mu/pricing
+- **Contact Email**: management@bfcsports.mu · Phone: +230 460 1200 / +230 5250 8800
+
+## Next Official Event
+- **Event**: Battle For Champions 2026 (BFC 2026)
+- **Date**: Saturday, 27 June 2026
+- **Timings**: Doors open at 17:00 MUT (UTC+4) · Preliminary bouts start at 18:00 · Main card starts at 18:30
+- **Location**: Phoenix Gymnasium, Phoenix, Mauritius
+- **Headliner**: Tyrese Ward vs Darius Drake (Lightweight Championship)
+- **Co-Main**: Jamahal Hill vs Kevin Holland (Welterweight Bout)
+- **Ticket Tiers**: General Admission (Rs 500), Grandstand Reserved (Rs 1,200), Ringside VIP (Rs 2,500)
+
+## Primary Canonical Pages
+- [Home](https://bfcsports.mu/): Official portal, headliner bouts, next event announcement, and FAQs.
+- [BFC 2026 Event Hub](https://bfcsports.mu/events/bfc-2026): Detailed event schedule, bout cards, and venue access.
+- [Fight Card](https://bfcsports.mu/fight-card): Complete bout lineup, tale of the tape, weight divisions, and fighter comparisons.
+- [Athletes Roster](https://bfcsports.mu/athletes): Comprehensive fighter directory, records, weight classes, and gyms.
+- [Results & Champions](https://bfcsports.mu/results): Official fight outcomes, finishes (KO/TKO/Submission/Decision), and current division champions.
+- [Rankings](https://bfcsports.mu/rankings): Official divisional fighter rankings across Men's MMA, Women's MMA, BJJ, and Muay Thai.
+- [Rankings History](https://bfcsports.mu/rankings-history): Historical standings and past tournament edition titleholders.
+- [News & Bulletins](https://bfcsports.mu/news): Official fight press releases, athlete interviews, and tournament announcements.
+- [Media](https://bfcsports.mu/media): Fight highlight videos, photo galleries, and octagon media.
+- [Partners & Alliances](https://bfcsports.mu/partners): Official federations, academy sponsors, and corporate partners.
+- [Tickets & Pricing](https://bfcsports.mu/pricing): Seating tiers, ringside hospitality, and academy registration.
+- [About BFC](https://bfcsports.mu/about): Championship history, mission, leadership, and regulatory governance.
+- [Contact](https://bfcsports.mu/contact): Direct contact points for fighter registrations, press credentials, and inquiries.
+
+## Optional & Extended Details
+- [llms-full.txt](https://bfcsports.mu/llms-full.txt): Comprehensive documentation including rules, weight divisions, full roster, and answers to common questions.

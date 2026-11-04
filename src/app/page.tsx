@@ -19,6 +19,7 @@ import { ArenaExperienceSection, TornEdgeBottom } from "@/components/bfc/arena-e
 import { FeaturedNewsSection } from "@/components/bfc/featured-news-section";
 import { TrendingAthletesCarousel } from "@/components/bfc/trending-athletes-carousel";
 import { PartnersMarqueeSection } from "@/components/bfc/partners-marquee-section";
+import { QuickFacts } from "@/components/bfc/quick-facts";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getSportsEventSchema, getFAQPageSchema } from "@/lib/schema";
 import { athletes, bouts, event, faqList, images, news, results } from "@/lib/bfc-data";
@@ -168,6 +169,9 @@ export default function HomePage() {
                 </Link>
               </div>
             </article>
+            <div className="mt-6 sm:mt-8">
+              <QuickFacts className="border-card-light-foreground/15 bg-white text-card-light-foreground" />
+            </div>
           </ScrollReveal>
         </div>
       </section>

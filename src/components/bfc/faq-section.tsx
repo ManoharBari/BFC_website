@@ -157,7 +157,10 @@ export function FAQSection() {
                       <AccordionTrigger className="flex w-full items-center justify-between px-5 py-4.5 text-left font-display text-lg sm:text-xl font-bold uppercase tracking-wide text-card-light-foreground transition-colors hover:text-primary hover:no-underline [&[data-state=open]>svg]:rotate-180">
                         <span className="pr-4">{item.question}</span>
                       </AccordionTrigger>
-                      <AccordionContent className="px-5 pb-5 pt-0 text-sm leading-relaxed text-card-light-foreground/75 font-sans">
+                      <AccordionContent
+                        forceMount
+                        className="px-5 pb-5 pt-0 text-sm leading-relaxed text-card-light-foreground/75 font-sans data-[state=closed]:hidden"
+                      >
                         {item.answer}
                       </AccordionContent>
                     </AccordionItem>

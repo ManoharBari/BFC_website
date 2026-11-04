@@ -29,11 +29,11 @@ export function getOrganizationSchema() {
     image: DEFAULT_OG_IMAGE,
     description:
       "Battle For Champions (BFC) is Mauritius' premier combat sports championship, staging elite Mixed Martial Arts (MMA), Muay Thai, and Brazilian Jiu-Jitsu (BJJ) events sanctioned by GAMMA Mauritius and MBJJF.",
-    telephone: "+230 5252 0000", // TODO(content): verify official telephone number
-    email: "contact@bfcsports.mu", // TODO(content): verify official contact email
+    telephone: "+230 460 1200",
+    email: "management@bfcsports.mu",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Independence Avenue",
+      streetAddress: "Phoenix Gymnasium Arena, Independence Avenue",
       addressLocality: "Phoenix",
       addressRegion: "Plaines Wilhems",
       postalCode: "73501", // TODO(content): verify official venue/headquarters postal code
@@ -378,16 +378,16 @@ export function getContactPageSchema() {
       contactPoint: [
         {
           "@type": "ContactPoint",
-          telephone: "+230 5252 0000", // TODO(content): verify official telephone number
-          email: "contact@bfcsports.mu", // TODO(content): verify official contact email
+          telephone: "+230 460 1200",
+          email: "management@bfcsports.mu",
           contactType: "customer support and ticketing",
           areaServed: "MU",
           availableLanguage: ["English", "French"],
         },
         {
           "@type": "ContactPoint",
-          telephone: "+230 5252 0000", // TODO(content): verify press contact telephone
-          email: "press@bfcsports.mu", // TODO(content): verify press contact email
+          telephone: "+230 5250 8800",
+          email: "press@bfcsports.mu",
           contactType: "press and media accreditation",
           areaServed: "MU",
           availableLanguage: ["English", "French"],

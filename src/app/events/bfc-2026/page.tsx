@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, Clock3, MapPin, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AthleteCard, BoutCard, PageHero, Section, SectionHeading } from "@/components/bfc/site";
 import { athletes, bouts, event, images, mediaItems, results } from "@/lib/bfc-data";
+import { QuickFacts } from "@/components/bfc/quick-facts";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema, getSportsEventSchema } from "@/lib/schema";
 
@@ -87,19 +88,11 @@ export default function EventBFC2026Page() {
             <SectionHeading label="Event overview" title="One arena. Multiple disciplines." />
             <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               BFC 2026 brings together MMA, Brazilian Jiu-Jitsu and Muay Thai athletes from across Mauritius for
-              one night of championship competition.
+              one night of championship competition at Phoenix Gymnasium.
             </p>
           </div>
-          <div className="space-y-3 sm:space-y-4 self-end border border-border bg-surface-raised p-6 sm:p-8 text-xs sm:text-sm font-bold uppercase">
-            <p className="flex items-center gap-3">
-              <CalendarDays className="h-4 w-4 text-primary" /> {event.date}
-            </p>
-            <p className="flex items-center gap-3">
-              <Clock3 className="h-4 w-4 text-primary" /> {event.doors}
-            </p>
-            <p className="flex items-center gap-3">
-              <MapPin className="h-4 w-4 text-primary" /> {event.venue}
-            </p>
+          <div>
+            <QuickFacts />
           </div>
         </div>
       </section>

@@ -56,6 +56,7 @@ const testimonials = [
   },
 ];
 
+// TODO(content): Replace placeholder staff with real BFC organizers/directors when supplied
 const teamMembers = [
   {
     name: "Logan Pierce",
@@ -392,6 +393,86 @@ export function AboutClient() {
                   </div>
                 </article>
               ))}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ────────────────────────────────────────────────────────── */}
+      {/* 7. AUTHORITY, GOVERNANCE & REGULATORY E-E-A-T               */}
+      {/* ────────────────────────────────────────────────────────── */}
+      <section aria-labelledby="authority-heading" className="relative border-t border-border bg-surface-deep py-16 sm:py-24 text-foreground">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-10 sm:mb-12">
+              <p className="flex items-center justify-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-primary">
+                <Shield className="h-4 w-4 text-primary" />
+                Governance & Standards
+              </p>
+              <h2 id="authority-heading" className="mt-2 font-display text-3xl sm:text-5xl font-black uppercase tracking-tight">
+                Sanctioning & Authority
+              </h2>
+              <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Battle For Champions operates under strict international martial arts protocols, governed by recognized national sporting federations and verified medical safety commissions in Mauritius.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="border border-border/80 bg-surface-raised p-6 sm:p-7">
+                <div className="flex items-center gap-3 mb-3">
+                  <Swords className="h-6 w-6 text-primary" />
+                  <h3 className="font-display text-xl font-black uppercase tracking-wide">
+                    GAMMA Mauritius
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Official national sanctioning affiliate of the Global Association of Mixed Martial Arts (GAMMA). Standardized judging criteria, international unified MMA rules, and qualified refereeing.
+                </p>
+              </div>
+
+              <div className="border border-border/80 bg-surface-raised p-6 sm:p-7">
+                <div className="flex items-center gap-3 mb-3">
+                  <Shield className="h-6 w-6 text-primary" />
+                  <h3 className="font-display text-xl font-black uppercase tracking-wide">
+                    MBJJF Affiliation
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Sanctioned by the Mauritius Brazilian Jiu-Jitsu Federation (MBJJF). Certified rank verifications, IBJJF rule compliance, and authentic grappling super fights.
+                </p>
+              </div>
+
+              <div className="border border-border/80 bg-surface-raised p-6 sm:p-7">
+                <div className="flex items-center gap-3 mb-3">
+                  <Trophy className="h-6 w-6 text-primary" />
+                  <h3 className="font-display text-xl font-black uppercase tracking-wide">
+                    Press & Operations
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Official media accreditation and press operations. For press passes, fighter interviews, or broadcast licensing, contact{" "}
+                  <a href="mailto:press@bfcsports.mu" className="text-primary hover:underline font-semibold">
+                    press@bfcsports.mu
+                  </a>.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 border border-border/60 bg-black/40 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+              <div className="text-center sm:text-left">
+                <p className="font-bold uppercase tracking-wider text-foreground">
+                  Official Venue: Phoenix Gymnasium, Independence Avenue, Phoenix, Mauritius
+                </p>
+                <p className="text-muted-foreground mt-0.5">
+                  General inquiries: contact@bfcsports.mu · Phone: +230 5252 0000 {/* TODO(content): verify official phone */}
+                </p>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex shrink-0 items-center gap-2 border border-primary bg-primary px-5 py-2.5 font-display text-sm font-black uppercase tracking-wider text-primary-foreground transition-all hover:bg-primary-strong"
+              >
+                Contact Organizers <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </ScrollReveal>
         </div>

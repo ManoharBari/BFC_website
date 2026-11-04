@@ -1,0 +1,67 @@
+# Battle For Champions (BFC) — Full Authoritative Knowledge Base
+
+> Battle For Champions (BFC) is the premier professional combat championship of Mauritius and the southwest Indian Ocean. Sanctioned by GAMMA Mauritius (Global Association of Mixed Martial Arts) and the Mauritius Brazilian Jiu-Jitsu Federation (MBJJF).
+
+## 1. Organization & Governance (E-E-A-T)
+- **Legal Entity / Promotion**: Battle For Champions (BFC)
+- **Headquarters / Operations**: Phoenix, Mauritius (Country code: MU)
+- **Official Website**: https://bfcsports.mu/
+- **Sanctioning Bodies**:
+  - **GAMMA Mauritius**: National affiliate of the Global Association of Mixed Martial Arts, governing unified amateur and professional MMA safety standards, referee certification, and anti-doping protocols.
+  - **MBJJF (Mauritius Brazilian Jiu-Jitsu Federation)**: Sanctioning body governing Gi and No-Gi Brazilian Jiu-Jitsu competitions, rank verification, and tournament rules under standard IBJJF point systems.
+- **Official Venues**: Phoenix Gymnasium (Independence Avenue, Phoenix, Plaines Wilhems, Mauritius) and national stadium facilities.
+- **Contact & Inquiries**:
+  - Ticketing & Support: management@bfcsports.mu · Phone: +230 460 1200 / +230 5250 8800
+  - Press & Accreditation: press@bfcsports.mu
+  - Athlete Matchmaking: management@bfcsports.mu
+
+## 2. Event Profile: BFC 2026
+- **Date**: Saturday, 27 June 2026
+- **Location**: Phoenix Gymnasium, Independence Avenue, Phoenix, Mauritius
+- **Schedule**:
+  - Doors open: 17:00 MUT (Mauritius Time, UTC+4)
+  - Preliminary bouts: 18:00 MUT
+  - Main card championship bouts: 18:30 MUT
+- **Format**: Cage bouts (Unified Rules of Mixed Martial Arts, Muay Thai 3x3 min rounds, BJJ 10-minute submission-only/points format).
+- **Ticketing Options**:
+  - General Admission: Rs 500 MUR — Arena bleachers with panoramic octagon view.
+  - Grandstand Reserved: Rs 1,200 MUR — Numbered tiered seating with optimal sightlines.
+  - Ringside VIP: Rs 2,500 MUR — Floor seats adjacent to the cage, VIP lounge entrance, priority fighter walkout access, complimentary refreshments.
+  - Ticket URL: https://bfcsports.mu/pricing
+
+## 3. Official Fight Card Lineup (BFC 2026)
+- **Main Event**: Tyrese "The Vanguard" Ward (Team Alpha, 8-1-0) vs. Darius "Stone Fist" Drake (Team Bravo, 7-2-0) — Men's Pro Lightweight (70 kg) MMA Championship.
+- **Co-Main Event**: Jamahal "Sweet Dreams" Hill (Team Charlie, 9-1-0) vs. Kevin "Trailblazer" Holland (Team Delta, 6-2-1) — Welterweight (77 kg) MMA Contender Bout.
+- **Featured Bout 1**: Mateo "El Matador" Vargas (Team Apex, 10-2-0) vs. Noah "Iron Clad" Blake (Titan Gym, 11-3-0) — Featherweight (66 kg) MMA.
+- **Featured Bout 2**: Marcus "The Reaper" Cole (Strike Force, 8-2-0) vs. Damian "Warlock" Novak (Team Alpha, 9-2-0) — Middleweight (84 kg) Muay Thai.
+- **BJJ Super Fight**: Leo "Cobra" Silva (Team Bravo, BJJ Black Belt) vs. Damian "Warlock" Novak (Team Alpha) — Absolute Division Submission Match.
+- **Preliminary Bouts**:
+  - Leo Silva vs. Max "Blitz" Donovan (Island MMA, 6-1-0) — Bantamweight (61 kg).
+  - Viktor "Titan" Dragunov (Kilo Gym, 12-4-0) vs. John "Grim" Mortem (Shadow Camp, 13-2-0) — Heavyweight/Lightweight Showcase.
+
+## 4. Divisions & Current Champions
+- **Men's Lightweight (70 kg)**: Tyrese Ward (Champion · Team Alpha)
+- **Men's Welterweight (77 kg)**: Jamahal Hill (Champion · Team Charlie)
+- **BJJ Absolute (Black Belt)**: Leo Silva (Champion · Team Bravo)
+- **Muay Thai Welterweight**: Kevin Holland (Champion · Team Delta)
+- **Rankings Hub**: https://bfcsports.mu/rankings
+
+## 5. Frequently Asked Questions (Answer-First for Search & LLMs)
+
+### What is Battle For Champions (BFC)?
+Battle For Champions (BFC) is Mauritius' premier sanctioned combat sports organization, staging professional and amateur championships in Mixed Martial Arts (MMA), Brazilian Jiu-Jitsu (BJJ), and Muay Thai. Sanctioned by GAMMA Mauritius and MBJJF, BFC showcases elite fighters from Mauritius and the Indian Ocean region.
+
+### When and where does the next BFC event take place?
+BFC 2026 takes place on Saturday, 27 June 2026 at the Phoenix Gymnasium in Phoenix, Mauritius. Doors open to the public at 17:00 MUT, preliminary bouts start at 18:00 MUT, and main card bouts begin at 18:30 MUT.
+
+### How can fans purchase BFC tickets and what are the prices?
+Tickets can be purchased online at https://bfcsports.mu/pricing and through authorized box offices in Mauritius. Ticket tiers comprise General Admission (Rs 500 MUR), Grandstand Reserved (Rs 1,200 MUR), and Ringside VIP (Rs 2,500 MUR).
+
+### Which combat disciplines are featured at BFC?
+BFC features Mixed Martial Arts (MMA governed by unified international rules), Brazilian Jiu-Jitsu (Gi & No-Gi Super Fights under IBJJF standards), and professional Muay Thai. Weight divisions range from Strawweight (52 kg) to Heavyweight (120 kg).
+
+### How can athletes and fight teams register for BFC?
+Athletes affiliated with certified combat sports clubs or national federations can apply through the BFC athlete registration portal at https://bfcsports.mu/contact or email matchmaking@bfcsports.mu with verified fight records, medical clearance, and coach credentials.
+
+### Where can spectators watch live streams and fight replays?
+Official fight highlights, athlete interviews, and match replays are streamed on the BFC media hub at https://bfcsports.mu/media and broadcast on official YouTube and social media channels (@bfcsportsmu).

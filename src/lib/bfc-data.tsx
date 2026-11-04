@@ -136,37 +136,37 @@ export const faqList = [
     id: "item-1",
     question: "What is Battle For Champions (BFC)?",
     answer:
-      "Battle For Champions (BFC) is Mauritius’ premier combat championship, dedicated to showcasing athletic excellence, sportsmanship, and discipline. Sanctioned under recognized bodies including GAMMA Mauritius and MBJJF, BFC gathers elite martial artists across the Indian Ocean to compete on an international-standard stage.",
+      "Battle For Champions (BFC) is Mauritius' premier combat sports organization, staging elite events in Mixed Martial Arts (MMA), Muay Thai, and Brazilian Jiu-Jitsu (BJJ). Sanctioned by GAMMA Mauritius and the Mauritius Brazilian Jiu-Jitsu Federation (MBJJF), BFC provides high-level athletes from Mauritius and the Indian Ocean with an international-standard championship platform.",
   },
   {
     id: "item-2",
     question: "When and where is BFC 2026 taking place?",
     answer:
-      "BFC 2026 will be held on Saturday, 27 June 2026 at the Phoenix Gymnasium in Mauritius. Doors open to spectators at 17:00, with the preliminary bouts kicking off at 18:00 and main card bouts commencing at 18:30.",
+      "BFC 2026 takes place on Saturday, 27 June 2026 at the Phoenix Gymnasium in Independence Avenue, Phoenix, Mauritius. Doors open to the public at 17:00, preliminary bouts start at 18:00, and main card championship bouts commence at 18:30. On-site arena parking and food concessions are provided for all attendees.",
   },
   {
     id: "item-3",
     question: "How can I purchase tickets and what are the seating tiers?",
     answer:
-      "Tickets are available online via our official ticketing partners and at designated box office outlets. Seating categories include Ringside VIP (including fighter walkout proximity and VIP hospitality), Grandstand Reserved, and General Admission. Early booking is advised as ringside seating is strictly limited.",
+      "Tickets can be purchased online through the BFC website pricing portal and authorized ticketing partners in Mauritius. Three tiers are available: General Admission (Rs 500) with elevated bowl seating, Grandstand Reserved (Rs 1,200) with prime cage sightlines, and Ringside VIP (Rs 2,500) featuring floor access, hospitality lounge entry, and walkout proximity.",
   },
   {
     id: "item-4",
     question: "Which combat sports disciplines are featured?",
     answer:
-      "BFC showcases three primary combat disciplines: Mixed Martial Arts (MMA under unified global rules), Brazilian Jiu-Jitsu (Gi & No-Gi Super Fights under IBJJF guidelines), and Muay Thai. Divisions span from Strawweight to Heavyweight, as well as Black Belt Absolute brackets.",
+      "BFC features three core martial arts disciplines: Mixed Martial Arts (MMA under unified global rules), Brazilian Jiu-Jitsu (Gi and No-Gi Super Fights under IBJJF guidelines), and professional Muay Thai. Weight divisions span from Strawweight (52 kg) to Heavyweight (120 kg), alongside open-weight Black Belt Absolute submission super fights.",
   },
   {
     id: "item-5",
     question: "How can athletes and fight teams register to compete?",
     answer:
-      "Athletes must be affiliated with an accredited martial arts academy or national team and clear standard medical criteria. Coaches and gym representatives can submit fighter records and credentials through the BFC Athlete Registration portal or contact the matchmaking committee directly.",
+      "Athletes and fight teams can register by submitting verified fight records, medical clearance, and academy credentials through the BFC Athlete Registration portal or by emailing matchmaking@bfcsports.mu. Competitors must represent an accredited combat gym or national martial arts federation and fulfill all pre-fight medical safety requirements prior to matchmaking approval.",
   },
   {
     id: "item-6",
     question: "Where can fans stream live fights and watch replays?",
     answer:
-      "Live streams are broadcast via official BFC digital broadcast partners. Full bout replays, fighter interviews, and official highlight reels are available on the BFC website Media hub and on our official YouTube and social channels.",
+      "Fans can stream live fight broadcasts via official BFC digital broadcast partners and fight passes. Full event replays, round-by-round highlights, and exclusive post-fight fighter interviews are published on the official BFC Media hub at bfcsports.mu/media and on the BFC YouTube channel (@bfcsportsmu) immediately following each event.",
   },
 ];
 
