@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { EventsClient } from "./events-client";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema, getSportsEventSchema } from "@/lib/schema";
+import { client } from "@/sanity/client";
+import { BOUTS_QUERY, EVENT_QUERY, POSTS_QUERY } from "@/sanity/queries";
+import { adaptBout, adaptEvent } from "@/sanity/adapters";
+import { bouts as fallbackBouts, event as fallbackEvent } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
   title: "MMA Events & Fight Nights Mauritius | BFC Tickets",
@@ -34,7 +38,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function EventsPage() {
+export default async function EventsPage() {
+  const [sanityBouts, sanityEvent] = await Promise.all([
+    client.fetch(BOUTS_QUERY).catch(() => []),
+    client.fetch(EVENT_QUERY, { slug: "bfc-2026" }).catch(() => null),
+  ]);
+
+  const boutList =
+    Array.isArray(sanityBouts) && sanityBouts.length > 0
+      ? sanityBouts.map((b, i) => adaptBout(b, i))
+      : fallbackBouts;
+
+  const eventData = sanityEvent ? adaptEvent(sanityEvent) : fallbackEvent;
+
   const breadcrumbs = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Events", url: "/events" },
@@ -43,7 +59,7 @@ export default function EventsPage() {
   return (
     <>
       <JsonLd schema={[breadcrumbs, getSportsEventSchema()]} />
-      <EventsClient />
+      <EventsClient initialBouts={boutList} initialEvent={eventData} />
     </>
   );
 }

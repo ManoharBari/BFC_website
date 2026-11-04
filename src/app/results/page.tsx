@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/bfc/site";
-import { athletes, results, type Athlete } from "@/lib/bfc-data";
+import { athletes as fallbackAthletes, results as fallbackResults, type Athlete } from "@/lib/bfc-data";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema } from "@/lib/schema";
+import { client } from "@/sanity/client";
+import { RESULTS_QUERY, ATHLETES_QUERY } from "@/sanity/queries";
+import { adaptResult, adaptAthlete } from "@/sanity/adapters";
 
 export const metadata: Metadata = {
   title: "MMA Results & Titleholders Mauritius | BFC Results",
@@ -47,7 +50,26 @@ interface DivisionRanking {
   contenders: { rank: number; name: string }[];
 }
 
-export default function ResultsPage() {
+export default async function ResultsPage() {
+  let athleteList = fallbackAthletes;
+  let resultsList = fallbackResults;
+
+  try {
+    const [sanityResults, sanityAthletes] = await Promise.all([
+      client.fetch(RESULTS_QUERY).catch(() => []),
+      client.fetch(ATHLETES_QUERY).catch(() => []),
+    ]);
+
+    if (Array.isArray(sanityResults) && sanityResults.length > 0) {
+      resultsList = sanityResults.map((r: any, i: number) => adaptResult(r, i));
+    }
+    if (Array.isArray(sanityAthletes) && sanityAthletes.length > 0) {
+      athleteList = sanityAthletes.map((a: any, i: number) => adaptAthlete(a, i));
+    }
+  } catch {
+    // Keep fallback
+  }
+
   const breadcrumbs = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Results", url: "/results" },
@@ -57,7 +79,7 @@ export default function ResultsPage() {
   const divisionRankings: DivisionRanking[] = [
     {
       division: "FEATHERWEIGHT",
-      champion: athletes[4] || athletes[0], // Mateo Vargas
+      champion: athleteList[4] || athleteList[0], // Mateo Vargas
       flag: "🇲🇺",
       contenders: [
         { rank: 2, name: "Adrian Reyes" },
@@ -71,7 +93,7 @@ export default function ResultsPage() {
     },
     {
       division: "LIGHTWEIGHT",
-      champion: athletes[1] || athletes[0], // Darius Drake
+      champion: athleteList[1] || athleteList[0], // Darius Drake
       flag: "🇲🇺",
       contenders: [
         { rank: 1, name: "Tyrese Ward" },
@@ -85,7 +107,7 @@ export default function ResultsPage() {
     },
     {
       division: "WELTERWEIGHT",
-      champion: athletes[11] || athletes[2], // John Mortem
+      champion: athleteList[11] || athleteList[2], // John Mortem
       flag: "🇲🇺",
       contenders: [
         { rank: 2, name: "Jamahal Hill" },
@@ -251,7 +273,7 @@ export default function ResultsPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-card-light-foreground/10 font-bold">
-                    {results.map((r, i) => (
+                    {resultsList.map((r, i) => (
                       <tr
                         key={r.winner}
                         className={`transition-colors hover:bg-card-light/60 ${

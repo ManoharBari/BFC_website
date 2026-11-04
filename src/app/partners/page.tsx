@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { PartnersClient } from "./partners-client";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema } from "@/lib/schema";
+import { client } from "@/sanity/client";
+import { PARTNERS_QUERY } from "@/sanity/queries";
 
 export const metadata: Metadata = {
   title: "Partners & Sponsors | Battle For Champions Mauritius",
@@ -34,7 +36,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PartnersPage() {
+export default async function PartnersPage() {
+  const sanityPartners = await client.fetch(PARTNERS_QUERY).catch(() => []);
+  const initialPartners =
+    Array.isArray(sanityPartners) && sanityPartners.length > 0
+      ? sanityPartners.map((p) => ({
+          name: p.name || "Partner",
+          category: p.tier || "Official Sponsor",
+        }))
+      : undefined;
+
   const breadcrumbs = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Partners", url: "/partners" },
@@ -43,7 +54,7 @@ export default function PartnersPage() {
   return (
     <>
       <JsonLd schema={breadcrumbs} />
-      <PartnersClient />
+      <PartnersClient initialPartners={initialPartners} />
     </>
   );
 }

@@ -3,10 +3,32 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock3, MapPin, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AthleteCard, BoutCard, PageHero, Section, SectionHeading } from "@/components/bfc/site";
-import { athletes, bouts, event, images, mediaItems, results } from "@/lib/bfc-data";
+import {
+  athletes as fallbackAthletes,
+  bouts as fallbackBouts,
+  event as fallbackEvent,
+  images,
+  mediaItems as fallbackMediaItems,
+  results as fallbackResults,
+} from "@/lib/bfc-data";
 import { QuickFacts } from "@/components/bfc/quick-facts";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema, getSportsEventSchema } from "@/lib/schema";
+import { client } from "@/sanity/client";
+import {
+  ATHLETES_QUERY,
+  BOUTS_QUERY,
+  EVENT_QUERY,
+  MEDIA_QUERY,
+  RESULTS_QUERY,
+} from "@/sanity/queries";
+import {
+  adaptAthlete,
+  adaptBout,
+  adaptEvent,
+  adaptMediaItem,
+  adaptResult,
+} from "@/sanity/adapters";
 
 export const metadata: Metadata = {
   title: "BFC 2026 Fight Night Mauritius | Phoenix Gymnasium",
@@ -47,7 +69,34 @@ const tabs = [
   ["media", "Photos & videos"],
 ];
 
-export default function EventBFC2026Page() {
+export default async function EventBFC2026Page() {
+  const [sanityEvent, sanityBouts, sanityResults, sanityAthletes, sanityMedia] =
+    await Promise.all([
+      client.fetch(EVENT_QUERY, { slug: "bfc-2026" }).catch(() => null),
+      client.fetch(BOUTS_QUERY).catch(() => []),
+      client.fetch(RESULTS_QUERY).catch(() => []),
+      client.fetch(ATHLETES_QUERY).catch(() => []),
+      client.fetch(MEDIA_QUERY).catch(() => []),
+    ]);
+
+  const eventData = sanityEvent ? adaptEvent(sanityEvent) : fallbackEvent;
+  const boutsList =
+    Array.isArray(sanityBouts) && sanityBouts.length > 0
+      ? sanityBouts.map((b, i) => adaptBout(b, i))
+      : fallbackBouts;
+  const resultsList =
+    Array.isArray(sanityResults) && sanityResults.length > 0
+      ? sanityResults.map((r, i) => adaptResult(r, i))
+      : fallbackResults;
+  const athletesList =
+    Array.isArray(sanityAthletes) && sanityAthletes.length > 0
+      ? sanityAthletes.map((a, i) => adaptAthlete(a, i))
+      : fallbackAthletes;
+  const mediaList =
+    Array.isArray(sanityMedia) && sanityMedia.length > 0
+      ? sanityMedia.map((m, i) => adaptMediaItem(m, i))
+      : fallbackMediaItems;
+
   const breadcrumbs = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Events", url: "/events" },
@@ -58,7 +107,7 @@ export default function EventBFC2026Page() {
     <>
       <JsonLd schema={[breadcrumbs, getSportsEventSchema()]} />
       <PageHero
-        label={event.name}
+        label={eventData.name}
         title={
           <>
             Battle For
@@ -110,7 +159,7 @@ export default function EventBFC2026Page() {
             }
           />
           <div className="grid gap-6 md:grid-cols-2">
-            {bouts.slice(0, 4).map((b) => (
+            {boutsList.slice(0, 4).map((b) => (
               <BoutCard key={b.left} bout={b} detailed />
             ))}
           </div>
@@ -120,7 +169,7 @@ export default function EventBFC2026Page() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading label="Results" title="Results" />
           <div className="grid gap-4 md:grid-cols-2">
-            {results.map((r) => (
+            {resultsList.map((r) => (
               <div key={r.winner} className="border border-border bg-surface-raised p-5 sm:p-6">
                 <p className="text-[10px] font-black uppercase tracking-[0.28em] text-primary">{r.segment}</p>
                 <p className="mt-2.5 font-display text-2xl sm:text-3xl font-black uppercase break-words">
@@ -138,7 +187,7 @@ export default function EventBFC2026Page() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading label="Athlete profiles" title="On the card" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {athletes.map((a) => (
+            {athletesList.map((a) => (
               <AthleteCard key={a.slug} athlete={a} />
             ))}
           </div>
@@ -148,7 +197,7 @@ export default function EventBFC2026Page() {
         <div id="media" />
         <SectionHeading light label="Photos · Videos · Highlights" title="Event media" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {mediaItems.map((m) => (
+          {mediaList.map((m) => (
             <div key={m.title} className="group relative aspect-[4/5] overflow-hidden">
               <img
                 src={m.image}

@@ -6,6 +6,9 @@ import { ScrollReveal } from "@/components/bfc/site";
 import { athletes, news } from "@/lib/bfc-data";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema, getPersonAthleteSchema } from "@/lib/schema";
+import { client } from "@/sanity/client";
+import { ATHLETE_QUERY } from "@/sanity/queries";
+import { adaptAthlete } from "@/sanity/adapters";
 
 export const dynamicParams = false;
 
@@ -14,14 +17,34 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return athletes.map((a) => ({
-    slug: a.slug,
-  }));
+  let athleteSlugs = athletes.map((a) => a.slug);
+  try {
+    const sanitySlugs = await client.fetch<Array<{ slug: string }>>(
+      `*[_type == "athlete" && defined(slug.current)]{ "slug": slug.current }`
+    );
+    if (sanitySlugs && sanitySlugs.length > 0) {
+      athleteSlugs = Array.from(new Set([...athleteSlugs, ...sanitySlugs.map((s) => s.slug)]));
+    }
+  } catch {
+    // Keep fallback
+  }
+  return athleteSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const a = athletes.find((item) => item.slug === slug);
+  let a: any = null;
+  try {
+    const sanityDoc = await client.fetch(ATHLETE_QUERY, { slug });
+    if (sanityDoc) {
+      a = adaptAthlete(sanityDoc);
+    }
+  } catch {
+    // Keep fallback
+  }
+  if (!a) {
+    a = athletes.find((item) => item.slug === slug);
+  }
   if (!a) {
     return {
       title: "Athlete Not Found | Battle For Champions",
@@ -66,7 +89,18 @@ const BOT_TORN_PATH =
 
 export default async function AthleteDetailPage({ params }: Props) {
   const { slug } = await params;
-  const a = athletes.find((item) => item.slug === slug);
+  let a: any = null;
+  try {
+    const sanityDoc = await client.fetch(ATHLETE_QUERY, { slug });
+    if (sanityDoc) {
+      a = adaptAthlete(sanityDoc);
+    }
+  } catch {
+    // Keep fallback
+  }
+  if (!a) {
+    a = athletes.find((item) => item.slug === slug);
+  }
 
   if (!a) {
     notFound();

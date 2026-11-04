@@ -22,7 +22,27 @@ import { PartnersMarqueeSection } from "@/components/bfc/partners-marquee-sectio
 import { QuickFacts } from "@/components/bfc/quick-facts";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getSportsEventSchema, getFAQPageSchema } from "@/lib/schema";
-import { athletes, bouts, event, faqList, images, news, results } from "@/lib/bfc-data";
+import {
+  athletes as fallbackAthletes,
+  bouts as fallbackBouts,
+  event as fallbackEvent,
+  faqList,
+  images,
+  results as fallbackResults,
+} from "@/lib/bfc-data";
+import { client } from "@/sanity/client";
+import {
+  ATHLETES_QUERY,
+  BOUTS_QUERY,
+  EVENT_QUERY,
+  RESULTS_QUERY,
+} from "@/sanity/queries";
+import {
+  adaptAthlete,
+  adaptBout,
+  adaptEvent,
+  adaptResult,
+} from "@/sanity/adapters";
 
 export const metadata: Metadata = {
   title: "Battle For Champions | Mauritius MMA & Combat Sports",
@@ -55,8 +75,30 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
-  const main = bouts[0]!;
+export default async function HomePage() {
+  const [sanityEvent, sanityBouts, sanityAthletes, sanityResults] =
+    await Promise.all([
+      client.fetch(EVENT_QUERY, { slug: "bfc-2026" }).catch(() => null),
+      client.fetch(BOUTS_QUERY).catch(() => []),
+      client.fetch(ATHLETES_QUERY).catch(() => []),
+      client.fetch(RESULTS_QUERY).catch(() => []),
+    ]);
+
+  const currentEvent = sanityEvent ? adaptEvent(sanityEvent) : fallbackEvent;
+  const currentBouts =
+    Array.isArray(sanityBouts) && sanityBouts.length > 0
+      ? sanityBouts.map((b, i) => adaptBout(b, i))
+      : fallbackBouts;
+  const currentAthletes =
+    Array.isArray(sanityAthletes) && sanityAthletes.length > 0
+      ? sanityAthletes.map((a, i) => adaptAthlete(a, i))
+      : fallbackAthletes;
+  const currentResults =
+    Array.isArray(sanityResults) && sanityResults.length > 0
+      ? sanityResults.map((r, i) => adaptResult(r, i))
+      : fallbackResults;
+
+  const main = currentBouts[0]!;
   return (
     <>
       <JsonLd schema={[getSportsEventSchema(), getFAQPageSchema(faqList)]} />
@@ -84,7 +126,7 @@ export default function HomePage() {
               aria-hidden="true"
               className="inline-block h-0 w-0 border-b-[6px] border-b-primary border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent"
             />
-            {event.name} · Mauritius · MMA · BJJ · Muay Thai
+            {currentEvent.name} · Mauritius · MMA · BJJ · Muay Thai
           </p>
           <h1 className="reveal reveal-delay mx-auto max-w-5xl text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-[9.5rem] leading-[0.84] break-words drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             Battle For
@@ -96,10 +138,10 @@ export default function HomePage() {
           </div>
           <div className="mx-auto mt-6 sm:mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-x-4 sm:gap-x-7 gap-y-2 sm:gap-y-3 border-y border-foreground/20 bg-black/35 px-3 py-3 sm:py-4 text-[11px] sm:text-xs font-bold uppercase backdrop-blur-xs">
             <span className="flex items-center gap-2">
-              <CalendarDays className="h-4 w-4 text-championship" /> {event.date}
+              <CalendarDays className="h-4 w-4 text-championship" /> {currentEvent.date}
             </span>
             <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-championship" /> {event.venue}
+              <MapPin className="h-4 w-4 text-championship" /> {currentEvent.venue}
             </span>
           </div>
           <p className="mx-auto mt-5 sm:mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-foreground/85 drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
@@ -136,9 +178,9 @@ export default function HomePage() {
               label="Next event"
               title={
                 <>
-                  {event.name}
+                  {currentEvent.name}
                   <br />
-                  {event.title}
+                  {currentEvent.title}
                 </>
               }
               sub="One arena. Multiple disciplines. Athletes ready to leave everything inside the competition space."
@@ -147,21 +189,20 @@ export default function HomePage() {
               <BoutPhotoArea bout={main} tall />
               <div className="flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-10 md:px-14 text-center">
                 <p className="flex items-center justify-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-primary">
-
-                  Main event · {event.date}
+                  Main event · {currentEvent.date}
                 </p>
                 <h3 className="mt-3 sm:mt-4 text-3xl sm:text-4xl md:text-6xl leading-[.9] break-words">
                   {main.left} <span className="text-primary">vs</span> {main.right}
                 </h3>
                 <div className="mx-auto mt-6 sm:mt-8 w-full max-w-md space-y-2.5 sm:space-y-3 border-y border-card-light-foreground/15 py-4 sm:py-6 text-xs sm:text-sm font-bold uppercase">
                   <p className="flex items-center justify-center gap-2.5 sm:gap-3">
-                    <CalendarDays className="h-4 w-4 text-primary" /> {event.date}
+                    <CalendarDays className="h-4 w-4 text-primary" /> {currentEvent.date}
                   </p>
                   <p className="flex items-center justify-center gap-2.5 sm:gap-3">
-                    <Clock3 className="h-4 w-4 text-primary" /> {event.doors}
+                    <Clock3 className="h-4 w-4 text-primary" /> {currentEvent.doors}
                   </p>
                   <p className="flex items-center justify-center gap-2.5 sm:gap-3">
-                    <MapPin className="h-4 w-4 text-primary" /> {event.venue}
+                    <MapPin className="h-4 w-4 text-primary" /> {currentEvent.venue}
                   </p>
                 </div>
                 <Link href="/events/bfc-2026" className={`${darkBtnCls} mt-6 sm:mt-8 self-center`}>
@@ -242,7 +283,7 @@ export default function HomePage() {
           }
         />
         <div className="grid gap-6 md:grid-cols-2">
-          {bouts
+          {currentBouts
             .filter((b) => b.segment !== "Preliminary Bouts")
             .slice(0, 5)
             .map((b, i) => (
@@ -251,7 +292,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <TrendingAthletesCarousel athletes={athletes} />
+      <TrendingAthletesCarousel athletes={currentAthletes} />
 
       <FeaturedNewsSection />
 
@@ -273,11 +314,10 @@ export default function HomePage() {
                 All results <ArrowRight />
               </Link>
             </Button>
-
           }
         />
         <div className="grid gap-4 md:grid-cols-2">
-          {results.map((r) => (
+          {currentResults.map((r) => (
             <div
               key={r.winner}
               className="border border-card-light-foreground/15 bg-white p-6 shadow-sm transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:shadow-lg"

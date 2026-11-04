@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { RankingTableClient } from "./rankings-table-client";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema } from "@/lib/schema";
+import { client } from "@/sanity/client";
+import { RANKINGS_QUERY } from "@/sanity/queries";
+import { adaptDivisionTable } from "@/sanity/adapters";
 
 export const metadata: Metadata = {
   title: "MMA Division Leaderboards Mauritius | BFC Rankings",
@@ -34,7 +37,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RankingsHistoryPage() {
+export default async function RankingsHistoryPage() {
+  const sanityRankings = await client.fetch(RANKINGS_QUERY).catch(() => []);
+  const initialTables =
+    Array.isArray(sanityRankings) && sanityRankings.length > 0
+      ? sanityRankings.map((r, i) => adaptDivisionTable(r, i)).filter(Boolean)
+      : undefined;
+
   const breadcrumbs = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Rankings", url: "/rankings" },
@@ -44,7 +53,7 @@ export default function RankingsHistoryPage() {
   return (
     <>
       <JsonLd schema={breadcrumbs} />
-      <RankingTableClient />
+      <RankingTableClient initialTables={initialTables as any} />
     </>
   );
 }

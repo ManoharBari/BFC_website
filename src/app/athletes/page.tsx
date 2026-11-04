@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { AthletesClient } from "./athletes-client";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema } from "@/lib/schema";
+import { client } from "@/sanity/client";
+import { ATHLETES_QUERY } from "@/sanity/queries";
+import { adaptAthlete } from "@/sanity/adapters";
+import { athletes as fallbackAthletes } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
   title: "MMA & BJJ Fighter Roster Mauritius | BFC Athletes",
@@ -34,7 +38,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AthletesPage() {
+export default async function AthletesPage() {
+  let athleteList = fallbackAthletes;
+  try {
+    const sanityAthletes = await client.fetch(ATHLETES_QUERY);
+    if (Array.isArray(sanityAthletes) && sanityAthletes.length > 0) {
+      athleteList = sanityAthletes.map((a: any, i: number) => adaptAthlete(a, i));
+    }
+  } catch {
+    // Keep fallback
+  }
+
   const breadcrumbs = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Athletes", url: "/athletes" },
@@ -43,7 +57,7 @@ export default function AthletesPage() {
   return (
     <>
       <JsonLd schema={breadcrumbs} />
-      <AthletesClient />
+      <AthletesClient initialAthletes={athleteList} />
     </>
   );
 }

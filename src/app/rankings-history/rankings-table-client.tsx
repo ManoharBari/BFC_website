@@ -374,13 +374,18 @@ const RANKING_DATA: DivisionTable[] = [
   },
 ];
 
-export function RankingTableClient() {
+export function RankingTableClient({
+  initialTables,
+}: {
+  initialTables?: DivisionTable[];
+} = {}) {
   const [activeFilter, setActiveFilter] = useState<string>("ALL");
+  const tableData = initialTables && initialTables.length > 0 ? initialTables : RANKING_DATA;
 
   const displayedTables =
     activeFilter === "ALL"
-      ? RANKING_DATA
-      : RANKING_DATA.filter((t) => t.id === activeFilter);
+      ? tableData
+      : tableData.filter((t) => t.id === activeFilter);
 
   return (
     <>
@@ -436,7 +441,7 @@ export function RankingTableClient() {
             >
               ALL DIVISIONS
             </button>
-            {RANKING_DATA.map((t) => (
+            {tableData.map((t) => (
               <button
                 key={t.id}
                 onClick={() => setActiveFilter(t.id)}

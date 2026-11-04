@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { MediaClient } from "./media-client";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema, getVideoObjectSchema } from "@/lib/schema";
+import { client } from "@/sanity/client";
+import { MEDIA_QUERY } from "@/sanity/queries";
+import { adaptMediaCard } from "@/sanity/adapters";
 
 export const metadata: Metadata = {
   title: "Fight Videos & Highlights Mauritius | BFC Media Hub",
@@ -34,7 +37,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function MediaPage() {
+export default async function MediaPage() {
+  const sanityMedia = await client.fetch(MEDIA_QUERY).catch(() => []);
+  const initialMedia =
+    Array.isArray(sanityMedia) && sanityMedia.length > 0
+      ? sanityMedia.map((m, i) => adaptMediaCard(m, i))
+      : undefined;
+
   const breadcrumbs = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Media", url: "/media" },
@@ -50,7 +59,7 @@ export default function MediaPage() {
   return (
     <>
       <JsonLd schema={[breadcrumbs, highlightVideo]} />
-      <MediaClient />
+      <MediaClient initialMedia={initialMedia} />
     </>
   );
 }

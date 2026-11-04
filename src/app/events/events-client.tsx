@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, MapPin, Play, Ticket } from "lucide-react";
 import { ScrollReveal } from "@/components/bfc/site";
-import { bouts, event, images, news } from "@/lib/bfc-data";
+import { bouts, event, images, news, type Bout } from "@/lib/bfc-data";
 
 // Exact ripped/torn edge paths from reference image
 const TOP_TORN_PATH =
@@ -12,9 +12,20 @@ const TOP_TORN_PATH =
 const BOT_TORN_PATH =
   "M0,26 L0,15 L4,16 L8,16 L12,16 L16,16 L20,16 L24,14 L28,15 L32,15 L36,15 L40,15 L44,14 L48,13 L52,10 L56,13 L60,13 L64,13 L68,13 L72,13 L76,12 L80,13 L84,13 L88,13 L92,13 L96,13 L100,13 L104,12 L108,12 L112,12 L116,12 L120,12 L124,12 L128,12 L132,12 L136,12 L140,14 L144,15 L148,15 L152,15 L156,15 L160,14 L164,15 L168,14 L172,13 L176,13 L180,13 L184,12 L188,12 L192,12 L196,14 L200,14 L204,14 L208,13 L212,13 L216,14 L220,14 L224,14 L228,14 L232,14 L236,14 L240,13 L244,13 L248,13 L252,13 L256,13 L260,14 L264,15 L268,15 L272,15 L276,15 L280,15 L284,15 L288,15 L292,13 L296,15 L300,16 L304,16 L308,15 L312,16 L316,16 L320,15 L324,15 L328,15 L332,16 L336,16 L340,16 L344,15 L348,14 L352,14 L356,15 L360,15 L364,12 L368,12 L372,12 L376,14 L380,15 L384,15 L388,15 L392,15 L396,15 L400,15 L404,15 L408,15 L412,15 L416,15 L420,15 L424,14 L428,14 L432,15 L436,15 L440,15 L444,15 L448,15 L452,15 L456,15 L460,16 L464,16 L468,16 L472,15 L476,15 L480,14 L484,15 L488,15 L492,14 L496,14 L500,14 L504,14 L508,14 L512,14 L516,13 L520,14 L524,15 L528,15 L532,15 L536,15 L540,15 L544,15 L548,16 L552,14 L556,14 L560,13 L564,14 L568,14 L572,15 L576,14 L580,14 L584,14 L588,14 L592,12 L596,13 L600,13 L604,13 L608,13 L612,14 L616,15 L620,16 L624,15 L628,15 L632,15 L636,16 L640,15 L644,16 L648,16 L652,16 L656,16 L660,16 L664,15 L668,15 L672,15 L676,14 L680,15 L684,15 L688,15 L692,15 L696,16 L700,16 L704,14 L708,14 L712,13 L716,14 L720,14 L724,13 L728,13 L732,13 L736,13 L740,13 L744,14 L748,15 L752,14 L756,14 L760,15 L764,15 L768,15 L772,15 L776,15 L780,15 L784,14 L788,14 L792,14 L796,14 L800,13 L804,13 L808,13 L812,13 L816,12 L820,13 L824,13 L828,13 L832,13 L836,13 L840,13 L844,12 L848,11 L852,7 L856,7 L860,7 L864,7 L868,8 L872,8 L876,8 L880,8 L884,9 L888,14 L892,14 L896,14 L900,14 L904,13 L908,12 L912,13 L916,13 L920,14 L924,14 L928,14 L932,19 L936,19 L940,19 L944,19 L948,18 L952,19 L956,19 L960,18 L964,18 L968,16 L972,16 L976,16 L980,16 L984,16 L988,16 L992,16 L996,16 L1000,16 L1004,16 L1008,16 L1012,15 L1016,14 L1020,12 L1024,11 L1024,26 Z";
 
-export function EventsClient() {
-  const mainBout = bouts[0];
-  const recentArticles = news.slice(0, 3);
+export function EventsClient({
+  initialBouts,
+  initialEvent,
+  initialNews,
+}: {
+  initialBouts?: Bout[];
+  initialEvent?: typeof event;
+  initialNews?: typeof news;
+} = {}) {
+  const currentBouts = initialBouts && initialBouts.length > 0 ? initialBouts : bouts;
+  const currentEvent = initialEvent || event;
+  const currentNews = initialNews && initialNews.length > 0 ? initialNews : news;
+  const mainBout = currentBouts[0];
+  const recentArticles = currentNews.slice(0, 3);
 
   return (
     <div className="relative bg-background text-foreground">
@@ -46,19 +57,19 @@ export function EventsClient() {
             </h1>
 
             <p className="mt-4 font-display text-base sm:text-xl md:text-2xl font-bold uppercase tracking-widest text-foreground/75">
-              {event.venue}
+              {currentEvent.venue}
             </p>
 
             {/* Date & Time pill */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-bold text-foreground/70">
               <span className="flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5 text-primary" />
-                <span>{event.date}</span>
+                <span>{currentEvent.date}</span>
               </span>
               <span className="opacity-40">•</span>
               <span className="flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-primary" />
-                <span>{event.doors}</span>
+                <span>{currentEvent.doors}</span>
               </span>
             </div>
 
@@ -102,7 +113,7 @@ export function EventsClient() {
       <section className="relative bg-card-light text-card-light-foreground pt-10 sm:pt-16 pb-20 sm:pb-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 sm:gap-8">
-            {bouts.map((bout, index) => (
+            {currentBouts.map((bout, index) => (
               <ScrollReveal key={`${bout.left}-${bout.right}-${index}`} delay={index * 40}>
                 {/* Segment Label Header */}
                 <div className="text-center mb-2">

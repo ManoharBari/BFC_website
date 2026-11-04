@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { PageHero, Section } from "@/components/bfc/site";
-import { rankings } from "@/lib/bfc-data";
+import { rankings as fallbackRankings } from "@/lib/bfc-data";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema } from "@/lib/schema";
+import { client } from "@/sanity/client";
+import { RANKINGS_QUERY } from "@/sanity/queries";
+import { adaptRanking } from "@/sanity/adapters";
 
 export const metadata: Metadata = {
   title: "Mauritius MMA Rankings & Standings | BFC",
@@ -35,7 +38,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RankingsPage() {
+export default async function RankingsPage() {
+  const sanityRankings = await client.fetch(RANKINGS_QUERY).catch(() => []);
+  const rankingList =
+    Array.isArray(sanityRankings) && sanityRankings.length > 0
+      ? sanityRankings.map((r, i) => adaptRanking(r, i))
+      : fallbackRankings;
+
   const breadcrumbs = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Rankings", url: "/rankings" },
@@ -51,7 +60,7 @@ export default function RankingsPage() {
       />
       <Section>
         <div className="grid gap-6 md:grid-cols-2">
-          {rankings.map((r) => (
+          {rankingList.map((r) => (
             <div key={r.title} className="border border-border bg-surface-raised shadow-sm">
               <h2 className="bg-primary px-4 py-3.5 sm:px-6 sm:py-4 text-2xl sm:text-3xl text-primary-foreground">{r.title}</h2>
               <ol>

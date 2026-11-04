@@ -72,7 +72,32 @@ const testimonials = [
   },
 ];
 
-export function PartnersClient() {
+export function PartnersClient({
+  initialPartners,
+}: {
+  initialPartners?: { name: string; category: string }[];
+} = {}) {
+  const partnersList: ElitePartner[] =
+    initialPartners && initialPartners.length > 0
+      ? initialPartners.map((p, i) => {
+          const defaultIcons = [
+            <Shield key="1" className="h-10 w-10" />,
+            <Swords key="2" className="h-10 w-10" />,
+            <Dumbbell key="3" className="h-10 w-10" />,
+            <Medal key="4" className="h-10 w-10" />,
+            <Trophy key="5" className="h-10 w-10" />,
+            <Flame key="6" className="h-10 w-10" />,
+            <Tv key="7" className="h-10 w-10" />,
+            <Handshake key="8" className="h-10 w-10" />,
+          ];
+          return {
+            name: p.name,
+            category: p.category,
+            icon: defaultIcons[i % defaultIcons.length],
+          };
+        })
+      : elitePartners;
+
   return (
     <div className="relative bg-background text-foreground">
       {/* ────────────────────────────────────────────────────────── */}
@@ -146,7 +171,7 @@ export function PartnersClient() {
 
             {/* 4x2 Logo Tiles Grid */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
-              {elitePartners.map((partner) => (
+              {partnersList.map((partner) => (
                 <div
                   key={partner.name}
                   className="group flex flex-col items-center justify-center bg-white border border-card-light-foreground/15 aspect-square p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-primary/50 cursor-pointer"
