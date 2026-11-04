@@ -7,6 +7,8 @@ import { Section } from '@/components/bfc/site'
 import { client } from '@/sanity/client'
 import { POST_QUERY } from '@/sanity/queries'
 import { urlFor } from '@/sanity/image'
+import { JsonLd } from "@/components/seo/json-ld"
+import { getBreadcrumbSchema, getNewsArticleSchema } from "@/lib/schema"
 
 export const dynamicParams = false;
 
@@ -90,8 +92,29 @@ export default async function PostDetailPage({
       })
     : null
 
+  const ogImage = post.mainImage
+    ? urlFor(post.mainImage).width(1200).height(630).url()
+    : undefined
+
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "News", url: "/news" },
+    { name: post.title, url: `/news/${slug}` },
+  ]);
+
+  const articleSchema = getNewsArticleSchema({
+    title: post.title,
+    slug,
+    datePublished: post.publishedAt,
+    dateModified: post._updatedAt || post.publishedAt,
+    image: ogImage,
+    excerpt: post.excerpt,
+    category: post.category,
+  });
+
   return (
     <article className="min-h-screen bg-background text-foreground pb-20">
+      <JsonLd schema={[breadcrumbs, articleSchema]} />
       {/* Header Banner */}
       <div className="relative border-b border-foreground/10 bg-surface-deep py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">

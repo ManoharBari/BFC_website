@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { RankingTableClient } from "./rankings-table-client";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "MMA Division Leaderboards Mauritius | BFC Rankings",
@@ -33,5 +35,16 @@ export const metadata: Metadata = {
 };
 
 export default function RankingsHistoryPage() {
-  return <RankingTableClient />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Rankings", url: "/rankings" },
+    { name: "History", url: "/rankings-history" },
+  ]);
+
+  return (
+    <>
+      <JsonLd schema={breadcrumbs} />
+      <RankingTableClient />
+    </>
+  );
 }

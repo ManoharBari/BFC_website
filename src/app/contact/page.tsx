@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ContactClient } from "./contact-client";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema, getContactPageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Contact BFC Mauritius | Fighter & Event Inquiries",
@@ -33,5 +35,15 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactClient />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Contact", url: "/contact" },
+  ]);
+
+  return (
+    <>
+      <JsonLd schema={[breadcrumbs, getContactPageSchema()]} />
+      <ContactClient />
+    </>
+  );
 }

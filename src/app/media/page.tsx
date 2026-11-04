@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { MediaClient } from "./media-client";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema, getVideoObjectSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Fight Videos & Highlights Mauritius | BFC Media Hub",
@@ -33,5 +35,22 @@ export const metadata: Metadata = {
 };
 
 export default function MediaPage() {
-  return <MediaClient />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Media", url: "/media" },
+  ]);
+
+  const highlightVideo = getVideoObjectSchema({
+    title: "Battle For Champions (BFC) 2026 Official Highlights",
+    description:
+      "Championship knockouts, submissions, and octagon action from Battle For Champions at Phoenix Gymnasium, Mauritius.",
+    uploadDate: "2026-06-28T12:00:00+04:00",
+  });
+
+  return (
+    <>
+      <JsonLd schema={[breadcrumbs, highlightVideo]} />
+      <MediaClient />
+    </>
+  );
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { PartnersClient } from "./partners-client";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Partners & Sponsors | Battle For Champions Mauritius",
@@ -33,5 +35,15 @@ export const metadata: Metadata = {
 };
 
 export default function PartnersPage() {
-  return <PartnersClient />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Partners", url: "/partners" },
+  ]);
+
+  return (
+    <>
+      <JsonLd schema={breadcrumbs} />
+      <PartnersClient />
+    </>
+  );
 }

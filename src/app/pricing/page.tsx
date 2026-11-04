@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { PricingClient } from "./pricing-client";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema, getSportsEventSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Tickets & Academy Pricing | Battle For Champions BFC",
@@ -33,5 +35,15 @@ export const metadata: Metadata = {
 };
 
 export default function PricingPage() {
-  return <PricingClient />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Tickets & Pricing", url: "/pricing" },
+  ]);
+
+  return (
+    <>
+      <JsonLd schema={[breadcrumbs, getSportsEventSchema()]} />
+      <PricingClient />
+    </>
+  );
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AthletesClient } from "./athletes-client";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "MMA & BJJ Fighter Roster Mauritius | BFC Athletes",
@@ -33,5 +35,15 @@ export const metadata: Metadata = {
 };
 
 export default function AthletesPage() {
-  return <AthletesClient />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Athletes", url: "/athletes" },
+  ]);
+
+  return (
+    <>
+      <JsonLd schema={breadcrumbs} />
+      <AthletesClient />
+    </>
+  );
 }

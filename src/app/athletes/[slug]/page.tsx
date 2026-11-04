@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/bfc/site";
 import { athletes, news, type Athlete } from "@/lib/bfc-data";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema, getPersonAthleteSchema } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -79,8 +81,15 @@ export default async function AthleteDetailPage({ params }: Props) {
   const opponent1 = athletes.find((f) => f.slug !== a.slug) || athletes[0];
   const opponent2 = athletes.find((f) => f.slug !== a.slug && f.slug !== opponent1.slug) || athletes[1];
 
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Athletes", url: "/athletes" },
+    { name: a.name, url: `/athletes/${a.slug}` },
+  ]);
+
   return (
     <div className="relative bg-background text-foreground">
+      <JsonLd schema={[breadcrumbs, getPersonAthleteSchema(a)]} />
       {/* ────────────────────────────────────────────────────────── */}
       {/* 1. CINEMATIC HERO PROFILE (DARK THEMED)                     */}
       {/* ────────────────────────────────────────────────────────── */}

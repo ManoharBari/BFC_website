@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/bfc/site";
 import { athletes, bouts, event, images, news } from "@/lib/bfc-data";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema, getSportsEventSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Official Fight Card Mauritius | BFC Bout Matchups",
@@ -44,8 +46,14 @@ export default function FightCardPage() {
   const featuredArticles = news.slice(0, 4);
   const showcaseAthletes = athletes.slice(0, 4);
 
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Fight Card", url: "/fight-card" },
+  ]);
+
   return (
     <div className="relative bg-background text-foreground">
+      <JsonLd schema={[breadcrumbs, getSportsEventSchema()]} />
       {/* ────────────────────────────────────────────────────────── */}
       {/* 1. CINEMATIC HERO FIGHT COMPARISON (DARK THEMED)           */}
       {/* ────────────────────────────────────────────────────────── */}

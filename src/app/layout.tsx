@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "@/components/bfc/site";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getOrganizationSchema, getWebSiteSchema } from "@/lib/schema";
 
 export const viewport: Viewport = {
   themeColor: "#0f0709",
@@ -79,6 +81,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <JsonLd schema={[getOrganizationSchema(), getWebSiteSchema()]} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

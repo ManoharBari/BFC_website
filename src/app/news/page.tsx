@@ -4,6 +4,8 @@ import { news as fallbackNews } from "@/lib/bfc-data";
 import { client } from "@/sanity/client";
 import { POSTS_QUERY } from "@/sanity/queries";
 import { urlFor } from "@/sanity/image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "MMA & Combat Sports News Mauritius | BFC Bulletins",
@@ -68,5 +70,15 @@ export default async function NewsPage() {
           image: n.image,
         }));
 
-  return <NewsClient initialArticles={newsItems} />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "News", url: "/news" },
+  ]);
+
+  return (
+    <>
+      <JsonLd schema={breadcrumbs} />
+      <NewsClient initialArticles={newsItems} />
+    </>
+  );
 }

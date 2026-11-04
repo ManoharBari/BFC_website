@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AboutClient } from "./about-client";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema, getOrganizationSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "About BFC | Mauritius Combat Sports Championship",
@@ -33,5 +35,15 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutClient />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "About", url: "/about" },
+  ]);
+
+  return (
+    <>
+      <JsonLd schema={[breadcrumbs, getOrganizationSchema()]} />
+      <AboutClient />
+    </>
+  );
 }

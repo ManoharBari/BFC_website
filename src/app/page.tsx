@@ -19,7 +19,9 @@ import { ArenaExperienceSection, TornEdgeBottom } from "@/components/bfc/arena-e
 import { FeaturedNewsSection } from "@/components/bfc/featured-news-section";
 import { TrendingAthletesCarousel } from "@/components/bfc/trending-athletes-carousel";
 import { PartnersMarqueeSection } from "@/components/bfc/partners-marquee-section";
-import { athletes, bouts, event, images, news, results } from "@/lib/bfc-data";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getSportsEventSchema, getFAQPageSchema } from "@/lib/schema";
+import { athletes, bouts, event, faqList, images, news, results } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
   title: "Battle For Champions | Mauritius MMA & Combat Sports",
@@ -56,6 +58,7 @@ export default function HomePage() {
   const main = bouts[0]!;
   return (
     <>
+      <JsonLd schema={[getSportsEventSchema(), getFAQPageSchema(faqList)]} />
       <section className="relative flex min-h-[90vh] sm:min-h-[850px] md:min-h-[950px] items-center overflow-hidden py-20 sm:py-28 md:py-36">
         <picture className="absolute inset-0 h-full w-full">
           <source media="(max-width: 767px)" srcSet={images.heroMobileImage} />

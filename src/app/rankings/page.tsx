@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero, Section } from "@/components/bfc/site";
 import { rankings } from "@/lib/bfc-data";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Mauritius MMA Rankings & Standings | BFC",
@@ -34,8 +36,14 @@ export const metadata: Metadata = {
 };
 
 export default function RankingsPage() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Rankings", url: "/rankings" },
+  ]);
+
   return (
     <>
+      <JsonLd schema={breadcrumbs} />
       <PageHero
         label="BFC rankings"
         title="Rankings"

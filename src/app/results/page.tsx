@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/bfc/site";
 import { athletes, results, type Athlete } from "@/lib/bfc-data";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "MMA Results & Titleholders Mauritius | BFC Results",
@@ -46,6 +48,11 @@ interface DivisionRanking {
 }
 
 export default function ResultsPage() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Results", url: "/results" },
+  ]);
+
   // Divisions setup matching the 3 red cards in the reference image
   const divisionRankings: DivisionRanking[] = [
     {
@@ -94,6 +101,7 @@ export default function ResultsPage() {
 
   return (
     <div className="relative bg-background text-foreground">
+      <JsonLd schema={breadcrumbs} />
       {/* ────────────────────────────────────────────────────────── */}
       {/* 1. CINEMATIC HERO SECTION                                   */}
       {/* ────────────────────────────────────────────────────────── */}

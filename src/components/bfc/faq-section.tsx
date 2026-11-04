@@ -8,45 +8,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ScrollReveal } from "@/components/bfc/site";
+import { faqList } from "@/lib/bfc-data";
 
-export const faqList = [
-  {
-    id: "item-1",
-    question: "What is Battle For Champions (BFC)?",
-    answer:
-      "Battle For Champions (BFC) is Mauritius’ premier combat championship, dedicated to showcasing athletic excellence, sportsmanship, and discipline. Sanctioned under recognized bodies including GAMMA Mauritius and MBJJF, BFC gathers elite martial artists across the Indian Ocean to compete on an international-standard stage.",
-  },
-  {
-    id: "item-2",
-    question: "When and where is BFC 2026 taking place?",
-    answer:
-      "BFC 2026 will be held on Saturday, 27 June 2026 at the Phoenix Gymnasium in Mauritius. Doors open to spectators at 17:00, with the preliminary bouts kicking off at 18:00 and main card bouts commencing at 18:30.",
-  },
-  {
-    id: "item-3",
-    question: "How can I purchase tickets and what are the seating tiers?",
-    answer:
-      "Tickets are available online via our official ticketing partners and at designated box office outlets. Seating categories include Ringside VIP (including fighter walkout proximity and VIP hospitality), Grandstand Reserved, and General Admission. Early booking is advised as ringside seating is strictly limited.",
-  },
-  {
-    id: "item-4",
-    question: "Which combat sports disciplines are featured?",
-    answer:
-      "BFC showcases three primary combat disciplines: Mixed Martial Arts (MMA under unified global rules), Brazilian Jiu-Jitsu (Gi & No-Gi Super Fights under IBJJF guidelines), and Muay Thai. Divisions span from Strawweight to Heavyweight, as well as Black Belt Absolute brackets.",
-  },
-  {
-    id: "item-5",
-    question: "How can athletes and fight teams register to compete?",
-    answer:
-      "Athletes must be affiliated with an accredited martial arts academy or national team and clear standard medical criteria. Coaches and gym representatives can submit fighter records and credentials through the BFC Athlete Registration portal or contact the matchmaking committee directly.",
-  },
-  {
-    id: "item-6",
-    question: "Where can fans stream live fights and watch replays?",
-    answer:
-      "Live streams are broadcast via official BFC digital broadcast partners. Full bout replays, fighter interviews, and official highlight reels are available on the BFC website Media hub and on our official YouTube and social channels.",
-  },
-];
+export { faqList };
 
 function PaintSplatterTopRight() {
   return (

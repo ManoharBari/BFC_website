@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ShopClient } from "./shop-client";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Official Fight Store (Coming Soon) | BFC Merch",
@@ -37,5 +39,15 @@ export const metadata: Metadata = {
 };
 
 export default function ShopPage() {
-  return <ShopClient />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Shop", url: "/shop" },
+  ]);
+
+  return (
+    <>
+      <JsonLd schema={breadcrumbs} />
+      <ShopClient />
+    </>
+  );
 }

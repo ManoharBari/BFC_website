@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { EventsClient } from "./events-client";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema, getSportsEventSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "MMA Events & Fight Nights Mauritius | BFC Tickets",
@@ -33,5 +35,15 @@ export const metadata: Metadata = {
 };
 
 export default function EventsPage() {
-  return <EventsClient />;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Events", url: "/events" },
+  ]);
+
+  return (
+    <>
+      <JsonLd schema={[breadcrumbs, getSportsEventSchema()]} />
+      <EventsClient />
+    </>
+  );
 }

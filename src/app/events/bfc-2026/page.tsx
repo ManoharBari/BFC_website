@@ -4,6 +4,8 @@ import { ArrowRight, CalendarDays, Clock3, MapPin, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AthleteCard, BoutCard, PageHero, Section, SectionHeading } from "@/components/bfc/site";
 import { athletes, bouts, event, images, mediaItems, results } from "@/lib/bfc-data";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getBreadcrumbSchema, getSportsEventSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "BFC 2026 Fight Night Mauritius | Phoenix Gymnasium",
@@ -45,8 +47,15 @@ const tabs = [
 ];
 
 export default function EventBFC2026Page() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Events", url: "/events" },
+    { name: "BFC 2026", url: "/events/bfc-2026" },
+  ]);
+
   return (
     <>
+      <JsonLd schema={[breadcrumbs, getSportsEventSchema()]} />
       <PageHero
         label={event.name}
         title={
