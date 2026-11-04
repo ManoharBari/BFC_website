@@ -22,24 +22,38 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = athletes.find((item) => item.slug === slug);
   if (!a) {
     return {
-      title: "Athlete Not Found",
+      title: "Athlete Not Found | Battle For Champions",
       robots: "noindex",
     };
   }
 
-  const title = `${a.name} — Fighter Profile`;
-  const description = `${a.name} "${a.nickname}" — ${a.discipline}, ${a.weight}, ${a.team}. Record ${a.record.w}-${a.record.l}-${a.record.d}.`;
+  const title = `${a.name} (${a.nickname}) | BFC Fighter Profile`;
+  const description = `${a.name} "${a.nickname}" fight record (${a.record.w}-${a.record.l}-${a.record.d}), ${a.discipline} ${a.weight} division, representing ${a.team} in BFC Mauritius.`;
+  const canonicalUrl = `https://bfcsports.mu/athletes/${a.slug}`;
 
   return {
     title,
     description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: `${title} | Battle For Champions`,
       description,
+      url: canonicalUrl,
       type: "profile",
+      images: [
+        {
+          url: a.image,
+          alt: `${a.name} "${a.nickname}" - BFC Fighter Profile`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
+      title,
+      description,
+      images: [a.image],
     },
   };
 }

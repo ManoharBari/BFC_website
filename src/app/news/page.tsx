@@ -6,13 +6,33 @@ import { POSTS_QUERY } from "@/sanity/queries";
 import { urlFor } from "@/sanity/image";
 
 export const metadata: Metadata = {
-  title: "News & Bulletins | Battle For Champions (BFC)",
+  title: "MMA & Combat Sports News Mauritius | BFC Bulletins",
   description:
-    "Official BFC news — Fight card releases, athlete camp reports, medical commission updates, and championship results.",
+    "Latest Battle For Champions combat news in Mauritius. Fight card announcements, athlete interviews, tournament updates, and championship coverage.",
+  alternates: {
+    canonical: "https://bfcsports.mu/news",
+  },
   openGraph: {
-    title: "News & Bulletins | Battle For Champions",
+    title: "MMA & Combat Sports News Mauritius | BFC Bulletins",
     description:
-      "Official BFC news — Fight card releases, athlete camp reports, medical commission updates, and championship results.",
+      "Latest Battle For Champions combat news in Mauritius. Fight card announcements, athlete interviews, tournament updates, and championship coverage.",
+    url: "https://bfcsports.mu/news",
+    type: "website",
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "BFC MMA News Mauritius",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MMA & Combat Sports News Mauritius | BFC Bulletins",
+    description:
+      "Latest combat sports news, fight announcements, and tournament reports from Battle For Champions Mauritius.",
+    images: ["/assets/og-image.jpg"],
   },
 };
 

@@ -6,13 +6,33 @@ import { AthleteCard, BoutCard, PageHero, Section, SectionHeading } from "@/comp
 import { athletes, bouts, event, images, mediaItems, results } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
-  title: "BFC 2026",
+  title: "BFC 2026 Fight Night Mauritius | Phoenix Gymnasium",
   description:
-    "BFC 2026 — Battle For Champions, 27 June 2026, Phoenix Gymnasium. Fight card, results, athletes, photos and highlights.",
+    "Official BFC 2026 fight event at Phoenix Gymnasium, Mauritius. Full MMA fight card, bout results, fighter rosters, tickets and event media.",
+  alternates: {
+    canonical: "https://bfcsports.mu/events/bfc-2026",
+  },
   openGraph: {
-    title: "BFC 2026 | Battle For Champions",
+    title: "BFC 2026 Fight Night Mauritius | Phoenix Gymnasium",
     description:
-      "BFC 2026 — Battle For Champions, 27 June 2026, Phoenix Gymnasium. Fight card, results, athletes, photos and highlights.",
+      "Official BFC 2026 fight event at Phoenix Gymnasium, Mauritius. Full MMA fight card, bout results, fighter rosters, tickets and event media.",
+    url: "https://bfcsports.mu/events/bfc-2026",
+    type: "website",
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "BFC 2026 Fight Night Mauritius at Phoenix Gymnasium",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BFC 2026 Fight Night Mauritius | Phoenix Gymnasium",
+    description:
+      "Official BFC 2026 fight event at Phoenix Gymnasium, Mauritius. Full MMA fight card, bout results, and tickets.",
+    images: ["/assets/og-image.jpg"],
   },
 };
 

@@ -5,13 +5,33 @@ import { ScrollReveal } from "@/components/bfc/site";
 import { athletes, bouts, event, images, news } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
-  title: "Official Fight Card | Battle For Champions (BFC)",
+  title: "Official Fight Card Mauritius | BFC Bout Matchups",
   description:
-    "Official BFC 2026 fight card headliner comparison, stats comparison, featured news, and fighter roster.",
+    "Complete Battle For Champions fight card in Mauritius: Main Event, Co-Main Event, BJJ Super Fights & preliminary bouts at Phoenix Gymnasium.",
+  alternates: {
+    canonical: "https://bfcsports.mu/fight-card",
+  },
   openGraph: {
-    title: "Official Fight Card | Battle For Champions",
+    title: "Official Fight Card Mauritius | BFC Bout Matchups",
     description:
-      "Official BFC 2026 fight card headliner comparison, stats comparison, featured news, and fighter roster.",
+      "Complete Battle For Champions fight card in Mauritius: Main Event, Co-Main Event, BJJ Super Fights & preliminary bouts at Phoenix Gymnasium.",
+    url: "https://bfcsports.mu/fight-card",
+    type: "website",
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Official BFC Fight Card Mauritius",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Official Fight Card Mauritius | BFC Bout Matchups",
+    description:
+      "Tale of the tape, headliner comparison, and full fight schedule for Battle For Champions Mauritius.",
+    images: ["/assets/og-image.jpg"],
   },
 };
 
@@ -49,11 +69,11 @@ export default function FightCardPage() {
               <span className="subscribe-cut bg-primary px-3 py-1 text-xs font-black uppercase tracking-wider text-white shadow-fight">
                 LIVE BOUT
               </span>
-              <div className="flex items-center gap-3 font-display text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
+              <h1 className="flex items-center gap-3 font-display text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
                 <span>{mainBout.left}</span>
                 <span className="text-xs sm:text-sm font-bold text-foreground/50 tracking-normal px-1">VS</span>
                 <span>{mainBout.right}</span>
-              </div>
+              </h1>
             </div>
 
             {/* Fighter Cutouts & Tale of the Tape Stats Bars */}

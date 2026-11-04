@@ -177,7 +177,7 @@ export function ShopClient() {
               </span>
             </div>
             <h1 className="font-display text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
-              Shop
+              Shop <span className="sr-only">— Official BFC Fight Merchandise Mauritius</span>
             </h1>
           </ScrollReveal>
 

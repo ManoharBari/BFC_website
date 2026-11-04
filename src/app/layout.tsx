@@ -12,18 +12,51 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://bfcsports.mu"),
   title: {
-    default: "Battle For Champions",
+    default: "Battle For Champions | Mauritius MMA, Muay Thai & BJJ",
     template: "%s | Battle For Champions",
   },
-  description: "Mauritius' combat sports arena.",
+  description:
+    "Battle For Champions (BFC) is Mauritius' premier combat sports organization, featuring elite MMA, Muay Thai, and BJJ bouts sanctioned by GAMMA & MBJJF.",
   authors: [{ name: "Battle For Champions" }],
+  creator: "Battle For Champions (BFC)",
+  publisher: "Battle For Champions (BFC)",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Battle For Champions",
-    description: "Mauritius' combat sports arena.",
     type: "website",
+    locale: "en_MU",
+    url: "https://bfcsports.mu",
+    siteName: "Battle For Champions (BFC)",
+    title: "Battle For Champions | Mauritius Combat Sports Championship",
+    description:
+      "Mauritius' premier combat sports organization. Elite Mixed Martial Arts, Muay Thai, and Brazilian Jiu-Jitsu events sanctioned by GAMMA & MBJJF.",
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Battle For Champions Mauritius Combat Sports Championship",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
+    title: "Battle For Champions | Mauritius Combat Sports Championship",
+    description:
+      "Mauritius' premier combat sports championship. Elite MMA, Muay Thai & BJJ events sanctioned by GAMMA & MBJJF at Phoenix Gymnasium.",
+    images: ["/assets/og-image.jpg"],
   },
   icons: {
     icon: [

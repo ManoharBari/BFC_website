@@ -3,13 +3,33 @@ import { PageHero, Section } from "@/components/bfc/site";
 import { rankings } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
-  title: "Rankings",
+  title: "Mauritius MMA Rankings & Standings | BFC",
   description:
-    "Official BFC rankings — Men's MMA, Women's MMA, Brazilian Jiu-Jitsu and Muay Thai.",
+    "Official Battle For Champions (BFC) fighter rankings across Men's MMA, Women's MMA, Brazilian Jiu-Jitsu and Muay Thai divisions in Mauritius.",
+  alternates: {
+    canonical: "https://bfcsports.mu/rankings",
+  },
   openGraph: {
-    title: "Rankings | Battle For Champions",
+    title: "Mauritius MMA Rankings & Standings | BFC",
     description:
-      "Official BFC rankings — Men's MMA, Women's MMA, Brazilian Jiu-Jitsu and Muay Thai.",
+      "Official Battle For Champions (BFC) fighter rankings across Men's MMA, Women's MMA, Brazilian Jiu-Jitsu and Muay Thai divisions in Mauritius.",
+    url: "https://bfcsports.mu/rankings",
+    type: "website",
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Official BFC Rankings Mauritius",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mauritius MMA Rankings & Standings | BFC",
+    description:
+      "Official fighter division rankings across MMA, BJJ, and Muay Thai from Battle For Champions Mauritius.",
+    images: ["/assets/og-image.jpg"],
   },
 };
 

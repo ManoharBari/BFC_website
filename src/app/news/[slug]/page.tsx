@@ -28,16 +28,44 @@ export async function generateMetadata({
   const post = await client.fetch(POST_QUERY, { slug })
 
   if (!post) {
-    return { title: 'Article Not Found | Battle For Champions' }
+    return {
+      title: 'Article Not Found | Battle For Champions',
+      robots: 'noindex',
+    }
   }
 
+  const title = `${post.title} | Battle For Champions`
+  const description = post.excerpt || `Read ${post.title} on Battle For Champions, Mauritius.`
+  const canonicalUrl = `https://bfcsports.mu/news/${slug}`
+  const ogImage = post.mainImage
+    ? urlFor(post.mainImage).width(1200).height(630).url()
+    : 'https://bfcsports.mu/assets/og-image.jpg'
+
   return {
-    title: `${post.title} | Battle For Champions`,
-    description: post.excerpt || `Read ${post.title} on Battle For Champions.`,
+    title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      title: `${post.title} | Battle For Champions`,
-      description: post.excerpt || `Read ${post.title} on Battle For Champions.`,
-      images: post.mainImage ? [urlFor(post.mainImage).width(1200).height(630).url()] : [],
+      title,
+      description,
+      url: canonicalUrl,
+      type: 'article',
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage],
     },
   }
 }

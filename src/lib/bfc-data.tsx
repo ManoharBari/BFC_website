@@ -51,13 +51,13 @@ export const event = {
 export type Segment = "Main Event" | "Co-Main Event" | "Featured Bouts" | "Preliminary Bouts" | "BJJ Super Fight";
 
 export const bouts = [
-  { segment: "Main Event" as Segment, left: "Athlete A", right: "Athlete B", leftTeam: "Team Alpha", rightTeam: "Team Bravo", weight: "Lightweight (70 kg)", division: "Men's Pro", discipline: "MMA", result: "Athlete A won by Submission (R2)", leftImg: fighter1, rightImg: fighter2 },
-  { segment: "Co-Main Event" as Segment, left: "Athlete C", right: "Athlete D", leftTeam: "Team Charlie", rightTeam: "Team Delta", weight: "Welterweight (77 kg)", division: "Men's Pro", discipline: "MMA", result: "Athlete C won by Decision", leftImg: fighter3, rightImg: fighter4 },
-  { segment: "Featured Bouts" as Segment, left: "Athlete E", right: "Athlete F", leftTeam: "Team Echo", rightTeam: "Team Foxtrot", weight: "Featherweight (66 kg)", division: "Men's Pro", discipline: "MMA", result: "Pending", leftImg: fighter2, rightImg: fighter3 },
-  { segment: "Featured Bouts" as Segment, left: "Athlete G", right: "Athlete H", leftTeam: "Team Golf", rightTeam: "Team Hotel", weight: "Middleweight (84 kg)", division: "Men's Pro", discipline: "Muay Thai", result: "Pending", leftImg: fighter4, rightImg: fighter1 },
-  { segment: "Preliminary Bouts" as Segment, left: "Athlete K", right: "Athlete L", leftTeam: "Team Kilo", rightTeam: "Team Lima", weight: "Bantamweight (61 kg)", division: "Amateur", discipline: "MMA", result: "Pending", leftImg: fighter1, rightImg: fighter3 },
-  { segment: "Preliminary Bouts" as Segment, left: "Athlete M", right: "Athlete N", leftTeam: "Team Mike", rightTeam: "Team November", weight: "Strawweight (52 kg)", division: "Women's Amateur", discipline: "MMA", result: "Pending", leftImg: fighter2, rightImg: fighter4 },
-  { segment: "BJJ Super Fight" as Segment, left: "Athlete I", right: "Athlete J", leftTeam: "Team India", rightTeam: "Team Juliet", weight: "Absolute", division: "Black Belt", discipline: "Brazilian Jiu-Jitsu", result: "Pending", leftImg: fighter3, rightImg: fighter2 },
+  { segment: "Main Event" as Segment, left: "Tyrese Ward", right: "Darius Drake", leftTeam: "Team Alpha", rightTeam: "Team Bravo", weight: "Lightweight (70 kg)", division: "Men's Pro", discipline: "MMA", result: "Tyrese Ward won by Submission (R2)", leftImg: fighter1, rightImg: fighter2 },
+  { segment: "Co-Main Event" as Segment, left: "Jamahal Hill", right: "Kevin Holland", leftTeam: "Team Charlie", rightTeam: "Team Delta", weight: "Welterweight (77 kg)", division: "Men's Pro", discipline: "MMA", result: "Jamahal Hill won by Decision", leftImg: fighter3, rightImg: fighter4 },
+  { segment: "Featured Bouts" as Segment, left: "Mateo Vargas", right: "Noah Blake", leftTeam: "Team Apex", rightTeam: "Titan Gym", weight: "Featherweight (66 kg)", division: "Men's Pro", discipline: "MMA", result: "Pending", leftImg: fighter2, rightImg: fighter3 },
+  { segment: "Featured Bouts" as Segment, left: "Marcus Cole", right: "Damian Novak", leftTeam: "Strike Force", rightTeam: "Team Alpha", weight: "Middleweight (84 kg)", division: "Men's Pro", discipline: "Muay Thai", result: "Pending", leftImg: fighter4, rightImg: fighter1 },
+  { segment: "Preliminary Bouts" as Segment, left: "Leo Silva", right: "Max Donovan", leftTeam: "Team Bravo", rightTeam: "Island MMA", weight: "Bantamweight (61 kg)", division: "Amateur", discipline: "MMA", result: "Pending", leftImg: fighter1, rightImg: fighter3 },
+  { segment: "Preliminary Bouts" as Segment, left: "Viktor Dragunov", right: "John Mortem", leftTeam: "Kilo Gym", rightTeam: "Shadow Camp", weight: "Strawweight (52 kg)", division: "Men's Pro", discipline: "MMA", result: "Pending", leftImg: fighter2, rightImg: fighter4 },
+  { segment: "BJJ Super Fight" as Segment, left: "Leo Silva", right: "Damian Novak", leftTeam: "Team Bravo", rightTeam: "Team Alpha", weight: "Absolute", division: "Black Belt", discipline: "Brazilian Jiu-Jitsu", result: "Pending", leftImg: fighter3, rightImg: fighter2 },
 ];
 export type Bout = (typeof bouts)[number];
 export const segments: Segment[] = ["Main Event", "Co-Main Event", "Featured Bouts", "Preliminary Bouts", "BJJ Super Fight"];
@@ -81,29 +81,29 @@ export type Athlete = (typeof athletes)[number];
 export const news = [
   { slug: "bfc-2026-all-you-need-to-know", category: "Event", title: "BFC 2026: All You Need to Know", date: "6 June 2026", image: newsImage1 },
   { slug: "official-fight-card", category: "Fight Card", title: "BFC Announces Official Fight Card", date: "24 May 2026", image: actionImage },
-  { slug: "meet-the-athletes", category: "Athletes", title: "Meet the Athletes: Athlete A", date: "9 May 2026", image: newsImage2 },
+  { slug: "meet-the-athletes", category: "Athletes", title: "Meet the Athletes: Tyrese Ward", date: "9 May 2026", image: newsImage2 },
   { slug: "behind-the-scenes", category: "Media", title: "Behind the Scenes at BFC", date: "27 Apr 2026", image: trainingImage },
   { slug: "event-highlights", category: "Highlights", title: "BFC 2026: Event Highlights", date: "28 June 2026", image: heroImage },
   { slug: "champions-crowned", category: "Results", title: "Champions Crowned at BFC 2026", date: "28 June 2026", image: actionImage },
 ];
 
 export const results = [
-  { segment: "Main Event", winner: "Athlete A", loser: "Athlete B", method: "Submission (Rear-naked choke)", time: "R2 · 3:14", division: "Lightweight · MMA" },
-  { segment: "Co-Main Event", winner: "Athlete C", loser: "Athlete D", method: "Decision (Unanimous)", time: "R3 · 5:00", division: "Welterweight · MMA" },
-  { segment: "Featured Bout", winner: "Athlete E", loser: "Athlete F", method: "TKO (Punches)", time: "R1 · 4:02", division: "Featherweight · MMA" },
-  { segment: "BJJ Super Fight", winner: "Athlete I", loser: "Athlete J", method: "Submission (Armbar)", time: "7:41", division: "Absolute · Black Belt" },
+  { segment: "Main Event", winner: "Tyrese Ward", loser: "Darius Drake", method: "Submission (Rear-naked choke)", time: "R2 · 3:14", division: "Lightweight · MMA" },
+  { segment: "Co-Main Event", winner: "Jamahal Hill", loser: "Kevin Holland", method: "Decision (Unanimous)", time: "R3 · 5:00", division: "Welterweight · MMA" },
+  { segment: "Featured Bout", winner: "Mateo Vargas", loser: "Noah Blake", method: "TKO (Punches)", time: "R1 · 4:02", division: "Featherweight · MMA" },
+  { segment: "BJJ Super Fight", winner: "Leo Silva", loser: "Damian Novak", method: "Submission (Armbar)", time: "7:41", division: "Absolute · Black Belt" },
 ];
 
 export const rankings = [
-  { title: "Men's MMA", list: ["Athlete A", "Athlete C", "Athlete B", "Athlete E", "Athlete G"] },
-  { title: "Women's MMA", list: ["Athlete M", "Athlete N", "Athlete P", "Athlete Q", "Athlete R"] },
-  { title: "Brazilian Jiu-Jitsu", list: ["Athlete I", "Athlete J", "Athlete S", "Athlete T", "Athlete U"] },
-  { title: "Muay Thai", list: ["Athlete D", "Athlete H", "Athlete V", "Athlete W", "Athlete X"] },
+  { title: "Men's MMA", list: ["Tyrese Ward", "Jamahal Hill", "Darius Drake", "Mateo Vargas", "Noah Blake"] },
+  { title: "Women's MMA", list: ["Amina Patel", "Sarah Chen", "Elena Rostova", "Kavita Rao", "Chloe Dupont"] },
+  { title: "Brazilian Jiu-Jitsu", list: ["Leo Silva", "Damian Novak", "John Mortem", "Viktor Dragunov", "Max Donovan"] },
+  { title: "Muay Thai", list: ["Kevin Holland", "Marcus Cole", "Darius Drake", "Noah Blake", "Tyrese Ward"] },
 ];
 
 export const rankingsHistory = [
-  { edition: "BFC 2026", date: "27 June 2026", champions: [["Men's MMA · Lightweight", "Athlete A"], ["Men's MMA · Welterweight", "Athlete C"], ["BJJ · Absolute", "Athlete I"]] },
-  { edition: "BFC 2025", date: "Inaugural edition", champions: [["Men's MMA · Lightweight", "Athlete B"], ["Muay Thai · Welterweight", "Athlete D"], ["BJJ · Absolute", "Athlete J"]] },
+  { edition: "BFC 2026", date: "27 June 2026", champions: [["Men's MMA · Lightweight", "Tyrese Ward"], ["Men's MMA · Welterweight", "Jamahal Hill"], ["BJJ · Absolute", "Leo Silva"]] },
+  { edition: "BFC 2025", date: "Inaugural edition", champions: [["Men's MMA · Lightweight", "Darius Drake"], ["Muay Thai · Welterweight", "Kevin Holland"], ["BJJ · Absolute", "Damian Novak"]] },
 ];
 
 export const partners = [

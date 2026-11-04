@@ -2,13 +2,33 @@ import type { Metadata } from "next";
 import { AthletesClient } from "./athletes-client";
 
 export const metadata: Metadata = {
-  title: "Athletes | Battle For Champions (BFC)",
+  title: "MMA & BJJ Fighter Roster Mauritius | BFC Athletes",
   description:
-    "Explore Battle For Champions athletes — Active fighter roster, Hall of Fame inductees, official record book, and exclusive fighter stories.",
+    "Browse official Battle For Champions (BFC) athlete profiles, fight records, weight divisions, and title contenders across Mauritius & the Indian Ocean.",
+  alternates: {
+    canonical: "https://bfcsports.mu/athletes",
+  },
   openGraph: {
-    title: "Athletes | Battle For Champions",
+    title: "MMA & BJJ Fighter Roster Mauritius | BFC Athletes",
     description:
-      "Explore Battle For Champions athletes — Active fighter roster, Hall of Fame inductees, official record book, and exclusive fighter stories.",
+      "Browse official Battle For Champions (BFC) athlete profiles, fight records, weight divisions, and title contenders across Mauritius & the Indian Ocean.",
+    url: "https://bfcsports.mu/athletes",
+    type: "website",
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "BFC Fighters Roster Mauritius",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MMA & BJJ Fighter Roster Mauritius | BFC Athletes",
+    description:
+      "Explore official Battle For Champions fighter profiles, records, and statistics across Mauritius.",
+    images: ["/assets/og-image.jpg"],
   },
 };
 

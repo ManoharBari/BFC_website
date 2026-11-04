@@ -31,7 +31,7 @@ export function AthletesClient() {
         <div className="absolute inset-0 z-0">
           <img
             src="/assets/bfc-cage-arena.jpg"
-            alt="BFC Arena Octagon"
+            alt="BFC Championship Octagon Arena in Phoenix, Mauritius"
             className="h-full w-full object-cover object-center opacity-35 filter brightness-75 contrast-125"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/80" />
@@ -42,7 +42,7 @@ export function AthletesClient() {
         <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
           <ScrollReveal>
             <h1 className="font-display text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
-              Athletes
+              Athletes <span className="sr-only">— BFC Fighter Roster Mauritius</span>
             </h1>
           </ScrollReveal>
 

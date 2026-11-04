@@ -49,7 +49,7 @@ export function ContactClient() {
         <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
           <ScrollReveal>
             <h1 className="font-display text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
-              Contact
+              Contact <span className="sr-only">— Battle For Champions Mauritius</span>
             </h1>
           </ScrollReveal>
 

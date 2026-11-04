@@ -22,16 +22,33 @@ import { PartnersMarqueeSection } from "@/components/bfc/partners-marquee-sectio
 import { athletes, bouts, event, images, news, results } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
-  title: "Battle For Champions | Where Champions Rise",
+  title: "Battle For Champions | Mauritius MMA & Combat Sports",
   description:
-    "Battle For Champions (BFC) — Mauritius' premier combat sports event. BFC 2026, 27 June at Phoenix Gymnasium.",
+    "Battle For Champions (BFC) is Mauritius' premier combat championship. Discover official fight cards, athlete rosters, tickets & results at Phoenix Gymnasium.",
+  alternates: {
+    canonical: "https://bfcsports.mu",
+  },
   openGraph: {
-    title: "Battle For Champions | Where Champions Rise",
-    description: "Mauritius' premier combat sports event. BFC 2026 at Phoenix Gymnasium.",
+    title: "Battle For Champions | Mauritius MMA & Combat Sports",
+    description:
+      "Battle For Champions (BFC) is Mauritius' premier combat championship. Discover official fight cards, athlete rosters, tickets & results at Phoenix Gymnasium.",
+    url: "https://bfcsports.mu",
     type: "website",
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Battle For Champions Mauritius Combat Sports Arena",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
+    title: "Battle For Champions | Mauritius MMA & Combat Sports",
+    description:
+      "Battle For Champions (BFC) — Mauritius' premier combat championship: MMA, Muay Thai, BJJ at Phoenix Gymnasium.",
+    images: ["/assets/og-image.jpg"],
   },
 };
 
@@ -237,7 +254,7 @@ export default function HomePage() {
         <SectionHeading
           light
           label="BFC results"
-          title="Last night's winners"
+          title="Latest Bout Results · BFC 2026"
           action={
             <Button
               asChild

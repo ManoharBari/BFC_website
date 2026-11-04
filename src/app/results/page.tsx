@@ -4,13 +4,33 @@ import { ScrollReveal } from "@/components/bfc/site";
 import { athletes, results, type Athlete } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
-  title: "Results & Rankings | Battle For Champions (BFC)",
+  title: "MMA Results & Titleholders Mauritius | BFC Results",
   description:
-    "Official Battle For Champions championship results, division titleholders, and ranked contenders.",
+    "Official Battle For Champions (BFC) championship fight results, knockout and submission finishes, current division champions, and official bout scores.",
+  alternates: {
+    canonical: "https://bfcsports.mu/results",
+  },
   openGraph: {
-    title: "Results & Rankings | Battle For Champions",
+    title: "MMA Results & Titleholders Mauritius | BFC Results",
     description:
-      "Official Battle For Champions championship results, division titleholders, and ranked contenders.",
+      "Official Battle For Champions (BFC) championship fight results, knockout and submission finishes, current division champions, and official bout scores.",
+    url: "https://bfcsports.mu/results",
+    type: "website",
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "BFC Fight Results and Champions Mauritius",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MMA Results & Titleholders Mauritius | BFC Results",
+    description:
+      "Official fight results, championship titleholders, and rankings from Battle For Champions Mauritius.",
+    images: ["/assets/og-image.jpg"],
   },
 };
 
@@ -93,7 +113,7 @@ export default function ResultsPage() {
         <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
           <ScrollReveal>
             <h1 className="font-display text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none">
-              Rankings
+              Results <span className="text-primary">&</span> Rankings
             </h1>
           </ScrollReveal>
 
@@ -102,8 +122,8 @@ export default function ResultsPage() {
             <Link href="/" className="hover:text-primary transition-colors">
               Home
             </Link>{" "}
-            / <span className="text-foreground/75">SportsPress</span> /{" "}
-            <span className="text-primary font-black">Rankings</span>
+            / <span className="text-foreground/75">Pages</span> /{" "}
+            <span className="text-primary font-black">Results</span>
           </div>
         </div>
 

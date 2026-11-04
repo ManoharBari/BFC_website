@@ -2,13 +2,33 @@ import type { Metadata } from "next";
 import { EventsClient } from "./events-client";
 
 export const metadata: Metadata = {
-  title: "Events | Battle For Champions (BFC)",
+  title: "MMA Events & Fight Nights Mauritius | BFC Tickets",
   description:
-    "Explore Battle For Champions events — Upcoming fight cards, past championship editions, official ticket tiers, and group & academy sales.",
+    "Upcoming and past Battle For Champions (BFC) events in Mauritius. Check fight night dates, Phoenix Gymnasium venue info, ticket tiers, and bout schedules.",
+  alternates: {
+    canonical: "https://bfcsports.mu/events",
+  },
   openGraph: {
-    title: "Events | Battle For Champions",
+    title: "MMA Events & Fight Nights Mauritius | BFC Tickets",
     description:
-      "Explore Battle For Champions events — Upcoming fight cards, past championship editions, official ticket tiers, and group & academy sales.",
+      "Upcoming and past Battle For Champions (BFC) events in Mauritius. Check fight night dates, Phoenix Gymnasium venue info, ticket tiers, and bout schedules.",
+    url: "https://bfcsports.mu/events",
+    type: "website",
+    images: [
+      {
+        url: "/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "BFC Combat Sports Events Mauritius",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MMA Events & Fight Nights Mauritius | BFC Tickets",
+    description:
+      "Explore official Battle For Champions (BFC) events, ticket pricing, and schedule at Phoenix Gymnasium, Mauritius.",
+    images: ["/assets/og-image.jpg"],
   },
 };
 
