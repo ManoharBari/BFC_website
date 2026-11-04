@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/bfc/site";
-import { athletes, news, type Athlete } from "@/lib/bfc-data";
+import { athletes, news } from "@/lib/bfc-data";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getBreadcrumbSchema, getPersonAthleteSchema } from "@/lib/schema";
 

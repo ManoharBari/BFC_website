@@ -92,10 +92,18 @@ assert(article["@type"] === "NewsArticle", "NewsArticle wrong type");
 assert(article.headline && article.datePublished && article.author && article.publisher, "NewsArticle missing mandatory Google fields");
 console.log("  ✓ NewsArticle schema valid");
 
-// 8. ContactPage
+// 8. VideoObject
+const video = getVideoObjectSchema({
+  title: "BFC Highlights",
+  description: "Official highlights",
+});
+assert(video["@type"] === "VideoObject", "VideoObject wrong type");
+console.log("  ✓ VideoObject schema valid");
+
+// 9. ContactPage
 const contact = getContactPageSchema();
 assert(contact["@type"] === "ContactPage" && contact.mainEntity, "ContactPage invalid structure");
 console.log("  ✓ ContactPage schema valid");
 
-console.log("✨ All 8 schemas PASSED validation against schema.org and Google Rich Results guidelines!");
+console.log("✨ All 9 schemas PASSED validation against schema.org and Google Rich Results guidelines!");
 
