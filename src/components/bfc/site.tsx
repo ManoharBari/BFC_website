@@ -197,10 +197,8 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "border-b border-white/15 bg-black/95 shadow-[0_10px_35px_rgba(0,0,0,0.85)] backdrop-blur-md"
-          : "border-b border-foreground/10 bg-surface-deep/80 backdrop-blur-md"
+      className={`sticky top-0 z-50 transition-all duration-300 backdrop-blur-md bg-black/70 border-b border-foreground/10 ${
+        isScrolled ? "shadow-[0_10px_30px_rgba(0,0,0,0.5)] border-white/15" : ""
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
