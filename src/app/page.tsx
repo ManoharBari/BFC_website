@@ -213,51 +213,69 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="media" className="overflow-hidden bg-card-light text-card-light-foreground">
-        <ScrollReveal>
-          <div className="grid min-h-[480px] sm:min-h-[560px] lg:min-h-[620px] lg:grid-cols-2">
-            <div className="relative min-h-[280px] sm:min-h-[380px] lg:min-h-[420px]">
-              <img
-                src={images.actionImage}
-                alt="MMA fight action inside the BFC cage"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-black/25" />
-              <Link
-                href="/media"
-                aria-label="Play BFC highlights"
-                className="absolute left-1/2 top-1/2 flex h-16 w-16 sm:h-20 sm:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-black/55 text-white backdrop-blur transition-all duration-300 hover:scale-115 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_30px_rgba(239,68,68,0.6)]"
-              >
-                <Play className="h-6 w-6 sm:h-7 sm:w-7" fill="currentColor" />
-              </Link>
-            </div>
-            <div className="flex flex-col justify-center bg-card-light px-5 py-10 sm:px-8 sm:py-16 md:px-16 text-card-light-foreground">
-              <div className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-0 w-0 border-b-[8px] border-b-primary border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent"
+      <section id="media" className="relative overflow-hidden bg-card-light py-10 sm:py-16 md:py-20 text-card-light-foreground">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="grid overflow-hidden border border-card-light-foreground/15 bg-white shadow-xl lg:grid-cols-12">
+              {/* Left Column: Fight Photo with Centered Play Button & Balanced Aspect Ratio */}
+              <div className="group relative aspect-[16/10] sm:aspect-[16/10] lg:aspect-auto lg:col-span-7 overflow-hidden bg-black lg:min-h-[460px] xl:min-h-[500px]">
+                <img
+                  src={images.actionImage}
+                  alt="MMA fight action inside the BFC cage"
+                  loading="lazy"
+                  width={1408}
+                  height={1008}
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">
-                  Watch the highlights
-                </p>
-              </div>
-              <h2 className="mt-3 sm:mt-4 text-3xl sm:text-5xl md:text-7xl leading-[.9] break-words text-card-light-foreground">
-                Relive the moments.
-                <br />
-                Witness the battles.
-              </h2>
-              <p className="mt-5 sm:mt-7 max-w-lg text-sm sm:text-base text-card-light-foreground/75 leading-relaxed">
-                Official highlights, fight-night moments, athlete performances and behind the scenes.
-              </p>
-              <Button asChild className="mt-7 sm:mt-9 self-start" variant="fight" size="fight">
-                <Link href="/media">
-                  <Play className="h-4 w-4" fill="currentColor" /> Watch highlights
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-black/30 pointer-events-none" />
+
+                {/* Pulsing/Glowing Red Play Button */}
+                <Link
+                  href="/media"
+                  aria-label="Play BFC highlights"
+                  className="absolute left-1/2 top-1/2 flex h-16 w-16 sm:h-20 sm:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/90 bg-primary/95 text-white shadow-[0_0_35px_rgba(239,68,68,0.7)] backdrop-blur-sm transition-all duration-300 hover:scale-115 hover:bg-primary hover:border-white cursor-pointer z-10"
+                >
+                  <Play className="h-6 w-6 sm:h-7 sm:w-7 translate-x-0.5 fill-current" />
                 </Link>
-              </Button>
+
+                {/* Bottom Overlay Badge */}
+                <div className="absolute bottom-3.5 left-3.5 sm:bottom-4 sm:left-4 z-10 pointer-events-none">
+                  <span className="rounded-xs bg-black/80 border border-white/20 px-2.5 py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-white backdrop-blur-xs">
+                    Official Fight Highlights
+                  </span>
+                </div>
+              </div>
+
+              {/* Right Column: Editorial Copy & Watch Highlights Action */}
+              <div className="flex flex-col justify-center p-6 sm:p-10 md:p-12 lg:col-span-5 lg:p-12 xl:p-14 text-card-light-foreground">
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-0 w-0 border-b-[8px] border-b-primary border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent"
+                  />
+                  <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">
+                    Watch the highlights
+                  </p>
+                </div>
+                <h2 className="mt-3 sm:mt-4 font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase leading-[.92] tracking-tight break-words text-card-light-foreground">
+                  Relive the moments.
+                  <br />
+                  Witness the battles.
+                </h2>
+                <p className="mt-4 sm:mt-5 max-w-lg text-sm sm:text-base text-card-light-foreground/75 leading-relaxed font-sans">
+                  Official highlights, fight-night moments, athlete performances and behind the scenes.
+                </p>
+                <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
+                  <Button asChild variant="fight" size="fight">
+                    <Link href="/media">
+                      <Play className="h-4 w-4" fill="currentColor" /> Watch highlights
+                    </Link>
+                  </Button>
+                </div>
+              </div>
             </div>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
+        </div>
       </section>
 
       <Section className="bg-card-light text-card-light-foreground">
