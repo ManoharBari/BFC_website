@@ -147,7 +147,7 @@ export function FAQSection() {
 
               {/* Accordion container */}
               <div className="mt-8 space-y-3.5">
-                <Accordion type="single" collapsible defaultValue="item-1" className="w-full space-y-3">
+                <Accordion type="single" collapsible className="w-full space-y-3">
                   {faqList.map((item) => (
                     <AccordionItem
                       key={item.id}

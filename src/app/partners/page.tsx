@@ -40,7 +40,7 @@ export default async function PartnersPage() {
   const sanityPartners = await client.fetch(PARTNERS_QUERY).catch(() => []);
   const initialPartners =
     Array.isArray(sanityPartners) && sanityPartners.length > 0
-      ? sanityPartners.map((p) => ({
+      ? sanityPartners.map((p: any) => ({
           name: p.name || "Partner",
           category: p.tier || "Official Sponsor",
         }))

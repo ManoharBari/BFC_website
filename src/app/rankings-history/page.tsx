@@ -41,7 +41,7 @@ export default async function RankingsHistoryPage() {
   const sanityRankings = await client.fetch(RANKINGS_QUERY).catch(() => []);
   const initialTables =
     Array.isArray(sanityRankings) && sanityRankings.length > 0
-      ? sanityRankings.map((r, i) => adaptDivisionTable(r, i)).filter(Boolean)
+      ? sanityRankings.map((r) => adaptDivisionTable(r)).filter(Boolean)
       : undefined;
 
   const breadcrumbs = getBreadcrumbSchema([

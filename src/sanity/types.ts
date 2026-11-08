@@ -322,7 +322,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../bfc-website/src/sanity/queries.ts
 // Variable: POSTS_QUERY
-// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {    _id,    title,    slug,    category,    publishedAt,    excerpt,    mainImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    }  }
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {    _id,    title,    slug,    category,    publishedAt,    excerpt,    readTime,    featured,    tags,    mainImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    }  }
 export type POSTS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
@@ -338,6 +338,9 @@ export type POSTS_QUERY_RESULT = Array<{
     | null;
   publishedAt: string | null;
   excerpt: string | null;
+  readTime: null;
+  featured: null;
+  tags: null;
   mainImage: {
     asset: {
       _id: string;
@@ -356,7 +359,7 @@ export type POSTS_QUERY_RESULT = Array<{
 
 // Source: ../bfc-website/src/sanity/queries.ts
 // Variable: POST_QUERY
-// Query: *[_type == "post" && slug.current == $slug][0] {    _id,    title,    slug,    category,    publishedAt,    excerpt,    mainImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    body  }
+// Query: *[_type == "post" && slug.current == $slug][0] {    _id,    title,    slug,    category,    publishedAt,    excerpt,    readTime,    featured,    tags,    author,    mainImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    body  }
 export type POST_QUERY_RESULT = {
   _id: string;
   title: string | null;
@@ -372,6 +375,10 @@ export type POST_QUERY_RESULT = {
     | null;
   publishedAt: string | null;
   excerpt: string | null;
+  readTime: null;
+  featured: null;
+  tags: null;
+  author: null;
   mainImage: {
     asset: {
       _id: string;
@@ -420,7 +427,7 @@ export type POST_QUERY_RESULT = {
 
 // Source: ../bfc-website/src/sanity/queries.ts
 // Variable: ATHLETES_QUERY
-// Query: *[_type == "athlete" && defined(slug.current)] | order(name asc) {    _id,    name,    slug,    nickname,    team,    discipline,    weightClass,    record,    image {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    bio,    highlights,    appearances  }
+// Query: *[_type == "athlete" && defined(slug.current)] | order(name asc) {    _id,    name,    slug,    nickname,    team,    discipline,    weightClass,    status,    division,    record,    taleOfTheTape,    image {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    actionImage {      asset->{        _id,        url      },      alt    },    bio,    highlights,    appearances,    socials  }
 export type ATHLETES_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
@@ -446,11 +453,14 @@ export type ATHLETES_QUERY_RESULT = Array<{
     | "Strawweight"
     | "Welterweight"
     | null;
+  status: null;
+  division: null;
   record: {
     wins?: number;
     losses?: number;
     draws?: number;
   } | null;
+  taleOfTheTape: null;
   image: {
     asset: {
       _id: string;
@@ -465,14 +475,16 @@ export type ATHLETES_QUERY_RESULT = Array<{
     } | null;
     alt: string | null;
   } | null;
+  actionImage: null;
   bio: string | null;
   highlights: Array<string> | null;
   appearances: Array<string> | null;
+  socials: null;
 }>;
 
 // Source: ../bfc-website/src/sanity/queries.ts
 // Variable: ATHLETE_QUERY
-// Query: *[_type == "athlete" && slug.current == $slug][0] {    _id,    name,    slug,    nickname,    team,    discipline,    weightClass,    record,    image {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    bio,    highlights,    appearances  }
+// Query: *[_type == "athlete" && slug.current == $slug][0] {    _id,    name,    slug,    nickname,    team,    discipline,    weightClass,    status,    division,    record,    taleOfTheTape,    image {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    actionImage {      asset->{        _id,        url      },      alt    },    bio,    highlights,    appearances,    socials  }
 export type ATHLETE_QUERY_RESULT = {
   _id: string;
   name: string | null;
@@ -498,11 +510,14 @@ export type ATHLETE_QUERY_RESULT = {
     | "Strawweight"
     | "Welterweight"
     | null;
+  status: null;
+  division: null;
   record: {
     wins?: number;
     losses?: number;
     draws?: number;
   } | null;
+  taleOfTheTape: null;
   image: {
     asset: {
       _id: string;
@@ -517,14 +532,16 @@ export type ATHLETE_QUERY_RESULT = {
     } | null;
     alt: string | null;
   } | null;
+  actionImage: null;
   bio: string | null;
   highlights: Array<string> | null;
   appearances: Array<string> | null;
+  socials: null;
 } | null;
 
 // Source: ../bfc-website/src/sanity/queries.ts
 // Variable: EVENT_QUERY
-// Query: *[_type == "event"][0] {    _id,    name,    slug,    title,    date,    dateChip,    venue,    doors,    status,    heroImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    }  }
+// Query: *[_type == "event"][0] {    _id,    name,    slug,    title,    date,    dateChip,    venue,    doors,    status,    ticketUrl,    ticketInfo,    description,    heroImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    featuredFighters[]-> {      _id,      name,      slug,      nickname,      image {        asset->{ _id, url }      }    }  }
 export type EVENT_QUERY_RESULT = {
   _id: string;
   name: string | null;
@@ -535,6 +552,9 @@ export type EVENT_QUERY_RESULT = {
   venue: string | null;
   doors: string | null;
   status: "completed" | "live" | "upcoming" | null;
+  ticketUrl: null;
+  ticketInfo: null;
+  description: null;
   heroImage: {
     asset: {
       _id: string;
@@ -549,11 +569,37 @@ export type EVENT_QUERY_RESULT = {
     } | null;
     alt: string | null;
   } | null;
+  featuredFighters: null;
 } | null;
 
 // Source: ../bfc-website/src/sanity/queries.ts
+// Variable: EVENTS_QUERY
+// Query: *[_type == "event"] | order(date desc) {    _id,    name,    slug,    title,    date,    dateChip,    venue,    doors,    status,    ticketUrl,    ticketInfo,    description,    heroImage {      asset->{        _id,        url      },      alt    }  }
+export type EVENTS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  slug: Slug | null;
+  title: string | null;
+  date: string | null;
+  dateChip: string | null;
+  venue: string | null;
+  doors: string | null;
+  status: "completed" | "live" | "upcoming" | null;
+  ticketUrl: null;
+  ticketInfo: null;
+  description: null;
+  heroImage: {
+    asset: {
+      _id: string;
+      url: string | null;
+    } | null;
+    alt: string | null;
+  } | null;
+}>;
+
+// Source: ../bfc-website/src/sanity/queries.ts
 // Variable: BOUTS_QUERY
-// Query: *[_type == "bout"] | order(order asc) {    _id,    segment,    weightClass,    division,    discipline,    result,    order,    fighterA-> {      _id,      name,      nickname,      team,      discipline,      image {        asset->{ _id, url }      }    },    fighterB-> {      _id,      name,      nickname,      team,      discipline,      image {        asset->{ _id, url }      }    }  }
+// Query: *[_type == "bout"] | order(order asc) {    _id,    segment,    order,    weightClass,    division,    discipline,    titleFight,    championshipTitle,    rounds,    status,    resultOutcome,    winner-> {      _id,      name,      slug    },    fighterA-> {      _id,      name,      slug,      nickname,      team,      discipline,      record,      taleOfTheTape,      image {        asset->{ _id, url }      }    },    fighterB-> {      _id,      name,      slug,      nickname,      team,      discipline,      record,      taleOfTheTape,      image {        asset->{ _id, url }      }    }  }
 export type BOUTS_QUERY_RESULT = Array<{
   _id: string;
   segment:
@@ -563,14 +609,20 @@ export type BOUTS_QUERY_RESULT = Array<{
     | "Main Event"
     | "Preliminary Bouts"
     | null;
+  order: number | null;
   weightClass: string | null;
   division: string | null;
   discipline: string | null;
-  result: string | null;
-  order: number | null;
+  titleFight: null;
+  championshipTitle: null;
+  rounds: null;
+  status: null;
+  resultOutcome: null;
+  winner: null;
   fighterA: {
     _id: string;
     name: string | null;
+    slug: Slug | null;
     nickname: string | null;
     team: string | null;
     discipline:
@@ -580,6 +632,12 @@ export type BOUTS_QUERY_RESULT = Array<{
       | "MMA"
       | "Muay Thai"
       | null;
+    record: {
+      wins?: number;
+      losses?: number;
+      draws?: number;
+    } | null;
+    taleOfTheTape: null;
     image: {
       asset: {
         _id: string;
@@ -590,6 +648,7 @@ export type BOUTS_QUERY_RESULT = Array<{
   fighterB: {
     _id: string;
     name: string | null;
+    slug: Slug | null;
     nickname: string | null;
     team: string | null;
     discipline:
@@ -599,6 +658,12 @@ export type BOUTS_QUERY_RESULT = Array<{
       | "MMA"
       | "Muay Thai"
       | null;
+    record: {
+      wins?: number;
+      losses?: number;
+      draws?: number;
+    } | null;
+    taleOfTheTape: null;
     image: {
       asset: {
         _id: string;
@@ -608,15 +673,40 @@ export type BOUTS_QUERY_RESULT = Array<{
   } | null;
 }>;
 
+// Source: ../bfc-website/src/sanity/queries.ts
+// Variable: RESULTS_QUERY
+// Query: *[_type == "fightResult"] | order(_createdAt desc) {    _id,    segment,    division,    method,    round,    time,    scorecards,    recap,    highlightVideoUrl,    event-> {      _id,      name,      date    },    winner-> {      _id,      name,      slug,      nickname,      image {        asset->{ _id, url }      }    },    loser-> {      _id,      name,      slug,      nickname,      image {        asset->{ _id, url }      }    }  }
+export type RESULTS_QUERY_RESULT = Array<never>;
+
+// Source: ../bfc-website/src/sanity/queries.ts
+// Variable: RANKINGS_QUERY
+// Query: *[_type == "rankingTable"] | order(order asc) {    _id,    division,    weightClass,    order,    lastUpdated,    champion-> {      _id,      name,      slug,      nickname,      image {        asset->{ _id, url }      }    },    fighters[] {      pos,      played,      win,      loss,      draw,      pts,      winTko,      winSub,      winDec,      movement,      athlete-> {        _id,        name,        slug,        nickname,        team      }    }  }
+export type RANKINGS_QUERY_RESULT = Array<never>;
+
+// Source: ../bfc-website/src/sanity/queries.ts
+// Variable: MEDIA_QUERY
+// Query: *[_type == "mediaItem"] | order(date desc) {    _id,    title,    slug,    type,    category,    date,    videoUrl,    videoDuration,    photoCount,    description,    featured,    thumbnail {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    gallery[] {      asset->{ _id, url },      alt,      caption    }  }
+export type MEDIA_QUERY_RESULT = Array<never>;
+
+// Source: ../bfc-website/src/sanity/queries.ts
+// Variable: PARTNERS_QUERY
+// Query: *[_type == "partner"] | order(tier asc, name asc) {    _id,    name,    tier,    website,    description,    logo {      asset->{ _id, url },      alt    }  }
+export type PARTNERS_QUERY_RESULT = Array<never>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {\n    _id,\n    title,\n    slug,\n    category,\n    publishedAt,\n    excerpt,\n    mainImage {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    }\n  }\n': POSTS_QUERY_RESULT;
-    '\n  *[_type == "post" && slug.current == $slug][0] {\n    _id,\n    title,\n    slug,\n    category,\n    publishedAt,\n    excerpt,\n    mainImage {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    },\n    body\n  }\n': POST_QUERY_RESULT;
-    '\n  *[_type == "athlete" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    slug,\n    nickname,\n    team,\n    discipline,\n    weightClass,\n    record,\n    image {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    },\n    bio,\n    highlights,\n    appearances\n  }\n': ATHLETES_QUERY_RESULT;
-    '\n  *[_type == "athlete" && slug.current == $slug][0] {\n    _id,\n    name,\n    slug,\n    nickname,\n    team,\n    discipline,\n    weightClass,\n    record,\n    image {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    },\n    bio,\n    highlights,\n    appearances\n  }\n': ATHLETE_QUERY_RESULT;
-    '\n  *[_type == "event"][0] {\n    _id,\n    name,\n    slug,\n    title,\n    date,\n    dateChip,\n    venue,\n    doors,\n    status,\n    heroImage {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    }\n  }\n': EVENT_QUERY_RESULT;
-    '\n  *[_type == "bout"] | order(order asc) {\n    _id,\n    segment,\n    weightClass,\n    division,\n    discipline,\n    result,\n    order,\n    fighterA-> {\n      _id,\n      name,\n      nickname,\n      team,\n      discipline,\n      image {\n        asset->{ _id, url }\n      }\n    },\n    fighterB-> {\n      _id,\n      name,\n      nickname,\n      team,\n      discipline,\n      image {\n        asset->{ _id, url }\n      }\n    }\n  }\n': BOUTS_QUERY_RESULT;
+    '\n  *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {\n    _id,\n    title,\n    slug,\n    category,\n    publishedAt,\n    excerpt,\n    readTime,\n    featured,\n    tags,\n    mainImage {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    }\n  }\n': POSTS_QUERY_RESULT;
+    '\n  *[_type == "post" && slug.current == $slug][0] {\n    _id,\n    title,\n    slug,\n    category,\n    publishedAt,\n    excerpt,\n    readTime,\n    featured,\n    tags,\n    author,\n    mainImage {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    },\n    body\n  }\n': POST_QUERY_RESULT;
+    '\n  *[_type == "athlete" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    slug,\n    nickname,\n    team,\n    discipline,\n    weightClass,\n    status,\n    division,\n    record,\n    taleOfTheTape,\n    image {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    },\n    actionImage {\n      asset->{\n        _id,\n        url\n      },\n      alt\n    },\n    bio,\n    highlights,\n    appearances,\n    socials\n  }\n': ATHLETES_QUERY_RESULT;
+    '\n  *[_type == "athlete" && slug.current == $slug][0] {\n    _id,\n    name,\n    slug,\n    nickname,\n    team,\n    discipline,\n    weightClass,\n    status,\n    division,\n    record,\n    taleOfTheTape,\n    image {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    },\n    actionImage {\n      asset->{\n        _id,\n        url\n      },\n      alt\n    },\n    bio,\n    highlights,\n    appearances,\n    socials\n  }\n': ATHLETE_QUERY_RESULT;
+    '\n  *[_type == "event"][0] {\n    _id,\n    name,\n    slug,\n    title,\n    date,\n    dateChip,\n    venue,\n    doors,\n    status,\n    ticketUrl,\n    ticketInfo,\n    description,\n    heroImage {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    },\n    featuredFighters[]-> {\n      _id,\n      name,\n      slug,\n      nickname,\n      image {\n        asset->{ _id, url }\n      }\n    }\n  }\n': EVENT_QUERY_RESULT;
+    '\n  *[_type == "event"] | order(date desc) {\n    _id,\n    name,\n    slug,\n    title,\n    date,\n    dateChip,\n    venue,\n    doors,\n    status,\n    ticketUrl,\n    ticketInfo,\n    description,\n    heroImage {\n      asset->{\n        _id,\n        url\n      },\n      alt\n    }\n  }\n': EVENTS_QUERY_RESULT;
+    '\n  *[_type == "bout"] | order(order asc) {\n    _id,\n    segment,\n    order,\n    weightClass,\n    division,\n    discipline,\n    titleFight,\n    championshipTitle,\n    rounds,\n    status,\n    resultOutcome,\n    winner-> {\n      _id,\n      name,\n      slug\n    },\n    fighterA-> {\n      _id,\n      name,\n      slug,\n      nickname,\n      team,\n      discipline,\n      record,\n      taleOfTheTape,\n      image {\n        asset->{ _id, url }\n      }\n    },\n    fighterB-> {\n      _id,\n      name,\n      slug,\n      nickname,\n      team,\n      discipline,\n      record,\n      taleOfTheTape,\n      image {\n        asset->{ _id, url }\n      }\n    }\n  }\n': BOUTS_QUERY_RESULT;
+    '\n  *[_type == "fightResult"] | order(_createdAt desc) {\n    _id,\n    segment,\n    division,\n    method,\n    round,\n    time,\n    scorecards,\n    recap,\n    highlightVideoUrl,\n    event-> {\n      _id,\n      name,\n      date\n    },\n    winner-> {\n      _id,\n      name,\n      slug,\n      nickname,\n      image {\n        asset->{ _id, url }\n      }\n    },\n    loser-> {\n      _id,\n      name,\n      slug,\n      nickname,\n      image {\n        asset->{ _id, url }\n      }\n    }\n  }\n': RESULTS_QUERY_RESULT;
+    '\n  *[_type == "rankingTable"] | order(order asc) {\n    _id,\n    division,\n    weightClass,\n    order,\n    lastUpdated,\n    champion-> {\n      _id,\n      name,\n      slug,\n      nickname,\n      image {\n        asset->{ _id, url }\n      }\n    },\n    fighters[] {\n      pos,\n      played,\n      win,\n      loss,\n      draw,\n      pts,\n      winTko,\n      winSub,\n      winDec,\n      movement,\n      athlete-> {\n        _id,\n        name,\n        slug,\n        nickname,\n        team\n      }\n    }\n  }\n': RANKINGS_QUERY_RESULT;
+    '\n  *[_type == "mediaItem"] | order(date desc) {\n    _id,\n    title,\n    slug,\n    type,\n    category,\n    date,\n    videoUrl,\n    videoDuration,\n    photoCount,\n    description,\n    featured,\n    thumbnail {\n      asset->{\n        _id,\n        url,\n        metadata {\n          lqip,\n          dimensions { width, height }\n        }\n      },\n      alt\n    },\n    gallery[] {\n      asset->{ _id, url },\n      alt,\n      caption\n    }\n  }\n': MEDIA_QUERY_RESULT;
+    '\n  *[_type == "partner"] | order(tier asc, name asc) {\n    _id,\n    name,\n    tier,\n    website,\n    description,\n    logo {\n      asset->{ _id, url },\n      alt\n    }\n  }\n': PARTNERS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
