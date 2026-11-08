@@ -183,9 +183,26 @@ export function Brand({ showText = true, className = "" }: { showText?: boolean;
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 15);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-foreground/10 bg-surface-deep/50 backdrop-blur-md transition-all duration-300">
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "border-b border-white/15 bg-black/95 shadow-[0_10px_35px_rgba(0,0,0,0.85)] backdrop-blur-md"
+          : "border-b border-foreground/10 bg-surface-deep/80 backdrop-blur-md"
+      }`}
+    >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Brand />
         <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
