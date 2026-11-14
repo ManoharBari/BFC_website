@@ -275,7 +275,7 @@ export function SiteHeader() {
         </nav>
         <div className="hidden lg:block">
           <Button asChild variant="fight" size="fight" className="group">
-            <Link href="/events/bfc-2026">
+            <Link href="/pricing">
               <span>Join BFC</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
@@ -283,7 +283,7 @@ export function SiteHeader() {
         </div>
         <div className="flex items-center gap-2 lg:hidden">
           <Button asChild variant="fight" size="sm" className="h-9 px-3 text-[10px] sm:h-10 sm:px-4 sm:text-xs">
-            <Link href="/events/bfc-2026">BFC 2026</Link>
+            <Link href="/pricing">Join BFC</Link>
           </Button>
           <Sheet>
             <SheetTrigger asChild>
@@ -823,30 +823,33 @@ export function SiteFooter() {
               Battle For Champions brings Mauritius&rsquo; fighters, martial artists, teams and fans together for a true celebration of combat sports.
             </p>
           </div>
-          <nav aria-label="Explore">
-            <p className="font-display text-base font-black uppercase tracking-wide">Explore</p>
-            <ul className="mt-6 space-y-3">
-              {mainNav.map((i) => (
-                <li key={i.to}>
-                  <Link href={i.to} className={cls}>
-                    {i.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-label="More">
-            <p className="font-display text-base font-black uppercase tracking-wide">More</p>
-            <ul className="mt-6 space-y-3">
-              {moreNav.map((i) => (
-                <li key={i.to}>
-                  <Link href={i.to} className={cls}>
-                    {i.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {/* Explore & More sit side-by-side on mobile to save vertical space */}
+          <div className="grid grid-cols-2 gap-8 md:contents">
+            <nav aria-label="Explore">
+              <p className="font-display text-base font-black uppercase tracking-wide">Explore</p>
+              <ul className="mt-6 space-y-3">
+                {mainNav.map((i) => (
+                  <li key={i.to}>
+                    <Link href={i.to} className={cls}>
+                      {i.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="More">
+              <p className="font-display text-base font-black uppercase tracking-wide">More</p>
+              <ul className="mt-6 space-y-3">
+                {moreNav.map((i) => (
+                  <li key={i.to}>
+                    <Link href={i.to} className={cls}>
+                      {i.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
           <Newsletter />
         </div>
       </div>

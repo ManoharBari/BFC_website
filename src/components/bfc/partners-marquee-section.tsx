@@ -1,184 +1,153 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 // Support for native <marquee> tag in React 19 JSX
 const MarqueeTag = "marquee" as unknown as React.ElementType;
 
-// High-fidelity combat sports partner insignia badges tailored for BFC
+// High-fidelity combat sports partner insignia badges matching the reference image
 function PartnerInsignia({
   name,
-  subtitle,
   kind,
   dark = false,
 }: {
   name: string;
-  subtitle?: string;
-  kind: "fists" | "knuckles" | "shield" | "gladiator" | "warrior" | "octagon" | "gear" | "crown";
+  kind: "knuckles" | "stamp" | "shield" | "fists" | "warrior" | "ghetto";
   dark?: boolean;
 }) {
-  const fgColor = dark ? "#ffffff" : "#121212";
-  const mutedColor = dark ? "rgba(255,255,255,0.75)" : "rgba(18,18,18,0.75)";
+  const fgColor = dark ? "#ffffff" : "#141414";
+  const strokeColor = dark ? "#ffffff" : "#141414";
 
   const renderGraphic = () => {
     switch (kind) {
-      case "fists":
+      case "knuckles":
         return (
-          <svg viewBox="0 0 100 100" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0" fill="none">
-            {/* Outer circular stamp with dashed ring */}
-            <circle cx="50" cy="50" r="46" stroke={fgColor} strokeWidth="2.5" />
-            <circle cx="50" cy="50" r="41" stroke={fgColor} strokeWidth="1" strokeDasharray="3 3" />
-            {/* Two facing boxing/MMA gloves */}
+          <svg viewBox="0 0 100 80" className="h-10 w-12 sm:h-12 sm:w-14 shrink-0" fill="none">
+            {/* Crown on top */}
+            <path d="M42 16l4-7 4 7 4-7 4 9H38z" fill={fgColor} />
+            {/* Laurel sprigs flanking left & right */}
             <path
-              d="M38 42c-4-4-9-3-12 0-3 3-3 8 0 12l9 8 5-4-2-16z M62 42c4-4 9-3 12 0 3 3 3 8 0 12l-9 8-5-4 2-16z"
-              fill={fgColor}
+              d="M16 26c-3 8-1 18 5 24 M84 26c3 8 1 18-5 24"
+              stroke={strokeColor}
+              strokeWidth="2.2"
+              strokeLinecap="round"
             />
-            {/* Impact spark in center */}
-            <path d="M50 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill={fgColor} />
-            {/* Small stars */}
-            <circle cx="50" cy="22" r="2.5" fill={fgColor} />
-            <circle cx="50" cy="78" r="2.5" fill={fgColor} />
+            {/* Brass knuckle 4-finger holes */}
+            <rect x="22" y="24" width="56" height="24" rx="7" stroke={strokeColor} strokeWidth="2.2" />
+            <circle cx="32" cy="36" r="5.5" stroke={strokeColor} strokeWidth="2" />
+            <circle cx="44" cy="36" r="5.5" stroke={strokeColor} strokeWidth="2" />
+            <circle cx="56" cy="36" r="5.5" stroke={strokeColor} strokeWidth="2" />
+            <circle cx="68" cy="36" r="5.5" stroke={strokeColor} strokeWidth="2" />
+            {/* Base block */}
+            <path d="M30 48h40v8c0 3-3 5-6 5H36c-3 0-6-2-6-5v-8z" stroke={strokeColor} strokeWidth="2" fill="none" />
           </svg>
         );
 
-      case "knuckles":
+      case "stamp":
         return (
-          <svg viewBox="0 0 110 90" className="h-10 w-12 sm:h-12 sm:w-14 shrink-0" fill="none">
-            {/* Crown on top */}
-            <path d="M43 22l6-9 6 9 6-9 4 12H35z" fill={fgColor} />
-            {/* Brass knuckle 4-finger holes */}
-            <rect x="20" y="32" width="70" height="28" rx="8" stroke={fgColor} strokeWidth="2.5" />
-            <circle cx="34" cy="46" r="7" stroke={fgColor} strokeWidth="2.5" />
-            <circle cx="48" cy="46" r="7" stroke={fgColor} strokeWidth="2.5" />
-            <circle cx="62" cy="46" r="7" stroke={fgColor} strokeWidth="2.5" />
-            <circle cx="76" cy="46" r="7" stroke={fgColor} strokeWidth="2.5" />
-            {/* Laurel sprigs flanking */}
+          <svg viewBox="0 0 90 80" className="h-10 w-11 sm:h-12 sm:w-13 shrink-0" fill="none">
+            {/* Outer radiant gear/sunburst teeth */}
+            <circle cx="45" cy="38" r="32" stroke={strokeColor} strokeWidth="2" strokeDasharray="3 3" />
+            <circle cx="45" cy="38" r="26" stroke={strokeColor} strokeWidth="2" />
+            <circle cx="45" cy="38" r="22" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
+            {/* Central punching fist */}
             <path
-              d="M14 36c-2 8 0 18 6 24 M96 36c2 8 0 18-6 24"
-              stroke={fgColor}
-              strokeWidth="2"
-              strokeLinecap="round"
+              d="M37 32h16v12c0 3-2 5-5 5h-6c-3 0-5-2-5-5V32z"
+              fill={fgColor}
             />
+            <rect x="35" y="28" width="20" height="5" rx="2" stroke={strokeColor} strokeWidth="1.5" fill="none" />
           </svg>
         );
 
       case "shield":
         return (
-          <svg viewBox="0 0 100 100" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0" fill="none">
-            {/* Shield contour */}
+          <svg viewBox="0 0 90 85" className="h-10 w-11 sm:h-12 sm:w-13 shrink-0" fill="none">
+            {/* Shield crest contour */}
             <path
-              d="M50 12 L78 22 V50 C78 70 50 86 50 86 C50 86 22 70 22 50 V22 Z"
-              stroke={fgColor}
-              strokeWidth="2.5"
+              d="M45 8 L68 18 V44 C68 62 45 74 45 74 C45 74 22 62 22 44 V18 Z"
+              stroke={strokeColor}
+              strokeWidth="2.4"
             />
-            {/* Crown & inner fist */}
-            <path d="M42 32l4-5 4 4 4-4 4 5H42z" fill={fgColor} />
             <path
-              d="M44 44h12v14c0 3-2 5-6 5s-6-2-6-5V44z"
-              stroke={fgColor}
-              strokeWidth="2"
+              d="M45 13 L63 21 V42 C63 56 45 66 45 66 C45 66 27 56 27 42 V21 Z"
+              stroke={strokeColor}
+              strokeWidth="1"
+              strokeDasharray="2 2"
             />
-            <line x1="48" y1="44" x2="48" y2="52" stroke={fgColor} strokeWidth="1.5" />
-            <line x1="52" y1="44" x2="52" y2="52" stroke={fgColor} strokeWidth="1.5" />
+            {/* Crown on shield header */}
+            <path d="M37 26l4-4 4 4 4-4 4 5H37z" fill={fgColor} />
+            {/* Central fighting fist */}
+            <path
+              d="M39 36h12v12c0 3-2 5-6 5s-6-2-6-5V36z"
+              fill={fgColor}
+            />
+          </svg>
+        );
+
+      case "fists":
+        return (
+          <svg viewBox="0 0 90 80" className="h-10 w-11 sm:h-12 sm:w-13 shrink-0" fill="none">
+            {/* Circular seal with stars */}
+            <circle cx="45" cy="38" r="30" stroke={strokeColor} strokeWidth="2.2" />
+            <circle cx="45" cy="38" r="25" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
+            {/* Two gloves facing off in center */}
+            <path
+              d="M36 32c-3-3-7-2-9 1-2 2-2 6 0 9l7 6 4-3-2-13z M54 32c3-3 7-2 9 1 2 2 2 6 0 9l-7 6-4-3 2-13z"
+              fill={fgColor}
+            />
+            {/* Impact starburst in center */}
+            <path d="M45 32l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill={fgColor} />
           </svg>
         );
 
       case "warrior":
         return (
-          <svg viewBox="0 0 110 100" className="h-10 w-12 sm:h-12 sm:w-14 shrink-0" fill="none">
-            {/* Lightning bolts */}
-            <path d="M22 36l8 12-6 2 10 14" stroke={fgColor} strokeWidth="2" strokeLinejoin="round" />
-            <path d="M88 36l-8 12 6 2-10 14" stroke={fgColor} strokeWidth="2" strokeLinejoin="round" />
-            {/* Clenched fist punching upward */}
+          <svg viewBox="0 0 95 80" className="h-10 w-12 sm:h-12 sm:w-14 shrink-0" fill="none">
+            {/* Industrial combat frame */}
+            <rect x="20" y="14" width="55" height="48" rx="4" stroke={strokeColor} strokeWidth="2.2" />
+            <line x1="20" y1="24" x2="75" y2="24" stroke={strokeColor} strokeWidth="1.5" />
+            <line x1="20" y1="52" x2="75" y2="52" stroke={strokeColor} strokeWidth="1.5" />
+            {/* Clenched fist punching through */}
             <path
-              d="M45 28h20v24c0 5-4 9-10 9s-10-4-10-9V28z"
+              d="M40 28h15v16c0 3-2 5-5 5h-5c-3 0-5-2-5-5V28z"
               fill={fgColor}
             />
-            <rect x="42" y="24" width="26" height="8" rx="3" stroke={fgColor} strokeWidth="2" fill="none" />
-            {/* Curved lower ribbon */}
-            <path d="M28 74 Q55 86 82 74" stroke={fgColor} strokeWidth="2.5" fill="none" />
+            <circle cx="28" cy="19" r="2" fill={fgColor} />
+            <circle cx="67" cy="19" r="2" fill={fgColor} />
           </svg>
         );
 
-      case "octagon":
-        return (
-          <svg viewBox="0 0 100 100" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0" fill="none">
-            {/* MMA Octagon frame */}
-            <polygon
-              points="30,14 70,14 86,30 86,70 70,86 30,86 14,70 14,30"
-              stroke={fgColor}
-              strokeWidth="2.5"
-            />
-            <polygon
-              points="33,20 67,20 80,33 80,67 67,80 33,80 20,67 20,33"
-              stroke={fgColor}
-              strokeWidth="1"
-              strokeDasharray="2 2"
-            />
-            {/* Crossed swords */}
-            <line x1="34" y1="34" x2="66" y2="66" stroke={fgColor} strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="66" y1="34" x2="34" y2="66" stroke={fgColor} strokeWidth="2.5" strokeLinecap="round" />
-            <circle cx="50" cy="50" r="5" fill={fgColor} />
-          </svg>
-        );
-
-      case "gear":
-        return (
-          <svg viewBox="0 0 100 100" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0" fill="none">
-            {/* Sunburst radiant rays */}
-            <circle cx="50" cy="50" r="42" stroke={fgColor} strokeWidth="2" />
-            <path
-              d="M50 14v6 M50 80v6 M14 50h6 M80 50h6 M25 25l4 4 M71 71l4 4 M25 75l4-4 M71 29l4-4"
-              stroke={fgColor}
-              strokeWidth="2"
-            />
-            {/* Central stamped clenched fist */}
-            <circle cx="50" cy="50" r="24" stroke={fgColor} strokeWidth="2" />
-            <path d="M42 42h16v16H42z" fill={fgColor} />
-          </svg>
-        );
-
-      case "crown":
+      case "ghetto":
       default:
         return (
-          <svg viewBox="0 0 100 100" className="h-10 w-10 sm:h-12 sm:w-12 shrink-0" fill="none">
-            <polygon
-              points="20,70 20,40 35,55 50,30 65,55 80,40 80,70"
-              stroke={fgColor}
-              strokeWidth="2.5"
-              fill="none"
+          <svg viewBox="0 0 95 80" className="h-10 w-12 sm:h-12 sm:w-14 shrink-0" fill="none">
+            {/* Arch crown / ribbon */}
+            <path d="M22 28c8-6 16-8 25.5-8s17.5 2 25.5 8" stroke={strokeColor} strokeWidth="2" strokeLinecap="round" />
+            {/* Clenched fist with wrap */}
+            <path
+              d="M39 30h17v15c0 3-2 5-6 5s-6-2-6-5V30z"
+              stroke={strokeColor}
+              strokeWidth="2"
+              fill={fgColor}
             />
-            <line x1="20" y1="72" x2="80" y2="72" stroke={fgColor} strokeWidth="3" />
-            <circle cx="20" cy="36" r="3" fill={fgColor} />
-            <circle cx="50" cy="26" r="3" fill={fgColor} />
-            <circle cx="80" cy="36" r="3" fill={fgColor} />
+            {/* Lower ribbon curve */}
+            <path d="M24 58 Q47.5 68 71 58" stroke={strokeColor} strokeWidth="2.2" strokeLinecap="round" fill="none" />
           </svg>
         );
     }
   };
 
   return (
-    <div className="mx-4 sm:mx-6 md:mx-8 lg:mx-10 inline-flex flex-col items-center justify-center text-center select-none shrink-0 group/badge">
+    <div className="mx-5 sm:mx-7 md:mx-9 inline-flex flex-col items-center justify-center text-center select-none shrink-0 group/badge">
       <div className="transition-transform duration-300 group-hover/badge:scale-110">
         {renderGraphic()}
       </div>
       <span
-        className="mt-1 font-display text-xs sm:text-sm font-black uppercase tracking-wider whitespace-nowrap"
+        className="mt-1 font-display text-[10px] sm:text-[11px] font-black uppercase tracking-wider whitespace-nowrap"
         style={{ color: fgColor }}
       >
         {name}
       </span>
-      {subtitle && (
-        <span
-          className="text-[9px] font-bold uppercase tracking-widest -mt-0.5 whitespace-nowrap"
-          style={{ color: mutedColor }}
-        >
-          {subtitle}
-        </span>
-      )}
     </div>
   );
 }
@@ -186,32 +155,26 @@ function PartnerInsignia({
 // BFC Partners list styled to match the vintage fight badges in reference image
 const BFC_PARTNERS_ROW_1: Array<{
   name: string;
-  subtitle?: string;
-  kind: "fists" | "knuckles" | "shield" | "gladiator" | "warrior" | "octagon" | "gear" | "crown";
+  kind: "knuckles" | "stamp" | "shield" | "fists" | "warrior" | "ghetto";
 }> = [
-  { name: "MBJJF FEDERATION", subtitle: "SANCTIONING BODY", kind: "fists" },
-  { name: "GAMMA GLOBAL", subtitle: "MMA ADVISORY", kind: "octagon" },
-  { name: "IRON FIST GYM", subtitle: "FIGHT CLUB", kind: "warrior" },
-  { name: "TITAN ACADEMY", subtitle: "PERFORMANCE CAMP", kind: "knuckles" },
-  { name: "CHAMPIONS CLUB", subtitle: "APPAREL & GEAR", kind: "shield" },
-  { name: "WARRIOR'S DEN", subtitle: "COMBAT SPORTS", kind: "gear" },
-  { name: "FIGHT TV", subtitle: "BROADCAST", kind: "crown" },
-  { name: "BEYOND FITNESS", subtitle: "ARENA PARTNER", kind: "fists" },
+  { name: "FIGHT", kind: "knuckles" },
+  { name: "FIGHT CLUB", kind: "stamp" },
+  { name: "FIGHT", kind: "shield" },
+  { name: "FIGHTING CLUB", kind: "fists" },
+  { name: "FIGHT CLUB", kind: "warrior" },
+  { name: "GHETTO FIGHT", kind: "ghetto" },
 ];
 
 const BFC_PARTNERS_ROW_2: Array<{
   name: string;
-  subtitle?: string;
-  kind: "fists" | "knuckles" | "shield" | "gladiator" | "warrior" | "octagon" | "gear" | "crown";
+  kind: "knuckles" | "stamp" | "shield" | "fists" | "warrior" | "ghetto";
 }> = [
-  { name: "FIGHT CLUB BFC", subtitle: "OFFICIAL ROSTER", kind: "fists" },
-  { name: "MIXED MARTIAL ARTS", subtitle: "CHAMPIONSHIP", kind: "knuckles" },
-  { name: "GHETTO WARRIORS", subtitle: "FIGHTING CLUB", kind: "warrior" },
-  { name: "KNUCKLE FORCE", subtitle: "STRIKING ACADEMY", kind: "knuckles" },
-  { name: "ISLAND PRESS", subtitle: "MEDIA NETWORK", kind: "shield" },
-  { name: "APEX NUTRITION", subtitle: "OFFICIAL FUEL", kind: "gear" },
-  { name: "KINGBROS", subtitle: "FIGHT WEAR", kind: "crown" },
-  { name: "BFC CAGE ALLIANCE", subtitle: "GLOBAL FORCE", kind: "octagon" },
+  { name: "FIGHT", kind: "knuckles" },
+  { name: "FIGHT CLUB", kind: "stamp" },
+  { name: "FIGHT", kind: "shield" },
+  { name: "FIGHTING CLUB", kind: "fists" },
+  { name: "FIGHT CLUB", kind: "warrior" },
+  { name: "GHETTO FIGHT", kind: "ghetto" },
 ];
 
 export function PartnersMarqueeSection() {
@@ -219,45 +182,42 @@ export function PartnersMarqueeSection() {
     <section className="relative bg-card-light py-16 sm:py-20 md:py-24 text-card-light-foreground">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-10 sm:mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <div className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="inline-block h-0 w-0 border-b-[8px] border-b-primary border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent"
-              />
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">
-                OUR PARTNERS
-              </p>
-            </div>
-            <h2 className="mt-2.5 font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-card-light-foreground">
-              PARTNERS WE&apos;RE PROUD OF
-            </h2>
+        <div className="mb-10 sm:mb-14">
+          <div className="flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="inline-block h-0 w-0 border-b-[8px] border-b-primary border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent"
+            />
+            <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">
+              SPONSORS
+            </p>
           </div>
-
-          <Button
-            asChild
-            variant="fightOutline"
-            size="fight"
-            className="self-start border-card-light-foreground/70 text-card-light-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground"
-          >
-            <Link href="/partners">
-              All partners <ArrowRight />
-            </Link>
-          </Button>
+          <h2 className="mt-2.5 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-card-light-foreground">
+            PARTNERS WE PROUD OF
+          </h2>
         </div>
 
-        {/* Dual Card Layout from Reference Image */}
+        {/* Dual Card Layout Matching Reference Image */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
           {/* ────────────────────────────────────────────────────────── */}
           {/* LEFT CARD (Vibrant Red with Chamfered Top-Right Corner)     */}
+          {/* Pattern on Card 1: Staggered micro-perforated combat mesh   */}
           {/* ────────────────────────────────────────────────────────── */}
           <article
-            className="partner-cut-left relative flex min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] flex-col justify-between overflow-hidden bg-primary text-white shadow-2xl transition-transform duration-300 hover:-translate-y-1"
+            className="partner-cut-left relative flex min-h-[500px] sm:min-h-[560px] md:min-h-[600px] lg:min-h-[640px] flex-col justify-between overflow-hidden text-white shadow-2xl transition-transform duration-300 hover:-translate-y-1"
+            style={{
+              backgroundColor: "#d3131c",
+              backgroundImage: `
+                radial-gradient(circle, rgba(0, 0, 0, 0.22) 1.2px, transparent 1.2px),
+                radial-gradient(circle, rgba(0, 0, 0, 0.16) 1.2px, transparent 1.2px)
+              `,
+              backgroundPosition: "0 0, 6px 6px",
+              backgroundSize: "12px 12px",
+            }}
           >
             {/* Top Text Content */}
-            <div className="p-6 sm:p-10 md:p-14 lg:p-16">
-              <h3 className="font-display text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-black uppercase leading-[0.88] tracking-tight text-white">
+            <div className="p-7 sm:p-10 md:p-14 lg:p-16">
+              <h3 className="font-display text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[5.75rem] font-black uppercase leading-[0.88] tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
                 TRUSTED BY
                 <br />
                 CHAMPIONS OF
@@ -287,7 +247,6 @@ export function PartnersMarqueeSection() {
                       <PartnerInsignia
                         key={`p1-${index}`}
                         name={partner.name}
-                        subtitle={partner.subtitle}
                         kind={partner.kind}
                         dark={false}
                       />
@@ -297,7 +256,6 @@ export function PartnersMarqueeSection() {
                       <PartnerInsignia
                         key={`p1-dup-${index}`}
                         name={partner.name}
-                        subtitle={partner.subtitle}
                         kind={partner.kind}
                         dark={false}
                       />
@@ -306,68 +264,74 @@ export function PartnersMarqueeSection() {
                 </MarqueeTag>
               </div>
 
-              {/* Bottom solid red band */}
-              <div className="h-8 sm:h-12 lg:h-14 bg-primary" />
+              {/* Bottom solid red band with the same pattern underneath */}
+              <div className="h-8 sm:h-12 lg:h-14" />
             </div>
           </article>
 
           {/* ────────────────────────────────────────────────────────── */}
           {/* RIGHT CARD (Dark Textured with Chamfered Top-Left Corner)  */}
+          {/* Pattern on Card 2: Matching staggered micro-perforated mesh*/}
           {/* ────────────────────────────────────────────────────────── */}
           <article
-            className="partner-cut-right relative flex min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] flex-col justify-between overflow-hidden bg-[#101010] text-white shadow-2xl transition-transform duration-300 hover:-translate-y-1"
+            className="partner-cut-right relative flex min-h-[500px] sm:min-h-[560px] md:min-h-[600px] lg:min-h-[640px] flex-col justify-between overflow-hidden text-white shadow-2xl transition-transform duration-300 hover:-translate-y-1"
             style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px)",
-              backgroundSize: "18px 18px",
+              backgroundColor: "#111111",
+              backgroundImage: `
+                radial-gradient(circle, rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px),
+                radial-gradient(circle, rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px)
+              `,
+              backgroundPosition: "0 0, 6px 6px",
+              backgroundSize: "12px 12px",
             }}
           >
-            {/* Top Marquee Area: Dark Contrast Horizontal Banner */}
-            <div className="bg-[#1c1c1c]/95 py-3.5 sm:py-5 border-b border-white/10 backdrop-blur-xs">
-              <MarqueeTag
-                behavior="scroll"
-                direction="left"
-                scrollamount="6"
-                className="marquee-tag scrolling-animation: infinite flex w-full overflow-hidden"
-                style={{
-                  animation: "marquee-slide-left 25s linear infinite",
-                }}
-              >
-                <div className="marquee-content flex items-center shrink-0">
-                  {/* First copy */}
-                  {BFC_PARTNERS_ROW_2.map((partner, index) => (
-                    <PartnerInsignia
-                      key={`p2-${index}`}
-                      name={partner.name}
-                      subtitle={partner.subtitle}
-                      kind={partner.kind}
-                      dark={true}
-                    />
-                  ))}
-                  {/* Second copy for seamless infinite loop */}
-                  {BFC_PARTNERS_ROW_2.map((partner, index) => (
-                    <PartnerInsignia
-                      key={`p2-dup-${index}`}
-                      name={partner.name}
-                      subtitle={partner.subtitle}
-                      kind={partner.kind}
-                      dark={true}
-                    />
-                  ))}
-                </div>
-              </MarqueeTag>
+            {/* Top Area: Offset spacing + Dark Contrast Horizontal Banner */}
+            <div>
+              <div className="h-5 sm:h-7 lg:h-8" />
+              <div className="bg-[#202020]/95 py-3.5 sm:py-5 border-y border-white/10 backdrop-blur-xs shadow-inner">
+                <MarqueeTag
+                  behavior="scroll"
+                  direction="left"
+                  scrollamount="6"
+                  className="marquee-tag scrolling-animation: infinite flex w-full overflow-hidden"
+                  style={{
+                    animation: "marquee-slide-left 25s linear infinite",
+                  }}
+                >
+                  <div className="marquee-content flex items-center shrink-0">
+                    {/* First copy */}
+                    {BFC_PARTNERS_ROW_2.map((partner, index) => (
+                      <PartnerInsignia
+                        key={`p2-${index}`}
+                        name={partner.name}
+                        kind={partner.kind}
+                        dark={true}
+                      />
+                    ))}
+                    {/* Second copy for seamless infinite loop */}
+                    {BFC_PARTNERS_ROW_2.map((partner, index) => (
+                      <PartnerInsignia
+                        key={`p2-dup-${index}`}
+                        name={partner.name}
+                        kind={partner.kind}
+                        dark={true}
+                      />
+                    ))}
+                  </div>
+                </MarqueeTag>
+              </div>
             </div>
 
             {/* Middle & Bottom Text Content */}
-            <div className="flex flex-1 flex-col justify-center p-6 sm:p-10 md:p-14 lg:p-16">
-              <h3 className="font-display text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-black uppercase leading-[0.88] tracking-tight text-white">
+            <div className="flex flex-1 flex-col justify-center p-7 sm:p-10 md:p-14 lg:p-16">
+              <h3 className="font-display text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[5.75rem] font-black uppercase leading-[0.88] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
                 IN ALLIANCE
                 <br />
                 WITH TOP-TIER
                 <br />
                 MMA FORCES
               </h3>
-              <p className="mt-4 sm:mt-6 md:mt-8 max-w-md text-xs sm:text-sm md:text-base leading-relaxed text-white/70">
+              <p className="mt-5 sm:mt-7 max-w-md text-xs sm:text-sm md:text-base leading-relaxed text-zinc-300 font-sans">
                 Supported by influential MMA brands, fight academies, and industry veterans shaping
                 the next generation of combat sports.
               </p>
@@ -378,4 +342,3 @@ export function PartnersMarqueeSection() {
     </section>
   );
 }
-

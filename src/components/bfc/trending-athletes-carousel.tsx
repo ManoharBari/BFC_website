@@ -287,7 +287,7 @@ export function TrendingAthletesCarousel({ athletes }: { athletes: Athlete[] }) 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <Link
               href="/athletes"
-              className="subscribe-cut inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 border border-white/20 bg-white/5 px-3.5 sm:px-5 text-[11px] sm:text-xs font-black uppercase tracking-wider text-white backdrop-blur-xs transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
+              className="inline-flex h-10 sm:h-11 items-center gap-1.5 sm:gap-2 border border-white/20 bg-white/5 px-3.5 sm:px-5 text-[11px] sm:text-xs font-black uppercase tracking-wider text-white backdrop-blur-xs transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
             >
               View all athletes <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>

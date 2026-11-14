@@ -194,7 +194,18 @@ export function ContactClient() {
 
               {/* Right Column: Solid Dark Contact Details Box with Responsive Angled Corner Cut */}
               <div className="lg:col-span-5">
-                <div className="partner-cut-left bg-black text-white p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl relative">
+                <div
+                  className="partner-cut-left relative overflow-hidden text-white p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl"
+                  style={{
+                    backgroundColor: "#111111",
+                    backgroundImage: `
+                      radial-gradient(circle, rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px),
+                      radial-gradient(circle, rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px)
+                    `,
+                    backgroundPosition: "0 0, 6px 6px",
+                    backgroundSize: "12px 12px",
+                  }}
+                >
                   <h3 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mb-8 sm:mb-10">
                     Contact Details
                   </h3>

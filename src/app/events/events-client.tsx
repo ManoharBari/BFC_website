@@ -83,7 +83,7 @@ export function EventsClient({
                 Watch Trailer
               </Link>
               <Link
-                href="/events/bfc-2026"
+                href="/pricing"
                 className="subscribe-cut inline-flex h-12 items-center gap-2 bg-primary px-8 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-[0_0_25px_rgba(239,68,68,0.5)] transition-all duration-300 hover:bg-primary-strong hover:scale-105"
               >
                 <Ticket className="h-4 w-4" />

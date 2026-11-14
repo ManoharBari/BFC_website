@@ -526,7 +526,7 @@ export default async function AthleteDetailPage({ params }: Props) {
                       Fight Details
                     </Link>
                     <Link
-                      href="/events/bfc-2026"
+                      href="/media"
                       className="subscribe-cut flex h-10 items-center justify-center bg-black text-white text-[11px] font-bold uppercase tracking-wider hover:bg-primary transition-colors"
                     >
                       Watch Bout
@@ -588,7 +588,7 @@ export default async function AthleteDetailPage({ params }: Props) {
                       Fight Details
                     </Link>
                     <Link
-                      href="/events/bfc-2026"
+                      href="/media"
                       className="subscribe-cut flex h-10 items-center justify-center bg-black text-white text-[11px] font-bold uppercase tracking-wider hover:bg-primary transition-colors"
                     >
                       Watch Bout
