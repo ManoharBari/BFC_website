@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ScrollReveal } from "@/components/bfc/site";
 import { athletes as fallbackAthletes, results as fallbackResults, type Athlete } from "@/lib/bfc-data";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getEventResultsSchema } from "@/lib/schema";
 import { client } from "@/sanity/client";
 import { RESULTS_QUERY, ATHLETES_QUERY } from "@/sanity/queries";
 import { adaptResult, adaptAthlete } from "@/sanity/adapters";
@@ -123,7 +123,7 @@ export default async function ResultsPage() {
 
   return (
     <div className="relative bg-background text-foreground">
-      <JsonLd schema={breadcrumbs} />
+      <JsonLd schema={[breadcrumbs, getEventResultsSchema(resultsList)]} />
       {/* ────────────────────────────────────────────────────────── */}
       {/* 1. CINEMATIC HERO SECTION                                   */}
       {/* ────────────────────────────────────────────────────────── */}

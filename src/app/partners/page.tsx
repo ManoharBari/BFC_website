@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { PartnersClient } from "./partners-client";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getPartnersItemListSchema } from "@/lib/schema";
 import { client } from "@/sanity/client";
 import { PARTNERS_QUERY } from "@/sanity/queries";
+import { partners as fallbackPartners } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
   title: "Partners & Sponsors | Battle For Champions Mauritius",
@@ -51,9 +52,11 @@ export default async function PartnersPage() {
     { name: "Partners", url: "/partners" },
   ]);
 
+  const partnerListForSchema = initialPartners || fallbackPartners.map(p => ({ name: p.name, category: "Official Partner" }));
+
   return (
     <>
-      <JsonLd schema={breadcrumbs} />
+      <JsonLd schema={[breadcrumbs, getPartnersItemListSchema(partnerListForSchema)]} />
       <PartnersClient initialPartners={initialPartners} />
     </>
   );

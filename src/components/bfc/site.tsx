@@ -875,7 +875,20 @@ export function SiteFooter() {
       </div>
       <div className="relative border-t border-foreground/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-7 md:flex-row lg:px-8">
-          <p className="text-xs text-muted-foreground">© Copyright 2026 Battle For Champions. All rights reserved</p>
+          <div className="flex flex-col items-center gap-1.5 text-center md:items-start md:text-left">
+            <p className="text-xs text-muted-foreground">© Copyright 2026 Battle For Champions. All rights reserved</p>
+            <p className="text-xs text-muted-foreground">
+              Designed &amp; Developed by{" "}
+              <a
+                href="https://manoharkale.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-foreground transition-colors hover:text-primary underline decoration-primary/40 underline-offset-4"
+              >
+                Manohar Kale
+              </a>
+            </p>
+          </div>
           <div className="flex gap-3">
             {socialLinks.map(({ label, icon }) => (
               <a

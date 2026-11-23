@@ -142,6 +142,7 @@ export default async function HomePage() {
 
           {/* Main-event fighter clash — compact, minimal, responsive */}
           <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-black italic uppercase leading-tight tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+            <span className="sr-only">Battle For Champions Mauritius · Premier MMA &amp; Combat Sports Championship · </span>
             <span className="text-foreground">{main.left}</span>
             {" "}
             <span className="text-primary px-1">VS</span>

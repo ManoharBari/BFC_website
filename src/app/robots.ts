@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/_next/"],
+        disallow: ["/api/", "/admin/"],
       },
       // Explicit allowance for AI & Answer Engine crawlers
       {
@@ -24,9 +24,10 @@ export default function robots(): MetadataRoute.Robots {
           "ClaudeBot",
           "Google-Extended",
           "Applebot",
+          "cohere-ai",
         ],
         allow: "/",
-        disallow: ["/api/", "/admin/", "/_next/"],
+        disallow: ["/api/", "/admin/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

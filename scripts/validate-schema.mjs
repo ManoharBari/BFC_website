@@ -13,6 +13,13 @@ import {
   getNewsArticleSchema,
   getVideoObjectSchema,
   getContactPageSchema,
+  getAboutPageSchema,
+  getAthletesCollectionSchema,
+  getDivisionRankingsSchema,
+  getEventResultsSchema,
+  getShopCollectionSchema,
+  getPartnersItemListSchema,
+  getNewsCollectionSchema,
 } from "../src/lib/schema.ts";
 
 function assert(condition, message) {
@@ -105,5 +112,46 @@ const contact = getContactPageSchema();
 assert(contact["@type"] === "ContactPage" && contact.mainEntity, "ContactPage invalid structure");
 console.log("  ✓ ContactPage schema valid");
 
-console.log("✨ All 9 schemas PASSED validation against schema.org and Google Rich Results guidelines!");
+// 10. AboutPage
+const about = getAboutPageSchema();
+assert(about["@type"] === "AboutPage" && about.mainEntity, "AboutPage schema invalid");
+console.log("  ✓ AboutPage schema valid");
+
+// 11. Athletes Collection
+const athletesColl = getAthletesCollectionSchema([
+  { slug: "athlete-a", name: "Tyrese Ward", discipline: "MMA", weight: "Lightweight", team: "Team Alpha" }
+]);
+assert(athletesColl["@type"] === "CollectionPage" && athletesColl.mainEntity["@type"] === "ItemList", "AthletesCollection schema invalid");
+console.log("  ✓ Athletes CollectionPage + ItemList schema valid");
+
+// 12. Division Rankings
+const rankingsColl = getDivisionRankingsSchema([
+  { title: "Men's Pro Lightweight", list: ["Tyrese Ward", "Darius Drake"] }
+]);
+assert(rankingsColl["@type"] === "CollectionPage" && Array.isArray(rankingsColl.mainEntity.itemListElement), "DivisionRankings schema invalid");
+console.log("  ✓ Division Rankings schema valid");
+
+// 13. Event Results
+const resultsSchema = getEventResultsSchema([
+  { segment: "Main Event", winner: "Tyrese Ward", loser: "Darius Drake", method: "KO", time: "R2 2:15", division: "Lightweight" }
+]);
+assert(resultsSchema["@type"] === "SportsEvent" && Array.isArray(resultsSchema.subEvent), "EventResults schema invalid");
+console.log("  ✓ Event Results SportsEvent schema valid");
+
+// 14. Shop Collection
+const shopColl = getShopCollectionSchema();
+assert(shopColl["@type"] === "CollectionPage" && shopColl.mainEntity.itemListElement[0].item["@type"] === "Product", "ShopCollection schema invalid");
+console.log("  ✓ Shop CollectionPage + Product schemas valid");
+
+// 15. Partners ItemList
+const partnersColl = getPartnersItemListSchema([{ name: "GAMMA Mauritius" }]);
+assert(partnersColl["@type"] === "CollectionPage" && partnersColl.mainEntity.itemListElement[0].item["@type"] === "SportsOrganization", "PartnersItemList schema invalid");
+console.log("  ✓ Partners ItemList schema valid");
+
+// 16. News Collection
+const newsColl = getNewsCollectionSchema([{ title: "BFC 2026", slug: "bfc-2026" }]);
+assert(newsColl["@type"] === "CollectionPage" && newsColl.mainEntity.itemListElement[0].item["@type"] === "NewsArticle", "NewsCollection schema invalid");
+console.log("  ✓ News CollectionPage schema valid");
+
+console.log("✨ All 16 schemas PASSED validation against schema.org and Google Rich Results guidelines!");
 

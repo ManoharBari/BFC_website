@@ -91,6 +91,12 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&display=swap"
         />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="https://bfcsports.mu/llms.txt"
+          title="LLMs.txt for AI Search Engines"
+        />
       </head>
       <body className="bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
         <div className="relative min-h-screen bg-background text-foreground flex flex-col justify-between">

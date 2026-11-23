@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Play, ChevronDown, Check, ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/bfc/site";
+import { pricingFaqs } from "@/lib/bfc-data";
 
 // Exact torn paper edge SVG matching design system
 const TOP_TORN_PATH =
@@ -75,40 +76,7 @@ const plans: PricingPlan[] = [
   },
 ];
 
-const faqs = [
-  {
-    q: "What is BFC?",
-    a: "Battle For Champions (BFC) is Mauritius' premier combat sports organization, uniting elite MMA, Muay Thai, and Brazilian Jiu-Jitsu athletes, academies, and promotions under international competition standards.",
-  },
-  {
-    q: "Where can I find match dates?",
-    a: "All upcoming match schedules, weigh-in details, and fight cards are published on our Events and Fight Card pages, updated in real time as bouts are sanctioned.",
-  },
-  {
-    q: "How can I buy tickets for an BFC event?",
-    a: "Tickets can be purchased directly online through our Events page or at authorized arena ticket desks at Phoenix Gymnasium.",
-  },
-  {
-    q: "How are fighters selected in BFC?",
-    a: "Fighters are scouted through verified competition records, accredited gym nominations, regional trials, and our Contender series sanctioned by MBJJF and GAMMA.",
-  },
-  {
-    q: "What rules does BFC follow?",
-    a: "BFC adheres to the Unified Rules of Mixed Martial Arts, accredited professional Muay Thai rules, and IBJJF/MBJJF rules for submission grappling.",
-  },
-  {
-    q: "Can fighters from other organizations compete in BFC?",
-    a: "Yes. BFC regularly hosts international championship bouts welcoming competitors from Reunion, South Africa, Madagascar, Europe, and beyond.",
-  },
-  {
-    q: "Are BFC events available to watch online?",
-    a: "Yes. Every BFC championship fight night is broadcast live via our official broadcast partners and on-demand streaming portals.",
-  },
-  {
-    q: "How do I apply to fight in BFC?",
-    a: "Athletes and gym managers can submit fight records, medical clearances, and coach references through our Contact page under Fighter Inquiries.",
-  },
-];
+const faqs = pricingFaqs.map((f) => ({ q: f.question, a: f.answer }));
 
 export function PricingClient() {
   const [openFaq, setOpenFaq] = useState<number>(0);

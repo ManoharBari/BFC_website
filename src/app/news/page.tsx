@@ -5,7 +5,7 @@ import { client } from "@/sanity/client";
 import { POSTS_QUERY } from "@/sanity/queries";
 import { urlFor } from "@/sanity/image";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getNewsCollectionSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "MMA & Combat Sports News Mauritius | BFC Bulletins",
@@ -77,7 +77,7 @@ export default async function NewsPage() {
 
   return (
     <>
-      <JsonLd schema={breadcrumbs} />
+      <JsonLd schema={[breadcrumbs, getNewsCollectionSchema(newsItems)]} />
       <NewsClient initialArticles={newsItems} />
     </>
   );

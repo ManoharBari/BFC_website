@@ -397,3 +397,291 @@ export function getContactPageSchema() {
   };
 }
 
+/**
+ * AboutPage schema connecting entity to organization
+ */
+export function getAboutPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${BASE_URL}/about#webpage`,
+    url: `${BASE_URL}/about`,
+    name: "About Battle For Champions (BFC) Mauritius",
+    description:
+      "Battle For Champions (BFC) is Mauritius' premier combat sports promotion, governing championship events in Mixed Martial Arts (MMA), Muay Thai, and Brazilian Jiu-Jitsu (BJJ) sanctioned by GAMMA Mauritius & MBJJF.",
+    mainEntity: {
+      "@id": `${BASE_URL}/#organization`,
+    },
+  };
+}
+
+/**
+ * CollectionPage + ItemList schema for Athletes Roster
+ */
+export function getAthletesCollectionSchema(
+  athletesList: Array<{
+    slug: string;
+    name: string;
+    nickname?: string;
+    discipline: string;
+    weight: string;
+    team: string;
+    image?: string;
+    record?: { w: number; l: number; d: number };
+  }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${BASE_URL}/athletes#webpage`,
+    url: `${BASE_URL}/athletes`,
+    name: "Battle For Champions Official Athlete Roster",
+    description:
+      "Official fighter directory of Battle For Champions Mauritius. Explore athlete records, disciplines, weight classes, and fight teams.",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: athletesList.map((a, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Person",
+          name: a.name,
+          alternateName: a.nickname ? `"${a.nickname}"` : undefined,
+          url: `${BASE_URL}/athletes/${a.slug}`,
+          image: a.image?.startsWith("http")
+            ? a.image
+            : `${BASE_URL}${a.image?.startsWith("/") ? "" : "/"}${a.image || "assets/og-image.jpg"}`,
+          jobTitle: `Professional Combat Athlete · ${a.discipline} (${a.weight})`,
+          affiliation: {
+            "@type": "SportsTeam",
+            name: a.team,
+          },
+          ...(a.record
+            ? { award: `Record: ${a.record.w}-${a.record.l}-${a.record.d}` }
+            : {}),
+        },
+      })),
+    },
+  };
+}
+
+/**
+ * ItemList schema for Division Rankings
+ */
+export function getDivisionRankingsSchema(
+  rankingsList: Array<{ title: string; list: string[] }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${BASE_URL}/rankings#webpage`,
+    url: `${BASE_URL}/rankings`,
+    name: "Official BFC Fighter Rankings & Standings Mauritius",
+    description:
+      "Official division leaderboards across Men's MMA, Women's MMA, Brazilian Jiu-Jitsu, and Muay Thai at Battle For Champions Mauritius.",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: rankingsList.map((r, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: r.title,
+        description: `Official championship division standings for ${r.title}`,
+        item: {
+          "@type": "ItemList",
+          name: `${r.title} Rankings`,
+          itemListElement: r.list.map((fighterName, rankIdx) => ({
+            "@type": "ListItem",
+            position: rankIdx + 1,
+            name: fighterName,
+          })),
+        },
+      })),
+    },
+  };
+}
+
+/**
+ * SportsEvent + results schema for BFC Results page
+ */
+export function getEventResultsSchema(
+  resultsList: Array<{
+    segment: string;
+    winner: string;
+    loser: string;
+    method: string;
+    time: string;
+    division: string;
+  }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    "@id": `${BASE_URL}/results#event-results`,
+    name: "Battle For Champions 2026 — Official Bout Results",
+    url: `${BASE_URL}/results`,
+    eventStatus: "https://schema.org/EventCompleted",
+    location: {
+      "@type": "Place",
+      name: "Phoenix Gymnasium",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Independence Avenue",
+        addressLocality: "Phoenix",
+        addressCountry: "MU",
+      },
+    },
+    organizer: {
+      "@id": `${BASE_URL}/#organization`,
+    },
+    subEvent: resultsList.map((r) => ({
+      "@type": "SportsEvent",
+      name: `${r.winner} vs ${r.loser} (${r.segment})`,
+      description: `Result: ${r.winner} defeated ${r.loser} via ${r.method} (${r.time}) in ${r.division}.`,
+      competitor: [
+        { "@type": "Person", name: r.winner },
+        { "@type": "Person", name: r.loser },
+      ],
+      award: `Winner: ${r.winner} (${r.method})`,
+    })),
+  };
+}
+
+/**
+ * Product Collection schema for BFC Official Fight Store
+ */
+export function getShopCollectionSchema() {
+  const products = [
+    {
+      name: "BFC 2026 Official Walkout Tee",
+      description:
+        "Heavyweight 240 GSM combed cotton. Athletic tailored cut with distressed championship back typography.",
+      price: "1500",
+      sku: "BFC-DROP01-TEE",
+      image: `${BASE_URL}/assets/bfc-news-1.jpg`,
+    },
+    {
+      name: "Hexagon Armor Compression Rashguard",
+      description:
+        "Thermal-regulating 4-way stretch fabric with silicone anti-slip waistband. MBJJF / IBJJF competition legal.",
+      price: "2200",
+      sku: "BFC-DROP01-RASHGUARD",
+      image: `${BASE_URL}/assets/bfc-training.jpg`,
+    },
+    {
+      name: "Apex Hybrid Fight Shorts",
+      description:
+        "Ultra-light ripstop shell with reinforced high side slits for maximum kick mobility and grappling freedom.",
+      price: "1800",
+      sku: "BFC-DROP01-SHORTS",
+      image: `${BASE_URL}/assets/bfc-news-2.jpg`,
+    },
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${BASE_URL}/shop#webpage`,
+    url: `${BASE_URL}/shop`,
+    name: "Battle For Champions Official Fight Store — Drop 01",
+    description:
+      "Official Battle For Champions fightwear collection: walkout tees, IBJJF-approved compression rashguards, and hybrid fight shorts.",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: products.map((prod, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Product",
+          name: prod.name,
+          description: prod.description,
+          image: [prod.image],
+          sku: prod.sku,
+          brand: {
+            "@type": "Brand",
+            name: BRAND_SHORT,
+          },
+          offers: {
+            "@type": "Offer",
+            price: prod.price,
+            priceCurrency: "MUR",
+            availability: "https://schema.org/PreOrder",
+            url: `${BASE_URL}/shop`,
+            seller: {
+              "@id": `${BASE_URL}/#organization`,
+            },
+          },
+        },
+      })),
+    },
+  };
+}
+
+/**
+ * CollectionPage + ItemList schema for News Articles Feed
+ */
+export function getNewsCollectionSchema(
+  articlesList: Array<{
+    title: string;
+    slug: string;
+    excerpt?: string;
+    category?: string;
+    date?: string;
+    image?: string;
+  }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${BASE_URL}/news#webpage`,
+    url: `${BASE_URL}/news`,
+    name: "Battle For Champions Official News & Bulletins",
+    description:
+      "Official combat sports news, fight announcements, fighter interviews, and tournament bulletins from BFC Mauritius.",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: articlesList.map((article, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "NewsArticle",
+          headline: article.title,
+          url: `${BASE_URL}/news/${article.slug}`,
+          description: article.excerpt || article.title,
+          image: article.image?.startsWith("http")
+            ? [article.image]
+            : [
+                `${BASE_URL}${article.image?.startsWith("/") ? "" : "/"}${
+                  article.image || "assets/og-image.jpg"
+                }`,
+              ],
+        },
+      })),
+    },
+  };
+}
+export function getPartnersItemListSchema(
+  partnersList: Array<{ name: string; category?: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${BASE_URL}/partners#webpage`,
+    url: `${BASE_URL}/partners`,
+    name: "Official Partners, Federations & Sponsors | Battle For Champions",
+    description:
+      "Corporate sponsors, international federation sanctioning bodies, and gym alliances partnering with Battle For Champions Mauritius.",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: partnersList.map((p, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "SportsOrganization",
+          name: p.name,
+          description: `${p.name} — ${p.category || "Official Partner"} of Battle For Champions Mauritius`,
+        },
+      })),
+    },
+  };
+}
+

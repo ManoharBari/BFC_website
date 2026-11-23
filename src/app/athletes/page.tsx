@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AthletesClient } from "./athletes-client";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getAthletesCollectionSchema } from "@/lib/schema";
 import { client } from "@/sanity/client";
 import { ATHLETES_QUERY } from "@/sanity/queries";
 import { adaptAthlete } from "@/sanity/adapters";
@@ -56,7 +56,7 @@ export default async function AthletesPage() {
 
   return (
     <>
-      <JsonLd schema={breadcrumbs} />
+      <JsonLd schema={[breadcrumbs, getAthletesCollectionSchema(athleteList)]} />
       <AthletesClient initialAthletes={athleteList} />
     </>
   );

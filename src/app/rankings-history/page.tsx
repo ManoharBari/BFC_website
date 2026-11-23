@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { RankingTableClient } from "./rankings-table-client";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getDivisionRankingsSchema } from "@/lib/schema";
 import { client } from "@/sanity/client";
 import { RANKINGS_QUERY } from "@/sanity/queries";
 import { adaptDivisionTable } from "@/sanity/adapters";
+import { rankings as fallbackRankings } from "@/lib/bfc-data";
 
 export const metadata: Metadata = {
   title: "MMA Division Leaderboards Mauritius | BFC Rankings",
@@ -52,7 +53,7 @@ export default async function RankingsHistoryPage() {
 
   return (
     <>
-      <JsonLd schema={breadcrumbs} />
+      <JsonLd schema={[breadcrumbs, getDivisionRankingsSchema(fallbackRankings)]} />
       <RankingTableClient initialTables={initialTables as any} />
     </>
   );

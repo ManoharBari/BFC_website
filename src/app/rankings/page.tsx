@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, Section } from "@/components/bfc/site";
 import { rankings as fallbackRankings } from "@/lib/bfc-data";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getDivisionRankingsSchema } from "@/lib/schema";
 import { client } from "@/sanity/client";
 import { RANKINGS_QUERY } from "@/sanity/queries";
 import { adaptRanking } from "@/sanity/adapters";
@@ -52,7 +52,7 @@ export default async function RankingsPage() {
 
   return (
     <>
-      <JsonLd schema={breadcrumbs} />
+      <JsonLd schema={[breadcrumbs, getDivisionRankingsSchema(rankingList)]} />
       <PageHero
         label="BFC rankings"
         title="Rankings"

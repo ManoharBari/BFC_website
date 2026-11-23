@@ -170,3 +170,46 @@ export const faqList = [
   },
 ];
 
+export const pricingFaqs = [
+  {
+    question: "What is Battle For Champions (BFC)?",
+    answer:
+      "Battle For Champions (BFC) is Mauritius' premier combat sports organization, uniting elite MMA, Muay Thai, and Brazilian Jiu-Jitsu athletes, academies, and promotions under international competition standards.",
+  },
+  {
+    question: "Where can I find match dates and event schedules?",
+    answer:
+      "All upcoming match schedules, weigh-in details, and fight cards are published on our Events and Fight Card pages, updated in real time as bouts are sanctioned.",
+  },
+  {
+    question: "How can I buy tickets for a BFC event?",
+    answer:
+      "Tickets can be purchased directly online through our pricing portal or at authorized arena ticket desks at Phoenix Gymnasium, Mauritius.",
+  },
+  {
+    question: "How are fighters selected and scouted in BFC?",
+    answer:
+      "Fighters are scouted through verified competition records, accredited gym nominations, regional trials, and our Contender series sanctioned by MBJJF and GAMMA.",
+  },
+  {
+    question: "What rules does BFC follow in the cage?",
+    answer:
+      "BFC adheres to the Unified Rules of Mixed Martial Arts, accredited professional Muay Thai rules, and IBJJF/MBJJF rules for submission grappling.",
+  },
+  {
+    question: "Can fighters from other countries compete in BFC?",
+    answer:
+      "Yes. BFC regularly hosts international championship bouts welcoming competitors from Reunion, South Africa, Madagascar, Europe, and beyond.",
+  },
+  {
+    question: "Are BFC events available to watch online?",
+    answer:
+      "Yes. Every BFC championship fight night is broadcast live via our official digital broadcast partners and on-demand streaming portals.",
+  },
+  {
+    question: "How do I apply to fight in BFC?",
+    answer:
+      "Athletes and gym managers can submit fight records, medical clearances, and coach references through our Contact page under Fighter Inquiries.",
+  },
+];
+
