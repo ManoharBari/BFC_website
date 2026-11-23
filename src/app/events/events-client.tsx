@@ -77,7 +77,7 @@ export function EventsClient({
             <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/media"
-                className="subscribe-cut inline-flex h-12 items-center gap-2 border border-foreground/30 bg-black/60 px-7 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-300 hover:border-primary hover:bg-black/90 hover:text-primary"
+                className="outline-cut-button outline-cut-button--dark inline-flex h-12 items-center gap-2 px-7 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-300 hover:text-primary"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 Watch Trailer

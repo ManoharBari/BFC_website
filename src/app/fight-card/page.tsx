@@ -138,7 +138,7 @@ export default async function FightCardPage() {
             <div className="mt-6 flex flex-row items-center justify-center gap-2.5 sm:gap-3">
               <Link
                 href="/events"
-                className="subscribe-cut inline-flex h-8 sm:h-9 items-center justify-center px-4 sm:px-5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-white border border-white/80 bg-transparent transition-all duration-300 hover:border-primary hover:bg-primary hover:shadow-[0_0_15px_rgba(239,68,68,0.5)] hover:-translate-y-0.5"
+                className="outline-cut-button outline-cut-button--transparent inline-flex h-8 sm:h-9 items-center justify-center px-4 sm:px-5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-white transition-all duration-300 hover:shadow-[0_0_15px_rgba(239,68,68,0.5)] hover:-translate-y-0.5"
               >
                 View Events
               </Link>
@@ -226,7 +226,7 @@ export default async function FightCardPage() {
                       <div className="mt-5">
                         <Link
                           href="/events"
-                          className="subscribe-cut group/btn inline-flex items-center gap-2 border border-card-light-foreground/25 bg-white px-5 py-2 text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-card-light-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_4px_16px_rgba(239,68,68,0.35)]"
+                          className="outline-cut-button group/btn inline-flex items-center gap-2 px-5 py-2 text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-card-light-foreground transition-all duration-300 hover:text-white hover:shadow-[0_4px_16px_rgba(239,68,68,0.35)]"
                         >
                           <span>&lt; VIEW DETAILS &gt;</span>
                         </Link>
@@ -280,7 +280,7 @@ export default async function FightCardPage() {
 
               <Link
                 href="/news"
-                className="subscribe-cut inline-flex h-10 items-center gap-1.5 border border-card-light-foreground/30 bg-white px-5 text-[11px] font-bold uppercase tracking-wider text-card-light-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white self-start sm:self-auto"
+                className="outline-cut-button inline-flex h-10 items-center gap-1.5 px-5 text-[11px] font-bold uppercase tracking-wider text-card-light-foreground transition-all duration-300 hover:text-white self-start sm:self-auto"
               >
                 View All News
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -249,7 +249,7 @@ export function SiteHeader() {
                   />
                 </button>
                 <div className="invisible absolute left-0 top-full w-56 pt-2 opacity-0 -translate-y-2 transition-all duration-200 ease-out group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 z-50">
-                  <div className="border border-border/80 bg-surface-deep/95 p-2 shadow-2xl backdrop-blur-md rounded-xs">
+                  <div className="border border-white/10 bg-black/70 p-2 shadow-2xl backdrop-blur-md rounded-xs">
                     {item.items.map((sub) => {
                       const isActive = pathname.startsWith(sub.to);
                       return (
@@ -258,8 +258,8 @@ export function SiteHeader() {
                           href={sub.to}
                           className={`group flex items-center justify-between px-3.5 py-2.5 text-[11px] font-black uppercase tracking-wider transition-all duration-200 rounded-xs hover:translate-x-1.5 ${
                             isActive
-                              ? "text-primary font-black bg-surface-raised"
-                              : "text-foreground/75 hover:bg-surface-raised hover:text-primary"
+                              ? "text-primary font-black bg-white/10"
+                              : "text-foreground/90 hover:bg-white/10 hover:text-primary"
                           }`}
                         >
                           <span>{sub.label}</span>
@@ -274,7 +274,7 @@ export function SiteHeader() {
           })}
         </nav>
         <div className="hidden lg:block">
-          <Button asChild variant="fight" size="fight" className="group">
+          <Button asChild variant="fight" size="fight" className="subscribe-cut group">
             <Link href="/pricing">
               <span>Join BFC</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -282,7 +282,7 @@ export function SiteHeader() {
           </Button>
         </div>
         <div className="flex items-center gap-2 lg:hidden">
-          <Button asChild variant="fight" size="sm" className="h-9 px-3 text-[10px] sm:h-10 sm:px-4 sm:text-xs">
+          <Button asChild variant="fight" size="sm" className="subscribe-cut h-9 px-3 text-[10px] sm:h-10 sm:px-4 sm:text-xs">
             <Link href="/pricing">Join BFC</Link>
           </Button>
           <Sheet>
@@ -291,15 +291,30 @@ export function SiteHeader() {
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent className="flex flex-col justify-between overflow-y-auto border-border bg-surface-deep px-6 py-8">
+            <SheetContent className="flex w-[min(88vw,390px)] flex-col justify-between overflow-y-auto border-l border-white/10 bg-[#11100f] px-5 pb-6 pt-5 sm:px-7">
               <div>
-                <div className="flex items-center justify-between border-b border-border pb-5">
-                  <Brand />
-                  <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-primary">
-                    27 June 2026
-                  </span>
+                <div className="flex items-center justify-between border-b border-white/10 pb-4 pr-9">
+                  <div>
+                    <Brand className="gap-0" />
+                    <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground/45">Battle for Champions</p>
+                  </div>
+                  <span className="text-[10px] font-black uppercase tracking-[0.18em] text-championship">Mauritius</span>
                 </div>
                 <SheetTitle className="sr-only">Battle For Champions Navigation</SheetTitle>
+                <div className="mt-5 rounded-sm border border-white/10 bg-white/[0.035] px-4 py-3">
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-foreground/45">Next event</p>
+                  <div className="mt-1.5 flex items-center justify-between gap-3">
+                    <div>
+                      <p className="font-display text-xl font-black uppercase leading-none text-foreground">Fight Card BFC 2026</p>
+                      <p className="mt-1 text-xs text-foreground/55">The next night of champions</p>
+                    </div>
+                    <SheetClose asChild>
+                      <Link href="/fight-card" aria-label="View Fight Card BFC 2026" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-primary text-primary-foreground transition-colors hover:bg-primary-strong">
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </SheetClose>
+                  </div>
+                </div>
                 <div className="mt-6 space-y-5">
                   {navCategories.map((cat) => {
                     if (cat.type === "link") {
@@ -309,14 +324,14 @@ export function SiteHeader() {
                           <SheetClose asChild>
                             <Link
                               href={cat.to}
-                              className={`flex items-center justify-between rounded px-3 py-2 font-display text-2xl font-black uppercase transition-colors ${
+                              className={`flex min-h-12 items-center justify-between border-l-2 px-4 py-2 font-display text-2xl font-black uppercase transition-colors ${
                                 isActive
-                                  ? "bg-primary text-primary-foreground"
-                                  : "text-foreground hover:bg-surface-raised hover:text-primary"
+                                  ? "border-primary bg-primary/10 text-primary"
+                                  : "border-transparent text-foreground hover:bg-white/[0.04] hover:text-primary"
                               }`}
                             >
                               <span>{cat.label}</span>
-                              <ArrowRight className="h-4 w-4 opacity-50" />
+                              <ArrowRight className="h-4 w-4 opacity-45" />
                             </Link>
                           </SheetClose>
                         </div>
@@ -324,8 +339,8 @@ export function SiteHeader() {
                     }
 
                     return (
-                      <div key={cat.label} className="border-t border-border/60 pt-3">
-                        <p className="px-3 text-[10px] font-black uppercase tracking-widest text-primary">
+                      <div key={cat.label} className="border-t border-white/10 pt-3">
+                        <p className="px-3 text-[10px] font-black uppercase tracking-[0.2em] text-championship">
                           {cat.label}
                         </p>
                         <nav className="mt-2 flex flex-col space-y-1">
@@ -335,14 +350,14 @@ export function SiteHeader() {
                               <SheetClose asChild key={sub.to}>
                                 <Link
                                   href={sub.to}
-                                  className={`flex items-center justify-between rounded px-3 py-1.5 font-display text-lg font-bold uppercase transition-colors ${
+                                  className={`flex min-h-11 items-center justify-between border-l-2 px-4 py-2 font-display text-lg font-bold uppercase transition-colors ${
                                     isActive
-                                      ? "text-primary font-black bg-surface-raised"
-                                      : "text-foreground/80 hover:bg-surface-raised hover:text-primary"
+                                      ? "border-primary bg-white/[0.045] font-black text-primary"
+                                      : "border-transparent text-foreground/75 hover:bg-white/[0.035] hover:text-foreground"
                                   }`}
                                 >
                                   <span>{sub.label}</span>
-                                  <ArrowRight className="h-3.5 w-3.5 opacity-40" />
+                                  {isActive ? <span className="h-1.5 w-1.5 rounded-full bg-primary" /> : null}
                                 </Link>
                               </SheetClose>
                             );
@@ -353,7 +368,7 @@ export function SiteHeader() {
                   })}
                 </div>
               </div>
-              <div className="mt-8 border-t border-border pt-6">
+              <div className="mt-8 border-t border-white/10 pt-5">
                 <SheetClose asChild>
                   <Button asChild variant="fight" className="w-full">
                     <Link href="/fight-card">

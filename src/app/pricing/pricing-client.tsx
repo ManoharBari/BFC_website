@@ -237,10 +237,10 @@ export function PricingClient() {
                       <div className="mt-6">
                         <Link
                           href="/contact"
-                          className={`subscribe-cut flex h-12 w-full items-center justify-center text-xs font-black uppercase tracking-wider transition-all duration-300 ${
+                          className={`pricing-cut-button flex h-12 w-full items-center justify-center text-xs font-black uppercase tracking-wider transition-[background-color,color,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                             isPro
-                              ? "bg-primary text-white shadow-fight hover:bg-primary-strong hover:scale-102"
-                              : "border border-card-light-foreground/20 bg-white text-card-light-foreground hover:border-primary hover:bg-primary hover:text-white"
+                              ? "pricing-cut-button--solid text-white shadow-fight hover:shadow-[0_0_24px_rgba(239,68,68,0.4)]"
+                              : "pricing-cut-button--outline text-card-light-foreground hover:text-white"
                           }`}
                         >
                           {plan.buttonText}

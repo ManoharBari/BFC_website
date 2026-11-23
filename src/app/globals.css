@@ -193,6 +193,86 @@
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
 
+/* A regular CSS border is rectangular, so it gets clipped away at the angled
+   edge. Build pricing outline buttons as two matching clipped layers instead. */
+.pricing-cut-button {
+  position: relative;
+  isolation: isolate;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+.pricing-cut-button::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: 1px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%);
+  transition: background-color 300ms;
+}
+.pricing-cut-button--outline {
+  background: oklch(0.3 0.014 25);
+}
+.pricing-cut-button--outline::before {
+  background: white;
+}
+.pricing-cut-button--outline:hover {
+  background: var(--primary);
+}
+.pricing-cut-button--outline:hover::before {
+  background: var(--primary);
+}
+.pricing-cut-button--solid {
+  background: var(--primary-strong);
+}
+.pricing-cut-button--solid::before {
+  background: var(--primary);
+}
+.pricing-cut-button--solid:hover {
+  background: var(--primary-strong);
+}
+.pricing-cut-button--solid:hover::before {
+  background: var(--primary-strong);
+}
+
+.outline-cut-button {
+  position: relative;
+  isolation: isolate;
+  background: oklch(0.3 0.014 25);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+.outline-cut-button::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: 1px;
+  background: white;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%);
+  transition: background-color 300ms;
+}
+.outline-cut-button:hover {
+  background: var(--primary);
+}
+.outline-cut-button:hover::before {
+  background: var(--primary);
+}
+.outline-cut-button--dark {
+  background: oklch(0.45 0.01 25);
+}
+.outline-cut-button--dark::before {
+  background: oklch(0.12 0.008 25 / 0.9);
+}
+.outline-cut-button--dark:hover::before {
+  background: oklch(0.12 0.008 25 / 0.96);
+}
+.outline-cut-button--transparent {
+  background: color-mix(in oklab, white 80%, transparent);
+}
+.outline-cut-button--transparent::before {
+  background: transparent;
+}
+.outline-cut-button--transparent:hover::before {
+  background: var(--primary);
+}
+
 .athlete-name-cut {
   clip-path: polygon(0 0, 50% 9%, 100% 0, 100% 100%, 0 100%);
 }

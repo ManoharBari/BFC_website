@@ -15,42 +15,6 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
-export type EventReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "event";
-};
-
-export type AthleteReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "athlete";
-};
-
-export type Bout = {
-  _id: string;
-  _type: "bout";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  event?: EventReference;
-  segment?:
-    | "Main Event"
-    | "Co-Main Event"
-    | "Featured Bouts"
-    | "Preliminary Bouts"
-    | "BJJ Super Fight";
-  fighterA?: AthleteReference;
-  fighterB?: AthleteReference;
-  weightClass?: string;
-  division?: string;
-  discipline?: string;
-  result?: string;
-  order?: number;
-};
-
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
@@ -58,21 +22,16 @@ export type SanityImageAssetReference = {
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
-export type Event = {
+export type Partner = {
   _id: string;
-  _type: "event";
+  _type: "partner";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
   name?: string;
-  slug?: Slug;
-  title?: string;
-  date?: string;
-  dateChip?: string;
-  venue?: string;
-  doors?: string;
-  status?: "upcoming" | "live" | "completed";
-  heroImage?: {
+  tier?:
+    "Elite Partner" | "Main Event Partner" | "Official Supplier" | "Federation";
+  logo?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -80,6 +39,8 @@ export type Event = {
     alt?: string;
     _type: "image";
   };
+  website?: string;
+  description?: string;
 };
 
 export type SanityImageCrop = {
@@ -98,41 +59,25 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
-};
-
-export type Athlete = {
+export type MediaItem = {
   _id: string;
-  _type: "athlete";
+  _type: "mediaItem";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  name?: string;
+  title?: string;
   slug?: Slug;
-  nickname?: string;
-  team?: string;
-  discipline?:
-    "MMA" | "Muay Thai" | "Brazilian Jiu-Jitsu" | "Boxing" | "Kickboxing";
-  weightClass?:
-    | "Strawweight"
-    | "Flyweight"
-    | "Bantamweight"
-    | "Featherweight"
-    | "Lightweight"
-    | "Welterweight"
-    | "Middleweight"
-    | "Light Heavyweight"
-    | "Heavyweight"
-    | "Absolute";
-  record?: {
-    wins?: number;
-    losses?: number;
-    draws?: number;
-  };
-  image?: {
+  type?: "video" | "image";
+  category?:
+    | "Combat"
+    | "Fighter"
+    | "Wrestling"
+    | "Championship"
+    | "Behind the Scenes"
+    | "Press Conference"
+    | "Highlights";
+  date?: string;
+  thumbnail?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -140,9 +85,27 @@ export type Athlete = {
     alt?: string;
     _type: "image";
   };
-  bio?: string;
-  highlights?: Array<string>;
-  appearances?: Array<string>;
+  videoUrl?: string;
+  videoDuration?: string;
+  photoCount?: string;
+  gallery?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    caption?: string;
+    _type: "image";
+    _key: string;
+  }>;
+  description?: string;
+  featured?: boolean;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
 };
 
 export type Post = {
@@ -154,14 +117,18 @@ export type Post = {
   title?: string;
   slug?: Slug;
   category?:
-    | "Event"
+    | "Combat"
+    | "Fighter"
+    | "Wrestling"
+    | "MMA"
+    | "Events"
     | "Fight Card"
-    | "Athletes"
-    | "Media"
     | "Highlights"
-    | "Results"
+    | "Press Release"
     | "General";
   publishedAt?: string;
+  featured?: boolean;
+  readTime?: string;
   mainImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -171,6 +138,8 @@ export type Post = {
     _type: "image";
   };
   excerpt?: string;
+  tags?: Array<string>;
+  author?: string;
   body?: Array<
     | {
         children?: Array<{
@@ -197,10 +166,244 @@ export type Post = {
         hotspot?: SanityImageHotspot;
         crop?: SanityImageCrop;
         alt?: string;
+        caption?: string;
         _type: "image";
         _key: string;
       }
   >;
+};
+
+export type AthleteReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "athlete";
+};
+
+export type RankingTable = {
+  _id: string;
+  _type: "rankingTable";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  division?:
+    | "FEATHERWEIGHT"
+    | "LIGHTWEIGHT"
+    | "WELTERWEIGHT"
+    | "MIDDLEWEIGHT"
+    | "LIGHT HEAVYWEIGHT"
+    | "HEAVYWEIGHT"
+    | "BJJ ABSOLUTE"
+    | "WOMEN'S MMA";
+  weightClass?: string;
+  order?: number;
+  champion?: AthleteReference;
+  lastUpdated?: string;
+  fighters?: Array<{
+    pos?: number;
+    athlete?: AthleteReference;
+    played?: number;
+    win?: number;
+    loss?: number;
+    draw?: number;
+    pts?: string;
+    winTko?: number;
+    winSub?: number;
+    winDec?: number;
+    movement?: "champion" | "up" | "down" | "same" | "new";
+    _type: "rankedFighter";
+    _key: string;
+  }>;
+};
+
+export type EventReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "event";
+};
+
+export type BoutReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "bout";
+};
+
+export type FightResult = {
+  _id: string;
+  _type: "fightResult";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  event?: EventReference;
+  bout?: BoutReference;
+  segment?:
+    | "Main Event"
+    | "Co-Main Event"
+    | "Featured Bout"
+    | "Preliminary Bout"
+    | "BJJ Super Fight";
+  division?: string;
+  winner?: AthleteReference;
+  loser?: AthleteReference;
+  method?:
+    | "Submission (Rear-naked choke)"
+    | "Submission (Armbar)"
+    | "Submission (Guillotine choke)"
+    | "Submission (Triangle choke)"
+    | "TKO (Punches)"
+    | "TKO (Doctor Stoppage)"
+    | "KO (Punch)"
+    | "KO (Head Kick)"
+    | "Decision (Unanimous)"
+    | "Decision (Split)"
+    | "Decision (Majority)"
+    | "Draw"
+    | "No Contest";
+  round?: string;
+  time?: string;
+  scorecards?: string;
+  recap?: string;
+  highlightVideoUrl?: string;
+};
+
+export type Bout = {
+  _id: string;
+  _type: "bout";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  event?: EventReference;
+  segment?:
+    | "Main Event"
+    | "Co-Main Event"
+    | "Featured Bouts"
+    | "Preliminary Bouts"
+    | "BJJ Super Fight";
+  order?: number;
+  fighterA?: AthleteReference;
+  fighterB?: AthleteReference;
+  titleFight?: boolean;
+  championshipTitle?: string;
+  rounds?: string;
+  weightClass?: string;
+  division?: string;
+  discipline?:
+    "MMA" | "Muay Thai" | "Brazilian Jiu-Jitsu" | "Boxing" | "Kickboxing";
+  status?: "scheduled" | "in_progress" | "completed" | "cancelled";
+  resultOutcome?: string;
+  winner?: AthleteReference;
+};
+
+export type Event = {
+  _id: string;
+  _type: "event";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  title?: string;
+  date?: string;
+  dateChip?: string;
+  venue?: string;
+  doors?: string;
+  status?: "upcoming" | "live" | "completed";
+  heroImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  ticketUrl?: string;
+  ticketInfo?: string;
+  description?: string;
+  featuredFighters?: Array<
+    {
+      _key: string;
+    } & AthleteReference
+  >;
+};
+
+export type Athlete = {
+  _id: string;
+  _type: "athlete";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  nickname?: string;
+  team?: string;
+  discipline?:
+    | "MMA"
+    | "Muay Thai"
+    | "Brazilian Jiu-Jitsu"
+    | "Boxing"
+    | "Kickboxing"
+    | "Wrestling";
+  weightClass?:
+    | "Strawweight"
+    | "Flyweight"
+    | "Bantamweight"
+    | "Featherweight"
+    | "Lightweight"
+    | "Welterweight"
+    | "Middleweight"
+    | "Light Heavyweight"
+    | "Heavyweight"
+    | "Absolute";
+  status?:
+    | "Champion"
+    | "#1 Contender"
+    | "#2 Contender"
+    | "#3 Contender"
+    | "Active Contender"
+    | "Prospect"
+    | "Inactive"
+    | "Retired";
+  division?: string;
+  record?: {
+    wins?: number;
+    losses?: number;
+    draws?: number;
+    kos?: number;
+    submissions?: number;
+    decisions?: number;
+  };
+  taleOfTheTape?: {
+    height?: string;
+    reach?: string;
+    strikingAccuracy?: string;
+    takedownDefense?: string;
+  };
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  actionImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  bio?: string;
+  highlights?: Array<string>;
+  appearances?: Array<string>;
+  socials?: {
+    instagram?: string;
+    twitter?: string;
+    facebook?: string;
+  };
 };
 
 export type SanityImagePaletteSwatch = {
@@ -301,16 +504,21 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | EventReference
-  | AthleteReference
-  | Bout
   | SanityImageAssetReference
-  | Event
+  | Partner
   | SanityImageCrop
   | SanityImageHotspot
+  | MediaItem
   | Slug
-  | Athlete
   | Post
+  | AthleteReference
+  | RankingTable
+  | EventReference
+  | BoutReference
+  | FightResult
+  | Bout
+  | Event
+  | Athlete
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -320,7 +528,7 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: POSTS_QUERY
 // Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {    _id,    title,    slug,    category,    publishedAt,    excerpt,    readTime,    featured,    tags,    mainImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    }  }
 export type POSTS_QUERY_RESULT = Array<{
@@ -328,19 +536,21 @@ export type POSTS_QUERY_RESULT = Array<{
   title: string | null;
   slug: Slug | null;
   category:
-    | "Athletes"
-    | "Event"
+    | "Combat"
+    | "Events"
     | "Fight Card"
+    | "Fighter"
     | "General"
     | "Highlights"
-    | "Media"
-    | "Results"
+    | "MMA"
+    | "Press Release"
+    | "Wrestling"
     | null;
   publishedAt: string | null;
   excerpt: string | null;
-  readTime: null;
-  featured: null;
-  tags: null;
+  readTime: string | null;
+  featured: boolean | null;
+  tags: Array<string> | null;
   mainImage: {
     asset: {
       _id: string;
@@ -357,7 +567,7 @@ export type POSTS_QUERY_RESULT = Array<{
   } | null;
 }>;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: POST_QUERY
 // Query: *[_type == "post" && slug.current == $slug][0] {    _id,    title,    slug,    category,    publishedAt,    excerpt,    readTime,    featured,    tags,    author,    mainImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    body  }
 export type POST_QUERY_RESULT = {
@@ -365,20 +575,22 @@ export type POST_QUERY_RESULT = {
   title: string | null;
   slug: Slug | null;
   category:
-    | "Athletes"
-    | "Event"
+    | "Combat"
+    | "Events"
     | "Fight Card"
+    | "Fighter"
     | "General"
     | "Highlights"
-    | "Media"
-    | "Results"
+    | "MMA"
+    | "Press Release"
+    | "Wrestling"
     | null;
   publishedAt: string | null;
   excerpt: string | null;
-  readTime: null;
-  featured: null;
-  tags: null;
-  author: null;
+  readTime: string | null;
+  featured: boolean | null;
+  tags: Array<string> | null;
+  author: string | null;
   mainImage: {
     asset: {
       _id: string;
@@ -419,13 +631,14 @@ export type POST_QUERY_RESULT = {
         hotspot?: SanityImageHotspot;
         crop?: SanityImageCrop;
         alt?: string;
+        caption?: string;
         _type: "image";
         _key: string;
       }
   > | null;
 } | null;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: ATHLETES_QUERY
 // Query: *[_type == "athlete" && defined(slug.current)] | order(name asc) {    _id,    name,    slug,    nickname,    team,    discipline,    weightClass,    status,    division,    record,    taleOfTheTape,    image {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    actionImage {      asset->{        _id,        url      },      alt    },    bio,    highlights,    appearances,    socials  }
 export type ATHLETES_QUERY_RESULT = Array<{
@@ -440,6 +653,7 @@ export type ATHLETES_QUERY_RESULT = Array<{
     | "Kickboxing"
     | "MMA"
     | "Muay Thai"
+    | "Wrestling"
     | null;
   weightClass:
     | "Absolute"
@@ -453,14 +667,31 @@ export type ATHLETES_QUERY_RESULT = Array<{
     | "Strawweight"
     | "Welterweight"
     | null;
-  status: null;
-  division: null;
+  status:
+    | "#1 Contender"
+    | "#2 Contender"
+    | "#3 Contender"
+    | "Active Contender"
+    | "Champion"
+    | "Inactive"
+    | "Prospect"
+    | "Retired"
+    | null;
+  division: string | null;
   record: {
     wins?: number;
     losses?: number;
     draws?: number;
+    kos?: number;
+    submissions?: number;
+    decisions?: number;
   } | null;
-  taleOfTheTape: null;
+  taleOfTheTape: {
+    height?: string;
+    reach?: string;
+    strikingAccuracy?: string;
+    takedownDefense?: string;
+  } | null;
   image: {
     asset: {
       _id: string;
@@ -475,14 +706,24 @@ export type ATHLETES_QUERY_RESULT = Array<{
     } | null;
     alt: string | null;
   } | null;
-  actionImage: null;
+  actionImage: {
+    asset: {
+      _id: string;
+      url: string | null;
+    } | null;
+    alt: string | null;
+  } | null;
   bio: string | null;
   highlights: Array<string> | null;
   appearances: Array<string> | null;
-  socials: null;
+  socials: {
+    instagram?: string;
+    twitter?: string;
+    facebook?: string;
+  } | null;
 }>;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: ATHLETE_QUERY
 // Query: *[_type == "athlete" && slug.current == $slug][0] {    _id,    name,    slug,    nickname,    team,    discipline,    weightClass,    status,    division,    record,    taleOfTheTape,    image {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    actionImage {      asset->{        _id,        url      },      alt    },    bio,    highlights,    appearances,    socials  }
 export type ATHLETE_QUERY_RESULT = {
@@ -497,6 +738,7 @@ export type ATHLETE_QUERY_RESULT = {
     | "Kickboxing"
     | "MMA"
     | "Muay Thai"
+    | "Wrestling"
     | null;
   weightClass:
     | "Absolute"
@@ -510,14 +752,31 @@ export type ATHLETE_QUERY_RESULT = {
     | "Strawweight"
     | "Welterweight"
     | null;
-  status: null;
-  division: null;
+  status:
+    | "#1 Contender"
+    | "#2 Contender"
+    | "#3 Contender"
+    | "Active Contender"
+    | "Champion"
+    | "Inactive"
+    | "Prospect"
+    | "Retired"
+    | null;
+  division: string | null;
   record: {
     wins?: number;
     losses?: number;
     draws?: number;
+    kos?: number;
+    submissions?: number;
+    decisions?: number;
   } | null;
-  taleOfTheTape: null;
+  taleOfTheTape: {
+    height?: string;
+    reach?: string;
+    strikingAccuracy?: string;
+    takedownDefense?: string;
+  } | null;
   image: {
     asset: {
       _id: string;
@@ -532,14 +791,24 @@ export type ATHLETE_QUERY_RESULT = {
     } | null;
     alt: string | null;
   } | null;
-  actionImage: null;
+  actionImage: {
+    asset: {
+      _id: string;
+      url: string | null;
+    } | null;
+    alt: string | null;
+  } | null;
   bio: string | null;
   highlights: Array<string> | null;
   appearances: Array<string> | null;
-  socials: null;
+  socials: {
+    instagram?: string;
+    twitter?: string;
+    facebook?: string;
+  } | null;
 } | null;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: EVENT_QUERY
 // Query: *[_type == "event"][0] {    _id,    name,    slug,    title,    date,    dateChip,    venue,    doors,    status,    ticketUrl,    ticketInfo,    description,    heroImage {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    featuredFighters[]-> {      _id,      name,      slug,      nickname,      image {        asset->{ _id, url }      }    }  }
 export type EVENT_QUERY_RESULT = {
@@ -552,9 +821,9 @@ export type EVENT_QUERY_RESULT = {
   venue: string | null;
   doors: string | null;
   status: "completed" | "live" | "upcoming" | null;
-  ticketUrl: null;
-  ticketInfo: null;
-  description: null;
+  ticketUrl: string | null;
+  ticketInfo: string | null;
+  description: string | null;
   heroImage: {
     asset: {
       _id: string;
@@ -569,10 +838,21 @@ export type EVENT_QUERY_RESULT = {
     } | null;
     alt: string | null;
   } | null;
-  featuredFighters: null;
+  featuredFighters: Array<{
+    _id: string;
+    name: string | null;
+    slug: Slug | null;
+    nickname: string | null;
+    image: {
+      asset: {
+        _id: string;
+        url: string | null;
+      } | null;
+    } | null;
+  }> | null;
 } | null;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: EVENTS_QUERY
 // Query: *[_type == "event"] | order(date desc) {    _id,    name,    slug,    title,    date,    dateChip,    venue,    doors,    status,    ticketUrl,    ticketInfo,    description,    heroImage {      asset->{        _id,        url      },      alt    }  }
 export type EVENTS_QUERY_RESULT = Array<{
@@ -585,9 +865,9 @@ export type EVENTS_QUERY_RESULT = Array<{
   venue: string | null;
   doors: string | null;
   status: "completed" | "live" | "upcoming" | null;
-  ticketUrl: null;
-  ticketInfo: null;
-  description: null;
+  ticketUrl: string | null;
+  ticketInfo: string | null;
+  description: string | null;
   heroImage: {
     asset: {
       _id: string;
@@ -597,7 +877,7 @@ export type EVENTS_QUERY_RESULT = Array<{
   } | null;
 }>;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: BOUTS_QUERY
 // Query: *[_type == "bout"] | order(order asc) {    _id,    segment,    order,    weightClass,    division,    discipline,    titleFight,    championshipTitle,    rounds,    status,    resultOutcome,    winner-> {      _id,      name,      slug    },    fighterA-> {      _id,      name,      slug,      nickname,      team,      discipline,      record,      taleOfTheTape,      image {        asset->{ _id, url }      }    },    fighterB-> {      _id,      name,      slug,      nickname,      team,      discipline,      record,      taleOfTheTape,      image {        asset->{ _id, url }      }    }  }
 export type BOUTS_QUERY_RESULT = Array<{
@@ -612,13 +892,23 @@ export type BOUTS_QUERY_RESULT = Array<{
   order: number | null;
   weightClass: string | null;
   division: string | null;
-  discipline: string | null;
-  titleFight: null;
-  championshipTitle: null;
-  rounds: null;
-  status: null;
-  resultOutcome: null;
-  winner: null;
+  discipline:
+    | "Boxing"
+    | "Brazilian Jiu-Jitsu"
+    | "Kickboxing"
+    | "MMA"
+    | "Muay Thai"
+    | null;
+  titleFight: boolean | null;
+  championshipTitle: string | null;
+  rounds: string | null;
+  status: "cancelled" | "completed" | "in_progress" | "scheduled" | null;
+  resultOutcome: string | null;
+  winner: {
+    _id: string;
+    name: string | null;
+    slug: Slug | null;
+  } | null;
   fighterA: {
     _id: string;
     name: string | null;
@@ -631,13 +921,22 @@ export type BOUTS_QUERY_RESULT = Array<{
       | "Kickboxing"
       | "MMA"
       | "Muay Thai"
+      | "Wrestling"
       | null;
     record: {
       wins?: number;
       losses?: number;
       draws?: number;
+      kos?: number;
+      submissions?: number;
+      decisions?: number;
     } | null;
-    taleOfTheTape: null;
+    taleOfTheTape: {
+      height?: string;
+      reach?: string;
+      strikingAccuracy?: string;
+      takedownDefense?: string;
+    } | null;
     image: {
       asset: {
         _id: string;
@@ -657,13 +956,22 @@ export type BOUTS_QUERY_RESULT = Array<{
       | "Kickboxing"
       | "MMA"
       | "Muay Thai"
+      | "Wrestling"
       | null;
     record: {
       wins?: number;
       losses?: number;
       draws?: number;
+      kos?: number;
+      submissions?: number;
+      decisions?: number;
     } | null;
-    taleOfTheTape: null;
+    taleOfTheTape: {
+      height?: string;
+      reach?: string;
+      strikingAccuracy?: string;
+      takedownDefense?: string;
+    } | null;
     image: {
       asset: {
         _id: string;
@@ -673,25 +981,190 @@ export type BOUTS_QUERY_RESULT = Array<{
   } | null;
 }>;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: RESULTS_QUERY
 // Query: *[_type == "fightResult"] | order(_createdAt desc) {    _id,    segment,    division,    method,    round,    time,    scorecards,    recap,    highlightVideoUrl,    event-> {      _id,      name,      date    },    winner-> {      _id,      name,      slug,      nickname,      image {        asset->{ _id, url }      }    },    loser-> {      _id,      name,      slug,      nickname,      image {        asset->{ _id, url }      }    }  }
-export type RESULTS_QUERY_RESULT = Array<never>;
+export type RESULTS_QUERY_RESULT = Array<{
+  _id: string;
+  segment:
+    | "BJJ Super Fight"
+    | "Co-Main Event"
+    | "Featured Bout"
+    | "Main Event"
+    | "Preliminary Bout"
+    | null;
+  division: string | null;
+  method:
+    | "Decision (Majority)"
+    | "Decision (Split)"
+    | "Decision (Unanimous)"
+    | "Draw"
+    | "KO (Head Kick)"
+    | "KO (Punch)"
+    | "No Contest"
+    | "Submission (Armbar)"
+    | "Submission (Guillotine choke)"
+    | "Submission (Rear-naked choke)"
+    | "Submission (Triangle choke)"
+    | "TKO (Doctor Stoppage)"
+    | "TKO (Punches)"
+    | null;
+  round: string | null;
+  time: string | null;
+  scorecards: string | null;
+  recap: string | null;
+  highlightVideoUrl: string | null;
+  event: {
+    _id: string;
+    name: string | null;
+    date: string | null;
+  } | null;
+  winner: {
+    _id: string;
+    name: string | null;
+    slug: Slug | null;
+    nickname: string | null;
+    image: {
+      asset: {
+        _id: string;
+        url: string | null;
+      } | null;
+    } | null;
+  } | null;
+  loser: {
+    _id: string;
+    name: string | null;
+    slug: Slug | null;
+    nickname: string | null;
+    image: {
+      asset: {
+        _id: string;
+        url: string | null;
+      } | null;
+    } | null;
+  } | null;
+}>;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: RANKINGS_QUERY
 // Query: *[_type == "rankingTable"] | order(order asc) {    _id,    division,    weightClass,    order,    lastUpdated,    champion-> {      _id,      name,      slug,      nickname,      image {        asset->{ _id, url }      }    },    fighters[] {      pos,      played,      win,      loss,      draw,      pts,      winTko,      winSub,      winDec,      movement,      athlete-> {        _id,        name,        slug,        nickname,        team      }    }  }
-export type RANKINGS_QUERY_RESULT = Array<never>;
+export type RANKINGS_QUERY_RESULT = Array<{
+  _id: string;
+  division:
+    | "BJJ ABSOLUTE"
+    | "FEATHERWEIGHT"
+    | "HEAVYWEIGHT"
+    | "LIGHT HEAVYWEIGHT"
+    | "LIGHTWEIGHT"
+    | "MIDDLEWEIGHT"
+    | "WELTERWEIGHT"
+    | "WOMEN'S MMA"
+    | null;
+  weightClass: string | null;
+  order: number | null;
+  lastUpdated: string | null;
+  champion: {
+    _id: string;
+    name: string | null;
+    slug: Slug | null;
+    nickname: string | null;
+    image: {
+      asset: {
+        _id: string;
+        url: string | null;
+      } | null;
+    } | null;
+  } | null;
+  fighters: Array<{
+    pos: number | null;
+    played: number | null;
+    win: number | null;
+    loss: number | null;
+    draw: number | null;
+    pts: string | null;
+    winTko: number | null;
+    winSub: number | null;
+    winDec: number | null;
+    movement: "champion" | "down" | "new" | "same" | "up" | null;
+    athlete: {
+      _id: string;
+      name: string | null;
+      slug: Slug | null;
+      nickname: string | null;
+      team: string | null;
+    } | null;
+  }> | null;
+}>;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: MEDIA_QUERY
 // Query: *[_type == "mediaItem"] | order(date desc) {    _id,    title,    slug,    type,    category,    date,    videoUrl,    videoDuration,    photoCount,    description,    featured,    thumbnail {      asset->{        _id,        url,        metadata {          lqip,          dimensions { width, height }        }      },      alt    },    gallery[] {      asset->{ _id, url },      alt,      caption    }  }
-export type MEDIA_QUERY_RESULT = Array<never>;
+export type MEDIA_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  slug: Slug | null;
+  type: "image" | "video" | null;
+  category:
+    | "Behind the Scenes"
+    | "Championship"
+    | "Combat"
+    | "Fighter"
+    | "Highlights"
+    | "Press Conference"
+    | "Wrestling"
+    | null;
+  date: string | null;
+  videoUrl: string | null;
+  videoDuration: string | null;
+  photoCount: string | null;
+  description: string | null;
+  featured: boolean | null;
+  thumbnail: {
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+        dimensions: {
+          width: number | null;
+          height: number | null;
+        } | null;
+      } | null;
+    } | null;
+    alt: string | null;
+  } | null;
+  gallery: Array<{
+    asset: {
+      _id: string;
+      url: string | null;
+    } | null;
+    alt: string | null;
+    caption: string | null;
+  }> | null;
+}>;
 
-// Source: ../bfc-website/src/sanity/queries.ts
+// Source: ../BFC_website/src/sanity/queries.ts
 // Variable: PARTNERS_QUERY
 // Query: *[_type == "partner"] | order(tier asc, name asc) {    _id,    name,    tier,    website,    description,    logo {      asset->{ _id, url },      alt    }  }
-export type PARTNERS_QUERY_RESULT = Array<never>;
+export type PARTNERS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  tier:
+    | "Elite Partner"
+    | "Federation"
+    | "Main Event Partner"
+    | "Official Supplier"
+    | null;
+  website: string | null;
+  description: string | null;
+  logo: {
+    asset: {
+      _id: string;
+      url: string | null;
+    } | null;
+    alt: string | null;
+  } | null;
+}>;
 
 // Query TypeMap
 declare global {

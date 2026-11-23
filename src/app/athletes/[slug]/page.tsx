@@ -521,7 +521,7 @@ export default async function AthleteDetailPage({ params }: Props) {
                   <div className="mt-6 grid grid-cols-2 gap-3">
                     <Link
                       href="/fight-card"
-                      className="subscribe-cut flex h-10 items-center justify-center border border-card-light-foreground/20 text-[11px] font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
+                      className="outline-cut-button flex h-10 items-center justify-center text-[11px] font-bold uppercase tracking-wider text-card-light-foreground hover:text-primary transition-colors"
                     >
                       Fight Details
                     </Link>
@@ -583,7 +583,7 @@ export default async function AthleteDetailPage({ params }: Props) {
                   <div className="mt-6 grid grid-cols-2 gap-3">
                     <Link
                       href="/fight-card"
-                      className="subscribe-cut flex h-10 items-center justify-center border border-card-light-foreground/20 text-[11px] font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
+                      className="outline-cut-button flex h-10 items-center justify-center text-[11px] font-bold uppercase tracking-wider text-card-light-foreground hover:text-primary transition-colors"
                     >
                       Fight Details
                     </Link>

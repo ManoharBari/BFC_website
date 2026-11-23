@@ -170,30 +170,30 @@ export function MediaClient({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setActiveFilter("all")}
-                className={`subscribe-cut px-4 py-2 text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                className={`px-4 py-2 text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                   activeFilter === "all"
-                    ? "bg-primary text-white shadow-fight"
-                    : "bg-white text-card-light-foreground hover:bg-card-light hover:text-primary border border-card-light-foreground/15"
+                    ? "pricing-cut-button pricing-cut-button--solid text-white shadow-fight"
+                    : "outline-cut-button text-card-light-foreground hover:text-white"
                 }`}
               >
                 All Media
               </button>
               <button
                 onClick={() => setActiveFilter("video")}
-                className={`subscribe-cut px-4 py-2 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-4 py-2 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
                   activeFilter === "video"
-                    ? "bg-primary text-white shadow-fight"
-                    : "bg-white text-card-light-foreground hover:bg-card-light hover:text-primary border border-card-light-foreground/15"
+                    ? "pricing-cut-button pricing-cut-button--solid text-white shadow-fight"
+                    : "outline-cut-button text-card-light-foreground hover:text-white"
                 }`}
               >
                 <Play className="h-3 w-3 fill-current" /> Videos
               </button>
               <button
                 onClick={() => setActiveFilter("image")}
-                className={`subscribe-cut px-4 py-2 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-4 py-2 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
                   activeFilter === "image"
-                    ? "bg-primary text-white shadow-fight"
-                    : "bg-white text-card-light-foreground hover:bg-card-light hover:text-primary border border-card-light-foreground/15"
+                    ? "pricing-cut-button pricing-cut-button--solid text-white shadow-fight"
+                    : "outline-cut-button text-card-light-foreground hover:text-white"
                 }`}
               >
                 <Camera className="h-3 w-3" /> Photo Galleries
