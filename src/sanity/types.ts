@@ -534,7 +534,11 @@ export type AllSanitySchemaTypes =
 export type POSTS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
-  slug: Slug | null;
+  slug: {
+    _type: "slug";
+    current: string;
+    source?: string;
+  };
   category:
     | "Combat"
     | "Events"
@@ -644,7 +648,11 @@ export type POST_QUERY_RESULT = {
 export type ATHLETES_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
-  slug: Slug | null;
+  slug: {
+    _type: "slug";
+    current: string;
+    source?: string;
+  };
   nickname: string | null;
   team: string | null;
   discipline:

@@ -40,9 +40,9 @@ export function getOrganizationSchema() {
       addressCountry: "MU",
     },
     sameAs: [
-      "https://www.facebook.com/bfcsportsmu", // TODO(content): official Facebook page
-      "https://www.instagram.com/bfcsportsmu", // TODO(content): official Instagram handle
-      "https://www.youtube.com/@bfcsportsmu", // TODO(content): official YouTube channel
+      "https://www.facebook.com/mmamru/",
+      "https://www.instagram.com/mauritius_mma/",
+      "https://www.youtube.com/@mauritiusmma",
     ],
     memberOf: [
       {

@@ -379,10 +379,12 @@ export function AboutClient() {
 
                     {/* Social Icon Pills */}
                     <div className="mt-6 flex items-center gap-2 border-t border-card-light-foreground/10 pt-4">
-                      {socialLinks.slice(0, 3).map(({ label, icon }) => (
+                      {socialLinks.slice(0, 3).map(({ label, href, icon }) => (
                         <a
                           key={label}
-                          href="#"
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           aria-label={`${member.name} ${label}`}
                           className="flex h-8 w-8 items-center justify-center bg-card-light border border-card-light-foreground/15 text-card-light-foreground/75 transition-colors hover:bg-primary hover:text-white hover:border-primary"
                         >
